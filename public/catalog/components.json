@@ -3,284 +3,284 @@
     "id": "ai-answer",
     "name": "AI Answer",
     "section": "components",
-    "codePath": "/catalog/code/components/ai-answer.tsx",
+    "codePath": "/catalog/code/components/ai-answer/index.tsx",
     "access": "pro"
   },
   {
     "id": "chat-composer",
     "name": "Chat Composer",
     "section": "components",
-    "codePath": "/catalog/code/components/chat-composer.tsx",
+    "codePath": "/catalog/code/components/chat-composer/index.tsx",
     "access": "pro"
   },
   {
     "id": "thinking-state",
     "name": "Thinking State",
     "section": "components",
-    "codePath": "/catalog/code/components/thinking-state.tsx",
+    "codePath": "/catalog/code/components/thinking-state/index.tsx",
     "access": "pro"
   },
   {
     "id": "writing-assistant",
     "name": "Writing Assistant",
     "section": "components",
-    "codePath": "/catalog/code/components/writing-assistant.tsx",
+    "codePath": "/catalog/code/components/writing-assistant/index.tsx",
     "access": "pro"
   },
   {
     "id": "thinking-loader",
     "name": "Thinking Loader",
     "section": "components",
-    "codePath": "/catalog/code/components/thinking-loader.tsx",
+    "codePath": "/catalog/code/components/thinking-loader/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/thinking-loader.css",
+    "stylePath": "/catalog/code/components/thinking-loader/index.css",
     "description": "A small working pill for AI replies"
   },
   {
     "id": "badge",
     "name": "Badge",
     "section": "components",
-    "codePath": "/catalog/code/components/badge.tsx",
+    "codePath": "/catalog/code/components/badge/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/badge.css",
+    "stylePath": "/catalog/code/components/badge/index.css",
     "description": "A small status label that carries the color"
   },
   {
     "id": "avatar",
     "name": "Avatar",
     "section": "components",
-    "codePath": "/catalog/code/components/avatar.tsx",
+    "codePath": "/catalog/code/components/avatar/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/avatar.css",
+    "stylePath": "/catalog/code/components/avatar/index.css",
     "description": "A person's picture or initials on a soft color of their own"
   },
   {
     "id": "breadcrumb",
     "name": "Breadcrumb",
     "section": "components",
-    "codePath": "/catalog/code/components/breadcrumb.tsx",
+    "codePath": "/catalog/code/components/breadcrumb/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/breadcrumb.css",
+    "stylePath": "/catalog/code/components/breadcrumb/index.css",
     "description": "Where a page sits and the way back up"
   },
   {
     "id": "card",
     "name": "Card",
     "section": "components",
-    "codePath": "/catalog/code/components/card.tsx",
+    "codePath": "/catalog/code/components/card/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/card.css",
+    "stylePath": "/catalog/code/components/card/index.css",
     "description": "The card every screen is built from"
   },
   {
     "id": "checkbox",
     "name": "Checkbox",
     "section": "components",
-    "codePath": "/catalog/code/components/checkbox.tsx",
+    "codePath": "/catalog/code/components/checkbox/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/checkbox.css",
+    "stylePath": "/catalog/code/components/checkbox/index.css",
     "description": "A real checkbox with a label and a second line, a some-of-them state for Select all, an error and a card row"
   },
   {
     "id": "color-picker",
     "name": "Color Picker",
     "section": "components",
-    "codePath": "/catalog/code/components/color-picker.tsx",
+    "codePath": "/catalog/code/components/color-picker/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/color-picker.css",
+    "stylePath": "/catalog/code/components/color-picker/index.css",
     "description": "A swatch button that opens a color card"
   },
   {
     "id": "date-picker",
     "name": "Date Picker",
     "section": "components",
-    "codePath": "/catalog/code/components/date-picker.tsx",
+    "codePath": "/catalog/code/components/date-picker/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/date-picker.css",
+    "stylePath": "/catalog/code/components/date-picker/index.css",
     "description": "Pick one day in the Text Field's look"
   },
   {
     "id": "dropdown-menu",
     "name": "Dropdown Menu",
     "section": "components",
-    "codePath": "/catalog/code/components/dropdown-menu.tsx",
+    "codePath": "/catalog/code/components/dropdown-menu/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/dropdown-menu.css",
+    "stylePath": "/catalog/code/components/dropdown-menu/index.css",
     "description": "Actions and choices behind any trigger"
   },
   {
     "id": "pagination",
     "name": "Pagination",
     "section": "components",
-    "codePath": "/catalog/code/components/pagination.tsx",
+    "codePath": "/catalog/code/components/pagination/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/pagination.css",
+    "stylePath": "/catalog/code/components/pagination/index.css",
     "description": "Pages of a long list"
   },
   {
     "id": "popover",
     "name": "Popover",
     "section": "components",
-    "codePath": "/catalog/code/components/popover.tsx",
+    "codePath": "/catalog/code/components/popover/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/popover.css",
+    "stylePath": "/catalog/code/components/popover/index.css",
     "description": "A small floating card attached to its trigger"
   },
   {
     "id": "rating",
     "name": "Rating",
     "section": "components",
-    "codePath": "/catalog/code/components/rating.tsx",
+    "codePath": "/catalog/code/components/rating/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/rating.css",
+    "stylePath": "/catalog/code/components/rating/index.css",
     "description": "Stars or thumbs up and down for an AI answer"
   },
   {
     "id": "select",
     "name": "Select",
     "section": "components",
-    "codePath": "/catalog/code/components/select.tsx",
+    "codePath": "/catalog/code/components/select/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/select.css",
+    "stylePath": "/catalog/code/components/select/index.css",
     "description": "Pick one option in the Text Field's look"
   },
   {
     "id": "switch",
     "name": "Switch",
     "section": "components",
-    "codePath": "/catalog/code/components/switch.tsx",
+    "codePath": "/catalog/code/components/switch/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/switch.css",
+    "stylePath": "/catalog/code/components/switch/index.css",
     "description": "On or off for things that apply right away"
   },
   {
     "id": "tag-input",
     "name": "Tag Input",
     "section": "components",
-    "codePath": "/catalog/code/components/tag-input.tsx",
+    "codePath": "/catalog/code/components/tag-input/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/tag-input.css",
+    "stylePath": "/catalog/code/components/tag-input/index.css",
     "description": "Several values in one field as chips"
   },
   {
     "id": "text-area",
     "name": "Text Area",
     "section": "components",
-    "codePath": "/catalog/code/components/text-area.tsx",
+    "codePath": "/catalog/code/components/text-area/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/text-area.css",
+    "stylePath": "/catalog/code/components/text-area/index.css",
     "description": "The multi-line twin of the Text Field"
   },
   {
     "id": "text-field",
     "name": "Text Field",
     "section": "components",
-    "codePath": "/catalog/code/components/text-field.tsx",
+    "codePath": "/catalog/code/components/text-field/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/text-field.css",
+    "stylePath": "/catalog/code/components/text-field/index.css",
     "description": "One input for every form"
   },
   {
     "id": "time-picker",
     "name": "Time Picker",
     "section": "components",
-    "codePath": "/catalog/code/components/time-picker.tsx",
+    "codePath": "/catalog/code/components/time-picker/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/time-picker.css",
+    "stylePath": "/catalog/code/components/time-picker/index.css",
     "description": "A time of day you type or pick"
   },
   {
     "id": "combobox",
     "name": "Combobox",
     "section": "components",
-    "codePath": "/catalog/code/components/combobox.tsx",
+    "codePath": "/catalog/code/components/combobox/index.tsx",
     "access": "pro"
   },
   {
     "id": "command-menu",
     "name": "Command Menu",
     "section": "components",
-    "codePath": "/catalog/code/components/command-menu.tsx",
+    "codePath": "/catalog/code/components/command-menu/index.tsx",
     "access": "pro"
   },
   {
     "id": "context-menu",
     "name": "Context Menu",
     "section": "components",
-    "codePath": "/catalog/code/components/context-menu.tsx",
+    "codePath": "/catalog/code/components/context-menu/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/context-menu.css",
+    "stylePath": "/catalog/code/components/context-menu/index.css",
     "description": "The menu a right-click opens, right at the pointer"
   },
   {
     "id": "date-range-picker",
     "name": "Date Range Picker",
     "section": "components",
-    "codePath": "/catalog/code/components/date-range-picker.tsx",
+    "codePath": "/catalog/code/components/date-range-picker/index.tsx",
     "access": "pro"
   },
   {
     "id": "dropzone",
     "name": "Dropzone",
     "section": "components",
-    "codePath": "/catalog/code/components/dropzone.tsx",
+    "codePath": "/catalog/code/components/dropzone/index.tsx",
     "access": "pro"
   },
   {
     "id": "hover-card",
     "name": "Hover Card",
     "section": "components",
-    "codePath": "/catalog/code/components/hover-card.tsx",
+    "codePath": "/catalog/code/components/hover-card/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/hover-card.css",
+    "stylePath": "/catalog/code/components/hover-card/index.css",
     "description": "A preview of what a link or name points to"
   },
   {
     "id": "otp-input",
     "name": "OTP Input",
     "section": "components",
-    "codePath": "/catalog/code/components/otp-input.tsx",
+    "codePath": "/catalog/code/components/otp-input/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/otp-input.css",
+    "stylePath": "/catalog/code/components/otp-input/index.css",
     "description": "The verification code field done right"
   },
   {
     "id": "segmented-control",
     "name": "Segmented Control",
     "section": "components",
-    "codePath": "/catalog/code/components/segmented-control.tsx",
+    "codePath": "/catalog/code/components/segmented-control/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/segmented-control.css",
+    "stylePath": "/catalog/code/components/segmented-control/index.css",
     "description": "Switch between two to six options"
   },
   {
     "id": "stepper-form",
     "name": "Stepper Form",
     "section": "components",
-    "codePath": "/catalog/code/components/stepper-form.tsx",
+    "codePath": "/catalog/code/components/stepper-form/index.tsx",
     "access": "pro"
   },
   {
     "id": "toaster",
     "name": "Toaster",
     "section": "components",
-    "codePath": "/catalog/code/components/toaster.tsx",
+    "codePath": "/catalog/code/components/toaster/index.tsx",
     "access": "pro"
   },
   {
     "id": "usage-meter",
     "name": "Usage Meter",
     "section": "components",
-    "codePath": "/catalog/code/components/usage-meter.tsx",
+    "codePath": "/catalog/code/components/usage-meter/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-checkpoints",
     "name": "Agent Checkpoints",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-checkpoints.tsx",
+    "codePath": "/catalog/code/components/agent-checkpoints/index.tsx",
     "sourceFiles": [
-      "/catalog/code/components/agent-checkpoints.css",
+      "/catalog/code/components/agent-checkpoints/index.css",
       "/catalog/code/components/agent-checkpoint-run.ts",
       "/catalog/code/components/agent-checkpoint-icons.tsx"
     ],
@@ -290,9 +290,9 @@
     "id": "agent-crew",
     "name": "Agent Crew",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-crew.tsx",
+    "codePath": "/catalog/code/components/agent-crew/index.tsx",
     "sourceFiles": [
-      "/catalog/code/components/agent-crew.css",
+      "/catalog/code/components/agent-crew/index.css",
       "/catalog/code/components/agent-crew-data.ts"
     ],
     "access": "pro"
@@ -301,1737 +301,1737 @@
     "id": "agent-cursors",
     "name": "Agent Cursors",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-cursors.tsx",
+    "codePath": "/catalog/code/components/agent-cursors/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-finder",
     "name": "Agent Finder",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-finder.tsx",
+    "codePath": "/catalog/code/components/agent-finder/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-findings",
     "name": "Agent Findings",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-findings.tsx",
+    "codePath": "/catalog/code/components/agent-findings/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-flame-graph",
     "name": "Agent Flame Graph",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-flame-graph.tsx",
+    "codePath": "/catalog/code/components/agent-flame-graph/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-fleet",
     "name": "Agent Fleet",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-fleet.tsx",
+    "codePath": "/catalog/code/components/agent-fleet/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-graph",
     "name": "Agent Graph",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-graph.tsx",
+    "codePath": "/catalog/code/components/agent-graph/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-handoff",
     "name": "Agent Handoff",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-handoff.tsx",
+    "codePath": "/catalog/code/components/agent-handoff/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-inbox",
     "name": "Agent Inbox",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-inbox.tsx",
+    "codePath": "/catalog/code/components/agent-inbox/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-issue-stack",
     "name": "Agent Issue Stack",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-issue-stack.tsx",
+    "codePath": "/catalog/code/components/agent-issue-stack/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-lanes",
     "name": "Agent Lanes",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-lanes.tsx",
+    "codePath": "/catalog/code/components/agent-lanes/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-ledger",
     "name": "Agent Ledger",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-ledger.tsx",
+    "codePath": "/catalog/code/components/agent-ledger/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-loop",
     "name": "Agent Loop",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-loop.tsx",
+    "codePath": "/catalog/code/components/agent-loop/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-metro-map",
     "name": "Agent Metro Map",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-metro-map.tsx",
+    "codePath": "/catalog/code/components/agent-metro-map/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-monitor",
     "name": "Agent Monitor",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-monitor.tsx",
+    "codePath": "/catalog/code/components/agent-monitor/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-org-chart",
     "name": "Agent Org Chart",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-org-chart.tsx",
+    "codePath": "/catalog/code/components/agent-org-chart/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-overlap-map",
     "name": "Agent Overlap Map",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-overlap-map.tsx",
+    "codePath": "/catalog/code/components/agent-overlap-map/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-queue",
     "name": "Agent Queue",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-queue.tsx",
+    "codePath": "/catalog/code/components/agent-queue/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-recap",
     "name": "Agent Recap",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-recap.tsx",
+    "codePath": "/catalog/code/components/agent-recap/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-router",
     "name": "Agent Router",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-router.tsx",
+    "codePath": "/catalog/code/components/agent-router/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-sequence",
     "name": "Agent Sequence",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-sequence.tsx",
+    "codePath": "/catalog/code/components/agent-sequence/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-state-machine",
     "name": "Agent State Machine",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-state-machine.tsx",
+    "codePath": "/catalog/code/components/agent-state-machine/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-steering",
     "name": "Agent Steering",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-steering.tsx",
+    "codePath": "/catalog/code/components/agent-steering/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-time-split",
     "name": "Agent Time Split",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-time-split.tsx",
+    "codePath": "/catalog/code/components/agent-time-split/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-timing",
     "name": "Agent Timing",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-timing.tsx",
+    "codePath": "/catalog/code/components/agent-timing/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-trail",
     "name": "Agent Trail",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-trail.tsx",
+    "codePath": "/catalog/code/components/agent-trail/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-tree",
     "name": "Agent Tree",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-tree.tsx",
+    "codePath": "/catalog/code/components/agent-tree/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-workbench",
     "name": "Agent Workbench",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-workbench.tsx",
+    "codePath": "/catalog/code/components/agent-workbench/index.tsx",
     "access": "pro"
   },
   {
     "id": "approval-gates",
     "name": "Approval Gates",
     "section": "components",
-    "codePath": "/catalog/code/components/approval-gates.tsx",
+    "codePath": "/catalog/code/components/approval-gates/index.tsx",
     "access": "pro"
   },
   {
     "id": "autonomy-dial",
     "name": "Autonomy Dial",
     "section": "components",
-    "codePath": "/catalog/code/components/autonomy-dial.tsx",
+    "codePath": "/catalog/code/components/autonomy-dial/index.tsx",
     "access": "pro"
   },
   {
     "id": "away-summary",
     "name": "Away Summary",
     "section": "components",
-    "codePath": "/catalog/code/components/away-summary.tsx",
+    "codePath": "/catalog/code/components/away-summary/index.tsx",
     "access": "pro"
   },
   {
     "id": "cited-answer",
     "name": "Cited Answer",
     "section": "components",
-    "codePath": "/catalog/code/components/cited-answer.tsx",
+    "codePath": "/catalog/code/components/cited-answer/index.tsx",
     "access": "pro"
   },
   {
     "id": "code-block",
     "name": "Code Block",
     "section": "components",
-    "codePath": "/catalog/code/components/code-block.tsx",
+    "codePath": "/catalog/code/components/code-block/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/code-block.css",
+    "stylePath": "/catalog/code/components/code-block/index.css",
     "description": "Code to read and copy"
   },
   {
     "id": "collaboration-stream",
     "name": "Collaboration Stream",
     "section": "components",
-    "codePath": "/catalog/code/components/collaboration-stream.tsx",
+    "codePath": "/catalog/code/components/collaboration-stream/index.tsx",
     "access": "pro"
   },
   {
     "id": "compact-breakdown",
     "name": "Compact Breakdown",
     "section": "components",
-    "codePath": "/catalog/code/components/compact-breakdown.tsx",
+    "codePath": "/catalog/code/components/compact-breakdown/index.tsx",
     "access": "pro"
   },
   {
     "id": "conflict-radar",
     "name": "Conflict Radar",
     "section": "components",
-    "codePath": "/catalog/code/components/conflict-radar.tsx",
+    "codePath": "/catalog/code/components/conflict-radar/index.tsx",
     "access": "pro"
   },
   {
     "id": "context-compaction",
     "name": "Context Compaction",
     "section": "components",
-    "codePath": "/catalog/code/components/context-compaction.tsx",
+    "codePath": "/catalog/code/components/context-compaction/index.tsx",
     "access": "pro"
   },
   {
     "id": "context-map",
     "name": "Context Map",
     "section": "components",
-    "codePath": "/catalog/code/components/context-map.tsx",
+    "codePath": "/catalog/code/components/context-map/index.tsx",
     "access": "pro"
   },
   {
     "id": "context-window",
     "name": "Context Window",
     "section": "components",
-    "codePath": "/catalog/code/components/context-window.tsx",
+    "codePath": "/catalog/code/components/context-window/index.tsx",
     "access": "pro"
   },
   {
     "id": "cost-waterfall",
     "name": "Cost Waterfall",
     "section": "components",
-    "codePath": "/catalog/code/components/cost-waterfall.tsx",
+    "codePath": "/catalog/code/components/cost-waterfall/index.tsx",
     "access": "pro"
   },
   {
     "id": "critical-path",
     "name": "Critical Path",
     "section": "components",
-    "codePath": "/catalog/code/components/critical-path.tsx",
+    "codePath": "/catalog/code/components/critical-path/index.tsx",
     "access": "pro"
   },
   {
     "id": "decision-card",
     "name": "Decision Card",
     "section": "components",
-    "codePath": "/catalog/code/components/decision-card.tsx",
+    "codePath": "/catalog/code/components/decision-card/index.tsx",
     "access": "pro"
   },
   {
     "id": "decision-table",
     "name": "Decision Table",
     "section": "components",
-    "codePath": "/catalog/code/components/decision-table.tsx",
+    "codePath": "/catalog/code/components/decision-table/index.tsx",
     "access": "pro"
   },
   {
     "id": "decision-tree",
     "name": "Decision Tree",
     "section": "components",
-    "codePath": "/catalog/code/components/decision-tree.tsx",
+    "codePath": "/catalog/code/components/decision-tree/index.tsx",
     "access": "pro"
   },
   {
     "id": "deep-research-progress",
     "name": "Deep Research Progress",
     "section": "components",
-    "codePath": "/catalog/code/components/deep-research-progress.tsx",
+    "codePath": "/catalog/code/components/deep-research-progress/index.tsx",
     "access": "pro"
   },
   {
     "id": "delegate-board",
     "name": "Delegate Board",
     "section": "components",
-    "codePath": "/catalog/code/components/delegate-board.tsx",
+    "codePath": "/catalog/code/components/delegate-board/index.tsx",
     "access": "pro"
   },
   {
     "id": "dialog",
     "name": "Dialog",
     "section": "components",
-    "codePath": "/catalog/code/components/dialog.tsx",
+    "codePath": "/catalog/code/components/dialog/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/dialog.css",
+    "stylePath": "/catalog/code/components/dialog/index.css",
     "description": "A modal window on a dimmed backdrop"
   },
   {
     "id": "experiment-card",
     "name": "Experiment Card",
     "section": "components",
-    "codePath": "/catalog/code/components/experiment-card.tsx",
+    "codePath": "/catalog/code/components/experiment-card/index.tsx",
     "access": "pro"
   },
   {
     "id": "fallback-chain",
     "name": "Fallback Chain",
     "section": "components",
-    "codePath": "/catalog/code/components/fallback-chain.tsx",
+    "codePath": "/catalog/code/components/fallback-chain/index.tsx",
     "access": "pro"
   },
   {
     "id": "fan-out-grid",
     "name": "Fan-out Grid",
     "section": "components",
-    "codePath": "/catalog/code/components/fan-out-grid.tsx",
+    "codePath": "/catalog/code/components/fan-out-grid/index.tsx",
     "access": "pro"
   },
   {
     "id": "form-field",
     "name": "Form Field",
     "section": "components",
-    "codePath": "/catalog/code/components/form-field.tsx",
+    "codePath": "/catalog/code/components/form-field/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/form-field.css",
+    "stylePath": "/catalog/code/components/form-field/index.css",
     "description": "The frame around any control"
   },
   {
     "id": "guardrail-funnel",
     "name": "Guardrail Funnel",
     "section": "components",
-    "codePath": "/catalog/code/components/guardrail-funnel.tsx",
+    "codePath": "/catalog/code/components/guardrail-funnel/index.tsx",
     "access": "pro"
   },
   {
     "id": "handoff-relay",
     "name": "Handoff Relay",
     "section": "components",
-    "codePath": "/catalog/code/components/handoff-relay.tsx",
+    "codePath": "/catalog/code/components/handoff-relay/index.tsx",
     "access": "pro"
   },
   {
     "id": "handoff-swimlanes",
     "name": "Handoff Swimlanes",
     "section": "components",
-    "codePath": "/catalog/code/components/handoff-swimlanes.tsx",
+    "codePath": "/catalog/code/components/handoff-swimlanes/index.tsx",
     "access": "pro"
   },
   {
     "id": "integration-picker",
     "name": "Integration Picker",
     "section": "components",
-    "codePath": "/catalog/code/components/integration-picker.tsx",
+    "codePath": "/catalog/code/components/integration-picker/index.tsx",
     "access": "pro"
   },
   {
     "id": "integration-settings",
     "name": "Integration Settings",
     "section": "components",
-    "codePath": "/catalog/code/components/integration-settings.tsx",
+    "codePath": "/catalog/code/components/integration-settings/index.tsx",
     "access": "pro"
   },
   {
     "id": "judge-bracket",
     "name": "Judge Bracket",
     "section": "components",
-    "codePath": "/catalog/code/components/judge-bracket.tsx",
+    "codePath": "/catalog/code/components/judge-bracket/index.tsx",
     "access": "pro"
   },
   {
     "id": "kpi-chart",
     "name": "KPI Chart",
     "section": "components",
-    "codePath": "/catalog/code/components/kpi-chart.tsx",
+    "codePath": "/catalog/code/components/kpi-chart/index.tsx",
     "access": "pro"
   },
   {
     "id": "latency-range",
     "name": "Latency Range",
     "section": "components",
-    "codePath": "/catalog/code/components/latency-range.tsx",
+    "codePath": "/catalog/code/components/latency-range/index.tsx",
     "access": "pro"
   },
   {
     "id": "memory-graph",
     "name": "Memory Graph",
     "section": "components",
-    "codePath": "/catalog/code/components/memory-graph.tsx",
+    "codePath": "/catalog/code/components/memory-graph/index.tsx",
     "access": "pro"
   },
   {
     "id": "memory-panel",
     "name": "Memory Panel",
     "section": "components",
-    "codePath": "/catalog/code/components/memory-panel.tsx",
+    "codePath": "/catalog/code/components/memory-panel/index.tsx",
     "access": "pro"
   },
   {
     "id": "message-actions",
     "name": "Message Actions",
     "section": "components",
-    "codePath": "/catalog/code/components/message-actions.tsx",
+    "codePath": "/catalog/code/components/message-actions/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/message-actions.css",
+    "stylePath": "/catalog/code/components/message-actions/index.css",
     "description": "The quiet bar under an AI message"
   },
   {
     "id": "metering-chart",
     "name": "Metering Chart",
     "section": "components",
-    "codePath": "/catalog/code/components/metering-chart.tsx",
+    "codePath": "/catalog/code/components/metering-chart/index.tsx",
     "access": "pro"
   },
   {
     "id": "model-picker",
     "name": "Model Picker",
     "section": "components",
-    "codePath": "/catalog/code/components/model-picker.tsx",
+    "codePath": "/catalog/code/components/model-picker/index.tsx",
     "access": "pro"
   },
   {
     "id": "model-router",
     "name": "Model Router",
     "section": "components",
-    "codePath": "/catalog/code/components/model-router.tsx",
+    "codePath": "/catalog/code/components/model-router/index.tsx",
     "access": "pro"
   },
   {
     "id": "model-usage",
     "name": "Model Usage",
     "section": "components",
-    "codePath": "/catalog/code/components/model-usage.tsx",
+    "codePath": "/catalog/code/components/model-usage/index.tsx",
     "access": "pro"
   },
   {
     "id": "number-input",
     "name": "Number Input",
     "section": "components",
-    "codePath": "/catalog/code/components/number-input.tsx",
+    "codePath": "/catalog/code/components/number-input/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/number-input.css",
+    "stylePath": "/catalog/code/components/number-input/index.css",
     "description": "A field for one number"
   },
   {
     "id": "parallel-attempts",
     "name": "Parallel Attempts",
     "section": "components",
-    "codePath": "/catalog/code/components/parallel-attempts.tsx",
+    "codePath": "/catalog/code/components/parallel-attempts/index.tsx",
     "access": "pro"
   },
   {
     "id": "permission-request",
     "name": "Permission Request",
     "section": "components",
-    "codePath": "/catalog/code/components/permission-request.tsx",
+    "codePath": "/catalog/code/components/permission-request/index.tsx",
     "access": "pro"
   },
   {
     "id": "petri-net",
     "name": "Petri Net",
     "section": "components",
-    "codePath": "/catalog/code/components/petri-net.tsx",
+    "codePath": "/catalog/code/components/petri-net/index.tsx",
     "access": "pro"
   },
   {
     "id": "plan-vs-actual",
     "name": "Plan vs Actual",
     "section": "components",
-    "codePath": "/catalog/code/components/plan-vs-actual.tsx",
+    "codePath": "/catalog/code/components/plan-vs-actual/index.tsx",
     "access": "pro"
   },
   {
     "id": "profile-menu",
     "name": "Profile Menu",
     "section": "components",
-    "codePath": "/catalog/code/components/profile-menu.tsx",
+    "codePath": "/catalog/code/components/profile-menu/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/profile-menu.css",
+    "stylePath": "/catalog/code/components/profile-menu/index.css",
     "description": "Account card with the signed-in user, menu actions and profile setup progress"
   },
   {
     "id": "project-card",
     "name": "Project Card",
     "section": "components",
-    "codePath": "/catalog/code/components/project-card.tsx",
+    "codePath": "/catalog/code/components/project-card/index.tsx",
     "access": "pro"
   },
   {
     "id": "prompt-library",
     "name": "Prompt Library",
     "section": "components",
-    "codePath": "/catalog/code/components/prompt-library.tsx",
+    "codePath": "/catalog/code/components/prompt-library/index.tsx",
     "access": "pro"
   },
   {
     "id": "reasoning-summary",
     "name": "Reasoning Summary",
     "section": "components",
-    "codePath": "/catalog/code/components/reasoning-summary.tsx",
+    "codePath": "/catalog/code/components/reasoning-summary/index.tsx",
     "access": "pro"
   },
   {
     "id": "repo-map",
     "name": "Repo Map",
     "section": "components",
-    "codePath": "/catalog/code/components/repo-map.tsx",
+    "codePath": "/catalog/code/components/repo-map/index.tsx",
     "access": "pro"
   },
   {
     "id": "review-center",
     "name": "Review Center",
     "section": "components",
-    "codePath": "/catalog/code/components/review-center.tsx",
+    "codePath": "/catalog/code/components/review-center/index.tsx",
     "access": "pro"
   },
   {
     "id": "root-cause-tree",
     "name": "Root Cause Tree",
     "section": "components",
-    "codePath": "/catalog/code/components/root-cause-tree.tsx",
+    "codePath": "/catalog/code/components/root-cause-tree/index.tsx",
     "access": "pro"
   },
   {
     "id": "run-transit",
     "name": "Run Transit",
     "section": "components",
-    "codePath": "/catalog/code/components/run-transit.tsx",
+    "codePath": "/catalog/code/components/run-transit/index.tsx",
     "access": "pro"
   },
   {
     "id": "run-window",
     "name": "Run Window",
     "section": "components",
-    "codePath": "/catalog/code/components/run-window.tsx",
+    "codePath": "/catalog/code/components/run-window/index.tsx",
     "access": "pro"
   },
   {
     "id": "running-now",
     "name": "Running Now",
     "section": "components",
-    "codePath": "/catalog/code/components/running-now.tsx",
+    "codePath": "/catalog/code/components/running-now/index.tsx",
     "access": "pro"
   },
   {
     "id": "scheduled-runs",
     "name": "Scheduled Runs",
     "section": "components",
-    "codePath": "/catalog/code/components/scheduled-runs.tsx",
+    "codePath": "/catalog/code/components/scheduled-runs/index.tsx",
     "access": "pro"
   },
   {
     "id": "stat-card",
     "name": "Stat Card",
     "section": "components",
-    "codePath": "/catalog/code/components/stat-card.tsx",
+    "codePath": "/catalog/code/components/stat-card/index.tsx",
     "access": "pro"
   },
   {
     "id": "tips-panel",
     "name": "Tips Panel",
     "section": "components",
-    "codePath": "/catalog/code/components/tips-panel.tsx",
+    "codePath": "/catalog/code/components/tips-panel/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/tips-panel.css",
+    "stylePath": "/catalog/code/components/tips-panel/index.css",
     "description": "Grid of short tips with one action each"
   },
   {
     "id": "token-budget",
     "name": "Token Budget",
     "section": "components",
-    "codePath": "/catalog/code/components/token-budget.tsx",
+    "codePath": "/catalog/code/components/token-budget/index.tsx",
     "access": "pro"
   },
   {
     "id": "token-flow",
     "name": "Token Flow",
     "section": "components",
-    "codePath": "/catalog/code/components/token-flow.tsx",
+    "codePath": "/catalog/code/components/token-flow/index.tsx",
     "access": "pro"
   },
   {
     "id": "tool-access-map",
     "name": "Tool Access Map",
     "section": "components",
-    "codePath": "/catalog/code/components/tool-access-map.tsx",
+    "codePath": "/catalog/code/components/tool-access-map/index.tsx",
     "access": "pro"
   },
   {
     "id": "tool-activity",
     "name": "Tool Activity",
     "section": "components",
-    "codePath": "/catalog/code/components/tool-activity.tsx",
+    "codePath": "/catalog/code/components/tool-activity/index.tsx",
     "access": "pro"
   },
   {
     "id": "tool-call-card",
     "name": "Tool Call Card",
     "section": "components",
-    "codePath": "/catalog/code/components/tool-call-card.tsx",
+    "codePath": "/catalog/code/components/tool-call-card/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/tool-call-card.css",
+    "stylePath": "/catalog/code/components/tool-call-card/index.css",
     "description": "An agent's tool call in one line"
   },
   {
     "id": "tool-calls-network",
     "name": "Tool Calls Network",
     "section": "components",
-    "codePath": "/catalog/code/components/tool-calls-network.tsx",
+    "codePath": "/catalog/code/components/tool-calls-network/index.tsx",
     "access": "pro"
   },
   {
     "id": "tooltip",
     "name": "Tooltip",
     "section": "components",
-    "codePath": "/catalog/code/components/tooltip.tsx",
+    "codePath": "/catalog/code/components/tooltip/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/tooltip.css",
+    "stylePath": "/catalog/code/components/tooltip/index.css",
     "description": "A small dark label for one control"
   },
   {
     "id": "trace-waterfall",
     "name": "Trace Waterfall",
     "section": "components",
-    "codePath": "/catalog/code/components/trace-waterfall.tsx",
+    "codePath": "/catalog/code/components/trace-waterfall/index.tsx",
     "access": "pro"
   },
   {
     "id": "trend-chart",
     "name": "Trend Chart",
     "section": "components",
-    "codePath": "/catalog/code/components/trend-chart.tsx",
+    "codePath": "/catalog/code/components/trend-chart/index.tsx",
     "access": "pro"
   },
   {
     "id": "voice-session",
     "name": "Voice Session",
     "section": "components",
-    "codePath": "/catalog/code/components/voice-session.tsx",
+    "codePath": "/catalog/code/components/voice-session/index.tsx",
     "access": "pro"
   },
   {
     "id": "approval-card",
     "name": "Approval Card",
     "section": "components",
-    "codePath": "/catalog/code/components/approval-card.tsx",
+    "codePath": "/catalog/code/components/approval-card/index.tsx",
     "access": "pro"
   },
   {
     "id": "breakdown-chart",
     "name": "Breakdown Chart",
     "section": "components",
-    "codePath": "/catalog/code/components/breakdown-chart.tsx",
+    "codePath": "/catalog/code/components/breakdown-chart/index.tsx",
     "access": "pro"
   },
   {
     "id": "button",
     "name": "Button",
     "section": "components",
-    "codePath": "/catalog/code/components/button.tsx",
+    "codePath": "/catalog/code/components/button/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/button.css",
+    "stylePath": "/catalog/code/components/button/index.css",
     "description": "Primary, secondary, ghost and destructive buttons with icons, sizes and a shimmering loading state"
   },
   {
     "id": "data-table",
     "name": "Data Table",
     "section": "components",
-    "codePath": "/catalog/code/components/data-table.tsx",
+    "codePath": "/catalog/code/components/data-table/index.tsx",
     "access": "pro"
   },
   {
     "id": "filter-menu",
     "name": "Filter Menu",
     "section": "components",
-    "codePath": "/catalog/code/components/filter-menu.tsx",
+    "codePath": "/catalog/code/components/filter-menu/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/filter-menu.css",
+    "stylePath": "/catalog/code/components/filter-menu/index.css",
     "description": "Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control"
   },
   {
     "id": "flow-builder",
     "name": "Flow Builder",
     "section": "components",
-    "codePath": "/catalog/code/components/flow-builder.tsx",
+    "codePath": "/catalog/code/components/flow-builder/index.tsx",
     "access": "pro"
   },
   {
     "id": "reaction-bar",
     "name": "Reaction Bar",
     "section": "components",
-    "codePath": "/catalog/code/components/reaction-bar.tsx",
+    "codePath": "/catalog/code/components/reaction-bar/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/reaction-bar.css",
+    "stylePath": "/catalog/code/components/reaction-bar/index.css",
     "description": "Like, comment, repost and share in one pill"
   },
   {
     "id": "response-stream",
     "name": "Response Stream",
     "section": "components",
-    "codePath": "/catalog/code/components/response-stream.tsx",
+    "codePath": "/catalog/code/components/response-stream/index.tsx",
     "access": "pro"
   },
   {
     "id": "run-controls",
     "name": "Run Controls",
     "section": "components",
-    "codePath": "/catalog/code/components/run-controls.tsx",
+    "codePath": "/catalog/code/components/run-controls/index.tsx",
     "access": "pro"
   },
   {
     "id": "skeleton",
     "name": "Skeleton",
     "section": "components",
-    "codePath": "/catalog/code/components/skeleton.tsx",
+    "codePath": "/catalog/code/components/skeleton/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/skeleton.css",
+    "stylePath": "/catalog/code/components/skeleton/index.css",
     "description": "Gray shapes in the exact size of the content they stand in for"
   },
   {
     "id": "smart-recommendation",
     "name": "Smart Recommendation",
     "section": "components",
-    "codePath": "/catalog/code/components/smart-recommendation.tsx",
+    "codePath": "/catalog/code/components/smart-recommendation/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/smart-recommendation.css",
+    "stylePath": "/catalog/code/components/smart-recommendation/index.css",
     "description": "Suggestion card with a confidence signal, alternatives to switch to and accept with undo"
   },
   {
     "id": "spinner",
     "name": "Spinner",
     "section": "components",
-    "codePath": "/catalog/code/components/spinner.tsx",
+    "codePath": "/catalog/code/components/spinner/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/spinner.css",
+    "stylePath": "/catalog/code/components/spinner/index.css",
     "description": "A small turning arc for work that runs right now"
   },
   {
     "id": "agent-plan",
     "name": "Agent Plan",
     "section": "components",
-    "codePath": "/catalog/code/components/agent-plan.tsx",
+    "codePath": "/catalog/code/components/agent-plan/index.tsx",
     "access": "pro"
   },
   {
     "id": "billing-schedule",
     "name": "Billing Schedule",
     "section": "components",
-    "codePath": "/catalog/code/components/billing-schedule.tsx",
+    "codePath": "/catalog/code/components/billing-schedule/index.tsx",
     "access": "pro"
   },
   {
     "id": "change-summary",
     "name": "Change Summary",
     "section": "components",
-    "codePath": "/catalog/code/components/change-summary.tsx",
+    "codePath": "/catalog/code/components/change-summary/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/change-summary.css",
+    "stylePath": "/catalog/code/components/change-summary/index.css",
     "description": "What moved since last time"
   },
   {
     "id": "comments-panel",
     "name": "Comments Panel",
     "section": "components",
-    "codePath": "/catalog/code/components/comments-panel.tsx",
+    "codePath": "/catalog/code/components/comments-panel/index.tsx",
     "access": "pro"
   },
   {
     "id": "commit-trail",
     "name": "Commit Trail",
     "section": "components",
-    "codePath": "/catalog/code/components/commit-trail.tsx",
+    "codePath": "/catalog/code/components/commit-trail/index.tsx",
     "access": "pro"
   },
   {
     "id": "email-draft",
     "name": "Email Draft",
     "section": "components",
-    "codePath": "/catalog/code/components/email-draft.tsx",
+    "codePath": "/catalog/code/components/email-draft/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/email-draft.css",
+    "stylePath": "/catalog/code/components/email-draft/index.css",
     "description": "Agent-written email for review"
   },
   {
     "id": "icon-button",
     "name": "Icon Button",
     "section": "components",
-    "codePath": "/catalog/code/components/icon-button.tsx",
+    "codePath": "/catalog/code/components/icon-button/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/icon-button.css",
+    "stylePath": "/catalog/code/components/icon-button/index.css",
     "description": "A square button that is only an icon"
   },
   {
     "id": "progress-tracker",
     "name": "Progress Tracker",
     "section": "components",
-    "codePath": "/catalog/code/components/progress-tracker.tsx",
+    "codePath": "/catalog/code/components/progress-tracker/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/progress-tracker.css",
+    "stylePath": "/catalog/code/components/progress-tracker/index.css",
     "description": "Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play"
   },
   {
     "id": "tree-view",
     "name": "Tree View",
     "section": "components",
-    "codePath": "/catalog/code/components/tree-view.tsx",
+    "codePath": "/catalog/code/components/tree-view/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/tree-view.css",
+    "stylePath": "/catalog/code/components/tree-view/index.css",
     "description": "A nested list of folders and files or any hierarchy"
   },
   {
     "id": "comment-thread",
     "name": "Comment Thread",
     "section": "components",
-    "codePath": "/catalog/code/components/comment-thread.tsx",
+    "codePath": "/catalog/code/components/comment-thread/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/comment-thread.css",
+    "stylePath": "/catalog/code/components/comment-thread/index.css",
     "description": "One comment with replies"
   },
   {
     "id": "inline-diff",
     "name": "Inline Diff",
     "section": "components",
-    "codePath": "/catalog/code/components/inline-diff.tsx",
+    "codePath": "/catalog/code/components/inline-diff/index.tsx",
     "access": "pro"
   },
   {
     "id": "separator",
     "name": "Separator",
     "section": "components",
-    "codePath": "/catalog/code/components/separator.tsx",
+    "codePath": "/catalog/code/components/separator/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/separator.css",
+    "stylePath": "/catalog/code/components/separator/index.css",
     "description": "A thin line between groups"
   },
   {
     "id": "setup-guide",
     "name": "Setup Guide",
     "section": "components",
-    "codePath": "/catalog/code/components/setup-guide.tsx",
+    "codePath": "/catalog/code/components/setup-guide/index.tsx",
     "access": "pro"
   },
   {
     "id": "toggle-group",
     "name": "Toggle Group",
     "section": "components",
-    "codePath": "/catalog/code/components/toggle-group.tsx",
+    "codePath": "/catalog/code/components/toggle-group/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/toggle-group.css",
+    "stylePath": "/catalog/code/components/toggle-group/index.css",
     "description": "A row of toggle buttons"
   },
   {
     "id": "decision-inbox",
     "name": "Decision Inbox",
     "section": "components",
-    "codePath": "/catalog/code/components/decision-inbox.tsx",
+    "codePath": "/catalog/code/components/decision-inbox/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/decision-inbox.css",
+    "stylePath": "/catalog/code/components/decision-inbox/index.css",
     "description": "Open decisions with two quick answers each"
   },
   {
     "id": "kbd",
     "name": "Kbd",
     "section": "components",
-    "codePath": "/catalog/code/components/kbd.tsx",
+    "codePath": "/catalog/code/components/kbd/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/kbd.css",
+    "stylePath": "/catalog/code/components/kbd/index.css",
     "description": "A key chip for shortcuts"
   },
   {
     "id": "scroll-area",
     "name": "Scroll Area",
     "section": "components",
-    "codePath": "/catalog/code/components/scroll-area.tsx",
+    "codePath": "/catalog/code/components/scroll-area/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/scroll-area.css",
+    "stylePath": "/catalog/code/components/scroll-area/index.css",
     "description": "A box that scrolls the browser's own way with a slim scrollbar of its own"
   },
   {
     "id": "diff-timeline",
     "name": "Diff Timeline",
     "section": "components",
-    "codePath": "/catalog/code/components/diff-timeline.tsx",
+    "codePath": "/catalog/code/components/diff-timeline/index.tsx",
     "access": "pro"
   },
   {
     "id": "notification-stack",
     "name": "Notification Stack",
     "section": "components",
-    "codePath": "/catalog/code/components/notification-stack.tsx",
+    "codePath": "/catalog/code/components/notification-stack/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/notification-stack.css",
+    "stylePath": "/catalog/code/components/notification-stack/index.css",
     "description": "Notice cards stacked behind each other"
   },
   {
     "id": "rate-limit-planner",
     "name": "Rate Limit Planner",
     "section": "components",
-    "codePath": "/catalog/code/components/rate-limit-planner.tsx",
+    "codePath": "/catalog/code/components/rate-limit-planner/index.tsx",
     "access": "pro"
   },
   {
     "id": "resizable",
     "name": "Resizable",
     "section": "components",
-    "codePath": "/catalog/code/components/resizable.tsx",
+    "codePath": "/catalog/code/components/resizable/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/resizable.css",
+    "stylePath": "/catalog/code/components/resizable/index.css",
     "description": "Panes side by side or stacked with a line between them you can drag"
   },
   {
     "id": "empty-state",
     "name": "Empty State",
     "section": "components",
-    "codePath": "/catalog/code/components/empty-state.tsx",
+    "codePath": "/catalog/code/components/empty-state/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/components/empty-state.css",
+    "stylePath": "/catalog/code/components/empty-state/index.css",
     "description": "What a list, table or panel shows while it has nothing yet"
   },
   {
     "id": "app-shell-flat",
     "name": "App Shell Flat",
     "section": "screens",
-    "codePath": "/catalog/code/screens/app-shell-flat.tsx",
+    "codePath": "/catalog/code/screens/app-shell-flat/index.tsx",
     "access": "pro"
   },
   {
     "id": "app-shell",
     "name": "App Shell Inset",
     "section": "screens",
-    "codePath": "/catalog/code/screens/app-shell.tsx",
+    "codePath": "/catalog/code/screens/app-shell/index.tsx",
     "access": "pro"
   },
   {
     "id": "assistant-home",
     "name": "AI Chat / Start",
     "section": "screens",
-    "codePath": "/catalog/code/screens/assistant-home.tsx",
+    "codePath": "/catalog/code/screens/assistant-home/index.tsx",
     "access": "pro"
   },
   {
     "id": "assistant-overview",
     "name": "AI Chat / Overview",
     "section": "screens",
-    "codePath": "/catalog/code/screens/assistant-overview.tsx",
+    "codePath": "/catalog/code/screens/assistant-overview/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-chat",
     "name": "AI Chat / Agents",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-chat.tsx",
+    "codePath": "/catalog/code/screens/agent-chat/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-chat-rail",
     "name": "AI Chat / Double Sidebar",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-chat-rail.tsx",
+    "codePath": "/catalog/code/screens/agent-chat-rail/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-chat-progress",
     "name": "AI Chat / Progress",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-chat-progress.tsx",
+    "codePath": "/catalog/code/screens/agent-chat-progress/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-run",
     "name": "AI Chat / Run",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-run.tsx",
+    "codePath": "/catalog/code/screens/agent-run/index.tsx",
     "access": "pro"
   },
   {
     "id": "files",
     "name": "Folders / Overview",
     "section": "screens",
-    "codePath": "/catalog/code/screens/files.tsx",
+    "codePath": "/catalog/code/screens/files/index.tsx",
     "access": "pro"
   },
   {
     "id": "folder",
     "name": "Folders / Detail",
     "section": "screens",
-    "codePath": "/catalog/code/screens/folder.tsx",
+    "codePath": "/catalog/code/screens/folder/index.tsx",
     "access": "pro"
   },
   {
     "id": "integrations",
     "name": "Integrations",
     "section": "screens",
-    "codePath": "/catalog/code/screens/integrations.tsx",
+    "codePath": "/catalog/code/screens/integrations/index.tsx",
     "access": "pro"
   },
   {
     "id": "ai-chat-revenue",
     "name": "AI Chat / Revenue Analyst",
     "section": "screens",
-    "codePath": "/catalog/code/screens/ai-chat-revenue.tsx",
+    "codePath": "/catalog/code/screens/ai-chat-revenue/index.tsx",
     "access": "pro"
   },
   {
     "id": "ai-chat-spend",
     "name": "AI Chat / Spend Planner",
     "section": "screens",
-    "codePath": "/catalog/code/screens/ai-chat-spend.tsx",
+    "codePath": "/catalog/code/screens/ai-chat-spend/index.tsx",
     "access": "pro"
   },
   {
     "id": "ai-chat-agents",
     "name": "AI Chat / Agent Run",
     "section": "screens",
-    "codePath": "/catalog/code/screens/ai-chat-agents.tsx",
+    "codePath": "/catalog/code/screens/ai-chat-agents/index.tsx",
     "access": "pro"
   },
   {
     "id": "crm",
     "name": "CRM",
     "section": "screens",
-    "codePath": "/catalog/code/screens/crm.tsx",
+    "codePath": "/catalog/code/screens/crm/index.tsx",
     "access": "pro"
   },
   {
     "id": "kanban",
     "name": "Kanban Board",
     "section": "screens",
-    "codePath": "/catalog/code/screens/kanban.tsx",
+    "codePath": "/catalog/code/screens/kanban/index.tsx",
     "access": "pro"
   },
   {
     "id": "workflow-builder",
     "name": "Workflow Builder",
     "section": "screens",
-    "codePath": "/catalog/code/screens/workflow-builder.tsx",
+    "codePath": "/catalog/code/screens/workflow-builder/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-orchestration",
     "name": "Agent / Orchestration",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-orchestration.tsx",
+    "codePath": "/catalog/code/screens/agent-orchestration/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-thread",
     "name": "Agent / Thread",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-thread.tsx",
+    "codePath": "/catalog/code/screens/agent-thread/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-tool-calls",
     "name": "Agent / Tool Calls",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-tool-calls.tsx",
+    "codePath": "/catalog/code/screens/agent-tool-calls/index.tsx",
     "access": "pro"
   },
   {
     "id": "inbox",
     "name": "Agent / Inbox",
     "section": "screens",
-    "codePath": "/catalog/code/screens/inbox.tsx",
+    "codePath": "/catalog/code/screens/inbox/index.tsx",
     "access": "pro"
   },
   {
     "id": "prompt-explorer",
     "name": "AI Search / Prompt Explorer",
     "section": "screens",
-    "codePath": "/catalog/code/screens/prompt-explorer.tsx",
+    "codePath": "/catalog/code/screens/prompt-explorer/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-inbox-board",
     "name": "Agent / Inbox Board",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-inbox-board.tsx",
+    "codePath": "/catalog/code/screens/agent-inbox-board/index.tsx",
     "access": "pro"
   },
   {
     "id": "brand-regions",
     "name": "AI Search / Regions",
     "section": "screens",
-    "codePath": "/catalog/code/screens/brand-regions.tsx",
+    "codePath": "/catalog/code/screens/brand-regions/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-analytics",
     "name": "Agent / Model Usage",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-analytics.tsx",
+    "codePath": "/catalog/code/screens/agent-analytics/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-handoffs",
     "name": "Agent Run / Handoffs",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-handoffs.tsx",
+    "codePath": "/catalog/code/screens/agent-handoffs/index.tsx",
     "access": "pro"
   },
   {
     "id": "agents",
     "name": "Agent / Agents",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agents.tsx",
+    "codePath": "/catalog/code/screens/agents/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-run-detail",
     "name": "Agent / Run Detail",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-run-detail.tsx",
+    "codePath": "/catalog/code/screens/agent-run-detail/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-tasks",
     "name": "Agent / Tasks",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-tasks.tsx",
+    "codePath": "/catalog/code/screens/agent-tasks/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-memory",
     "name": "Agent / Memory",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-memory.tsx",
+    "codePath": "/catalog/code/screens/agent-memory/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-permissions",
     "name": "Agent / Permissions",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-permissions.tsx",
+    "codePath": "/catalog/code/screens/agent-permissions/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-usage",
     "name": "Agent / Usage",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-usage.tsx",
+    "codePath": "/catalog/code/screens/agent-usage/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-activity",
     "name": "Agent / Activity",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-activity.tsx",
+    "codePath": "/catalog/code/screens/agent-activity/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-schedules",
     "name": "Agent / Schedules",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-schedules.tsx",
+    "codePath": "/catalog/code/screens/agent-schedules/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-skills",
     "name": "Agent / Skills",
     "section": "screens",
-    "codePath": "/catalog/code/screens/agent-skills.tsx",
+    "codePath": "/catalog/code/screens/agent-skills/index.tsx",
     "access": "pro"
   },
   {
     "id": "analytics",
     "name": "Analytics",
     "section": "screens",
-    "codePath": "/catalog/code/screens/analytics.tsx",
+    "codePath": "/catalog/code/screens/analytics/index.tsx",
     "access": "pro"
   },
   {
     "id": "onboarding",
     "name": "Onboarding",
     "section": "screens",
-    "codePath": "/catalog/code/screens/onboarding.tsx",
+    "codePath": "/catalog/code/screens/onboarding/index.tsx",
     "access": "pro"
   },
   {
     "id": "onboarding-website",
     "name": "Onboarding / Website",
     "section": "screens",
-    "codePath": "/catalog/code/screens/onboarding-website.tsx",
+    "codePath": "/catalog/code/screens/onboarding-website/index.tsx",
     "access": "pro"
   },
   {
     "id": "onboarding-brand",
     "name": "Onboarding / Brand",
     "section": "screens",
-    "codePath": "/catalog/code/screens/onboarding-brand.tsx",
+    "codePath": "/catalog/code/screens/onboarding-brand/index.tsx",
     "access": "pro"
   },
   {
     "id": "onboarding-tone",
     "name": "Onboarding / Tone",
     "section": "screens",
-    "codePath": "/catalog/code/screens/onboarding-tone.tsx",
+    "codePath": "/catalog/code/screens/onboarding-tone/index.tsx",
     "access": "pro"
   },
   {
     "id": "onboarding-ready",
     "name": "Onboarding / Ready",
     "section": "screens",
-    "codePath": "/catalog/code/screens/onboarding-ready.tsx",
+    "codePath": "/catalog/code/screens/onboarding-ready/index.tsx",
     "access": "pro"
   },
   {
     "id": "evals",
     "name": "Evals",
     "section": "screens",
-    "codePath": "/catalog/code/screens/evals.tsx",
+    "codePath": "/catalog/code/screens/evals/index.tsx",
     "access": "pro"
   },
   {
     "id": "settings-preferences",
     "name": "Settings / Preferences",
     "section": "screens",
-    "codePath": "/catalog/code/screens/settings-preferences.tsx",
+    "codePath": "/catalog/code/screens/settings-preferences/index.tsx",
     "access": "pro"
   },
   {
     "id": "settings-notifications",
     "name": "Settings / Notifications",
     "section": "screens",
-    "codePath": "/catalog/code/screens/settings-notifications.tsx",
+    "codePath": "/catalog/code/screens/settings-notifications/index.tsx",
     "access": "pro"
   },
   {
     "id": "settings-privacy",
     "name": "Settings / Privacy",
     "section": "screens",
-    "codePath": "/catalog/code/screens/settings-privacy.tsx",
+    "codePath": "/catalog/code/screens/settings-privacy/index.tsx",
     "access": "pro"
   },
   {
     "id": "settings-subscription",
     "name": "Settings / Billing",
     "section": "screens",
-    "codePath": "/catalog/code/screens/settings-subscription.tsx",
+    "codePath": "/catalog/code/screens/settings-subscription/index.tsx",
     "access": "pro"
   },
   {
     "id": "settings-general",
     "name": "Settings / General",
     "section": "screens",
-    "codePath": "/catalog/code/screens/settings-general.tsx",
+    "codePath": "/catalog/code/screens/settings-general/index.tsx",
     "access": "pro"
   },
   {
     "id": "settings-profile",
     "name": "Settings / Profile",
     "section": "screens",
-    "codePath": "/catalog/code/screens/settings-profile.tsx",
+    "codePath": "/catalog/code/screens/settings-profile/index.tsx",
     "access": "pro"
   },
   {
     "id": "settings-members",
     "name": "Settings / Teams",
     "section": "screens",
-    "codePath": "/catalog/code/screens/settings-members.tsx",
+    "codePath": "/catalog/code/screens/settings-members/index.tsx",
     "access": "pro"
   },
   {
     "id": "settings-models",
     "name": "Settings / Models",
     "section": "screens",
-    "codePath": "/catalog/code/screens/settings-models.tsx",
+    "codePath": "/catalog/code/screens/settings-models/index.tsx",
     "access": "pro"
   },
   {
     "id": "settings-security",
     "name": "Settings / Security",
     "section": "screens",
-    "codePath": "/catalog/code/screens/settings-security.tsx",
+    "codePath": "/catalog/code/screens/settings-security/index.tsx",
     "access": "pro"
   },
   {
     "id": "client-context",
     "name": "Client Context",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/client-context.tsx",
+    "codePath": "/catalog/code/blocks/client-context/index.tsx",
     "access": "pro"
   },
   {
     "id": "invoice-credit",
     "name": "Invoice & Credit Note",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/invoice-credit.tsx",
+    "codePath": "/catalog/code/blocks/invoice-credit/index.tsx",
     "access": "pro"
   },
   {
     "id": "logo-marquee",
     "name": "Logo Marquee",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/logo-marquee.tsx",
+    "codePath": "/catalog/code/blocks/logo-marquee/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/blocks/logo-marquee.css",
-    "description": "The endless “Trusted by” strip"
+    "stylePath": "/catalog/code/blocks/logo-marquee/index.css",
+    "description": "The endless \u201cTrusted by\u201d strip"
   },
   {
     "id": "metrics-dashboard",
     "name": "Metrics Dashboard",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/metrics-dashboard.tsx",
+    "codePath": "/catalog/code/blocks/metrics-dashboard/index.tsx",
     "access": "pro"
   },
   {
     "id": "pricing-plans",
     "name": "Pricing Plans",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/pricing-plans.tsx",
+    "codePath": "/catalog/code/blocks/pricing-plans/index.tsx",
     "access": "pro"
   },
   {
     "id": "task-board",
     "name": "Task Board",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/task-board.tsx",
+    "codePath": "/catalog/code/blocks/task-board/index.tsx",
     "access": "pro"
   },
   {
     "id": "testimonial-wall",
     "name": "Testimonial Wall",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/testimonial-wall.tsx",
+    "codePath": "/catalog/code/blocks/testimonial-wall/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/blocks/testimonial-wall.css",
+    "stylePath": "/catalog/code/blocks/testimonial-wall/index.css",
     "description": "The landing-page wall of quotes"
   },
   {
     "id": "agent-overview",
     "name": "Agent Overview",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/agent-overview.tsx",
+    "codePath": "/catalog/code/blocks/agent-overview/index.tsx",
     "access": "pro"
   },
   {
     "id": "app-directory",
     "name": "App Directory",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/app-directory.tsx",
+    "codePath": "/catalog/code/blocks/app-directory/index.tsx",
     "access": "pro"
   },
   {
     "id": "kpi-board",
     "name": "KPI Board",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/kpi-board.tsx",
+    "codePath": "/catalog/code/blocks/kpi-board/index.tsx",
     "access": "pro"
   },
   {
     "id": "run-inspector",
     "name": "Run Inspector",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/run-inspector.tsx",
+    "codePath": "/catalog/code/blocks/run-inspector/index.tsx",
     "access": "pro"
   },
   {
     "id": "revenue-chat",
     "name": "Revenue Chat",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/revenue-chat.tsx",
+    "codePath": "/catalog/code/blocks/revenue-chat/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-gallery",
     "name": "Agent Gallery",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/agent-gallery.tsx",
+    "codePath": "/catalog/code/blocks/agent-gallery/index.tsx",
     "access": "pro"
   },
   {
     "id": "mission-control",
     "name": "Mission Control",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/mission-control.tsx",
+    "codePath": "/catalog/code/blocks/mission-control/index.tsx",
     "access": "pro"
   },
   {
     "id": "mission-timeline",
     "name": "Mission Timeline",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/mission-timeline.tsx",
+    "codePath": "/catalog/code/blocks/mission-timeline/index.tsx",
     "access": "pro"
   },
   {
     "id": "live-session",
     "name": "Live Session",
     "section": "blocks",
-    "codePath": "/catalog/code/blocks/live-session.tsx",
+    "codePath": "/catalog/code/blocks/live-session/index.tsx",
     "access": "pro"
   },
   {
     "id": "cover-flow",
     "name": "Cover Flow",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/cover-flow.tsx",
+    "codePath": "/catalog/code/illustrations/cover-flow/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/cover-flow.css",
+    "stylePath": "/catalog/code/illustrations/cover-flow/index.css",
     "description": "Browse covers in 3D"
   },
   {
     "id": "frost-cloud",
     "name": "Frost Cloud",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/frost-cloud.tsx",
+    "codePath": "/catalog/code/illustrations/frost-cloud/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/frost-cloud.css",
+    "stylePath": "/catalog/code/illustrations/frost-cloud/index.css",
     "description": "A frosted white cloud with eyes cut out of it, on a blue or red-orange sky"
   },
   {
     "id": "glow-cloud",
     "name": "Glow Cloud",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/glow-cloud.tsx",
+    "codePath": "/catalog/code/illustrations/glow-cloud/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/glow-cloud.css",
+    "stylePath": "/catalog/code/illustrations/glow-cloud/index.css",
     "description": "A glowing cloud with eyes in red-orange or blue"
   },
   {
     "id": "glow-keyboard",
     "name": "Glow Keyboard",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/glow-keyboard.tsx",
+    "codePath": "/catalog/code/illustrations/glow-keyboard/index.tsx",
     "access": "pro"
   },
   {
     "id": "integration-beam",
     "name": "Integration Beam",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/integration-beam.tsx",
+    "codePath": "/catalog/code/illustrations/integration-beam/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/integration-beam.css",
+    "stylePath": "/catalog/code/illustrations/integration-beam/index.css",
     "description": "Your product between the tools it connects"
   },
   {
     "id": "logo-cluster",
     "name": "Logo Cluster",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/logo-cluster.tsx",
+    "codePath": "/catalog/code/illustrations/logo-cluster/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/logo-cluster.css",
+    "stylePath": "/catalog/code/illustrations/logo-cluster/index.css",
     "description": "Your mark on a white disc in the middle"
   },
   {
     "id": "model-orbit",
     "name": "Model Orbit",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/model-orbit.tsx",
+    "codePath": "/catalog/code/illustrations/model-orbit/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/model-orbit.css",
+    "stylePath": "/catalog/code/illustrations/model-orbit/index.css",
     "description": "AI model makers evenly around a slanted track"
   },
   {
     "id": "model-wheel",
     "name": "Model Wheel",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/model-wheel.tsx",
+    "codePath": "/catalog/code/illustrations/model-wheel/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/model-wheel.css",
+    "stylePath": "/catalog/code/illustrations/model-wheel/index.css",
     "description": "AI model names on a turning drum"
   },
   {
     "id": "project-flow",
     "name": "Project Flow",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/project-flow.tsx",
+    "codePath": "/catalog/code/illustrations/project-flow/index.tsx",
     "access": "pro"
   },
   {
     "id": "agent-mode",
     "name": "Agent Mode",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/agent-mode.tsx",
+    "codePath": "/catalog/code/illustrations/agent-mode/index.tsx",
     "access": "pro"
   },
   {
     "id": "region-dach",
     "name": "DACH Region",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/region-dach.tsx",
+    "codePath": "/catalog/code/illustrations/region-dach/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/region-dach.css",
+    "stylePath": "/catalog/code/illustrations/region-dach/index.css",
     "description": "DACH map with fading neighbours and a pastel band along the border, switchable to the US, China, India, Brazil or Japan"
   },
   {
     "id": "empty-calendar",
     "name": "Empty Calendar",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/empty-calendar.tsx",
+    "codePath": "/catalog/code/illustrations/empty-calendar/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/empty-calendar.css",
+    "stylePath": "/catalog/code/illustrations/empty-calendar/index.css",
     "description": "Stack of calendar cards marked empty, fanning out on hover"
   },
   {
     "id": "inspect-agent-card",
     "name": "Inspect Agent Card",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/inspect-agent-card.tsx",
+    "codePath": "/catalog/code/illustrations/inspect-agent-card/index.tsx",
     "access": "pro"
   },
   {
     "id": "inspect-composer",
     "name": "Inspect Composer",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/inspect-composer.tsx",
+    "codePath": "/catalog/code/illustrations/inspect-composer/index.tsx",
     "access": "pro"
   },
   {
     "id": "integration-flow",
     "name": "Integration Flow",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/integration-flow.tsx",
+    "codePath": "/catalog/code/illustrations/integration-flow/index.tsx",
     "access": "pro"
   },
   {
     "id": "model-menu",
     "name": "Model Menu",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/model-menu.tsx",
+    "codePath": "/catalog/code/illustrations/model-menu/index.tsx",
     "access": "pro"
   },
   {
     "id": "progress-pill",
     "name": "Progress Pill",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/progress-pill.tsx",
+    "codePath": "/catalog/code/illustrations/progress-pill/index.tsx",
     "access": "pro"
   },
   {
     "id": "voice-capture",
     "name": "Voice Capture",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/voice-capture.tsx",
+    "codePath": "/catalog/code/illustrations/voice-capture/index.tsx",
     "access": "pro"
   },
   {
     "id": "voice-orb",
     "name": "Voice Orb",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/voice-orb.tsx",
+    "codePath": "/catalog/code/illustrations/voice-orb/index.tsx",
     "access": "pro"
   },
   {
     "id": "tab-overload",
     "name": "Tab Overload",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/tab-overload.tsx",
+    "codePath": "/catalog/code/illustrations/tab-overload/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/tab-overload.css",
+    "stylePath": "/catalog/code/illustrations/tab-overload/index.css",
     "description": "Overlapping browser windows where the highlight follows the hovered tab"
   },
   {
     "id": "world-map",
     "name": "World Map Continental",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/world-map.tsx",
+    "codePath": "/catalog/code/illustrations/world-map/index.tsx",
     "access": "pro"
   },
   {
     "id": "ghosted-chat",
     "name": "Ghosted Chat",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/ghosted-chat.tsx",
+    "codePath": "/catalog/code/illustrations/ghosted-chat/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/ghosted-chat.css",
+    "stylePath": "/catalog/code/illustrations/ghosted-chat/index.css",
     "description": "Unanswered chat messages marked as read, with a thumbs-down reply on hover"
   },
   {
     "id": "lead-sourcing",
     "name": "Lead Sourcing",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/lead-sourcing.tsx",
+    "codePath": "/catalog/code/illustrations/lead-sourcing/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/lead-sourcing.css",
+    "stylePath": "/catalog/code/illustrations/lead-sourcing/index.css",
     "description": "ChatGPT tile linked to Gmail and Grok, with a shine running along the connection"
   },
   {
     "id": "enrichment-orbit",
     "name": "Enrichment Orbit",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/enrichment-orbit.tsx",
+    "codePath": "/catalog/code/illustrations/enrichment-orbit/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/enrichment-orbit.css",
+    "stylePath": "/catalog/code/illustrations/enrichment-orbit/index.css",
     "description": "Grok tile inside two rings with comets and data nodes orbiting around it"
   },
   {
     "id": "outreach-branches",
     "name": "Outreach Branches",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/outreach-branches.tsx",
+    "codePath": "/catalog/code/illustrations/outreach-branches/index.tsx",
     "access": "pro"
   },
   {
     "id": "glass-folder",
     "name": "Glass Folder",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/glass-folder.tsx",
+    "codePath": "/catalog/code/illustrations/glass-folder/index.tsx",
     "access": "pro"
   },
   {
     "id": "side-folder",
     "name": "Side Folder",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/side-folder.tsx",
+    "codePath": "/catalog/code/illustrations/side-folder/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/side-folder.css",
+    "stylePath": "/catalog/code/illustrations/side-folder/index.css",
     "description": "Glassy blue folder on its side, documents sliding out to the right as the pocket swings open on hover"
   },
   {
     "id": "team-invite",
     "name": "Team Invite",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/team-invite.tsx",
+    "codePath": "/catalog/code/illustrations/team-invite/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/team-invite.css",
+    "stylePath": "/catalog/code/illustrations/team-invite/index.css",
     "description": "Connected teammates"
   },
   {
     "id": "layer-stack",
     "name": "Layer Stack",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/layer-stack.tsx",
+    "codePath": "/catalog/code/illustrations/layer-stack/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/layer-stack.css",
+    "stylePath": "/catalog/code/illustrations/layer-stack/index.css",
     "description": "Isometric stack of five layers with a list beside it"
   },
   {
     "id": "agent-team",
     "name": "Agent Team",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/agent-team.tsx",
+    "codePath": "/catalog/code/illustrations/agent-team/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/agent-team.css",
+    "stylePath": "/catalog/code/illustrations/agent-team/index.css",
     "description": "A prompt types itself and branches out into three agents, each with a role and overlapping tool logos"
   },
   {
     "id": "integration-grid",
     "name": "Integration Grid",
     "section": "illustrations",
-    "codePath": "/catalog/code/illustrations/integration-grid.tsx",
+    "codePath": "/catalog/code/illustrations/integration-grid/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/illustrations/integration-grid.css",
+    "stylePath": "/catalog/code/illustrations/integration-grid/index.css",
     "description": "Honeycomb-like wall of integration logos around a bright centre tile with your product mark, fading out toward the edges"
   },
   {
     "id": "blur-crossfade",
     "name": "Blur Crossfade",
     "section": "motion",
-    "codePath": "/catalog/code/motion/blur-crossfade.tsx",
+    "codePath": "/catalog/code/motion/blur-crossfade/index.tsx",
     "access": "pro"
   },
   {
     "id": "gradient-floor",
     "name": "Gradient Floor",
     "section": "motion",
-    "codePath": "/catalog/code/motion/gradient-floor.tsx",
+    "codePath": "/catalog/code/motion/gradient-floor/index.tsx",
     "access": "pro"
   },
   {
     "id": "gradient-text",
     "name": "Gradient Text",
     "section": "motion",
-    "codePath": "/catalog/code/motion/gradient-text.tsx",
+    "codePath": "/catalog/code/motion/gradient-text/index.tsx",
     "access": "pro"
   },
   {
     "id": "grid-background",
     "name": "Grid Background",
     "section": "motion",
-    "codePath": "/catalog/code/motion/grid-background.tsx",
+    "codePath": "/catalog/code/motion/grid-background/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/motion/grid-background.css",
+    "stylePath": "/catalog/code/motion/grid-background/index.css",
     "description": "A fine line grid that drifts slowly behind your content and fades out towards the edges"
   },
   {
     "id": "number-ticker",
     "name": "Number Ticker",
     "section": "motion",
-    "codePath": "/catalog/code/motion/number-ticker.tsx",
+    "codePath": "/catalog/code/motion/number-ticker/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/motion/number-ticker.css",
+    "stylePath": "/catalog/code/motion/number-ticker/index.css",
     "description": "Odometer-style numbers"
   },
   {
     "id": "shimmer-loader",
     "name": "Shimmer Loader",
     "section": "motion",
-    "codePath": "/catalog/code/motion/shimmer-loader.tsx",
+    "codePath": "/catalog/code/motion/shimmer-loader/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/motion/shimmer-loader.css",
-    "description": "Skeleton blocks that share one soft light sweep, plus shimmering text for “Thinking…” states"
+    "stylePath": "/catalog/code/motion/shimmer-loader/index.css",
+    "description": "Skeleton blocks that share one soft light sweep, plus shimmering text for \u201cThinking\u2026\u201d states"
   },
   {
     "id": "text-reveal",
     "name": "Text Reveal",
     "section": "motion",
-    "codePath": "/catalog/code/motion/text-reveal.tsx",
+    "codePath": "/catalog/code/motion/text-reveal/index.tsx",
     "access": "free",
-    "stylePath": "/catalog/code/motion/text-reveal.css",
+    "stylePath": "/catalog/code/motion/text-reveal/index.css",
     "description": "Text that arrives word by word or letter by letter"
   },
   {
     "id": "tilt-card",
     "name": "Tilt Card",
     "section": "motion",
-    "codePath": "/catalog/code/motion/tilt-card.tsx",
+    "codePath": "/catalog/code/motion/tilt-card/index.tsx",
     "access": "pro"
   }
 ]

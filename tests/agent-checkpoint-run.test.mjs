@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { activeCheckpoints, checkpointRun, initialRun } from "../public/catalog/code/components/agent-checkpoint-run.ts";
+import { activeCheckpoints, checkpointRun, initialRun } from "../src/catalog/code/components/agent-checkpoints/agent-checkpoint-run.ts";
 
 function finish(run = initialRun) {
   for (let i = 0; i < 17; i++) run = checkpointRun(run, { type: "tick" });

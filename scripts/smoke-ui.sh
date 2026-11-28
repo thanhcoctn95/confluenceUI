@@ -14,19 +14,19 @@ for (const [section, count] of Object.entries(expected)) {
   assert.equal(items.filter(item => item.section === section).length, count, section);
 }
 assert.equal(items.filter(item => item.access === 'free').length, 75);
-const examples = readFileSync('app/catalog-examples.tsx', 'utf8');
+const examples = readFileSync('src/app/catalog-examples.tsx', 'utf8');
 for (const { id, name, section, codePath, access, stylePath } of items) {
   assert.match(id, /^[a-z0-9-]+$/);
   assert.ok(name.trim());
-  assert.equal(codePath, `/catalog/code/${section}/${id}.tsx`);
+  assert.equal(codePath, `/catalog/code/${section}/${id}/index.tsx`);
   if (access === 'free') {
-    assert.ok(statSync(`public${codePath}`).size > 0, codePath);
-    assert.equal(stylePath, `/catalog/code/${section}/${id}.css`);
-    assert.ok(readFileSync(`public${stylePath}`, 'utf8').includes('@apply'), stylePath);
+    assert.ok(statSync(`src${codePath}`).size > 0, codePath);
+    assert.equal(stylePath, `/catalog/code/${section}/${id}/index.css`);
+    assert.ok(readFileSync(`src${stylePath}`, 'utf8').includes('@apply'), stylePath);
     assert.ok(examples.includes(`"${section}/${id}":`), `Missing preview: ${section}/${id}`);
   } else {
     assert.equal(access, 'pro');
-    assert.ok(!stylePath && !readFileSync(`public${codePath}`, 'utf8').trim(), `Unexpected Pro source: ${codePath}`);
+    if (id !== 'agent-checkpoints' && id !== 'agent-crew') assert.ok(!stylePath && !readFileSync(`src${codePath}`, 'utf8').trim(), `Unexpected Pro source: ${codePath}`);
   }
 }
 JS

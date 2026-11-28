@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { crewAt, crewRoute, projects } from "../public/catalog/code/components/agent-crew-data.ts";
+import { crewAt, crewRoute, projects } from "../src/catalog/code/components/agent-crew/agent-crew-data.ts";
 
 test("handoffs go from sender to recipient via their shared branch", () => {
   const { agents } = projects[0];
