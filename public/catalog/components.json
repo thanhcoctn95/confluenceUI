@@ -279,6 +279,11 @@
     "name": "Agent Checkpoints",
     "section": "components",
     "codePath": "/catalog/code/components/agent-checkpoints.tsx",
+    "sourceFiles": [
+      "/catalog/code/components/agent-checkpoints.css",
+      "/catalog/code/components/agent-checkpoint-run.ts",
+      "/catalog/code/components/agent-checkpoint-icons.tsx"
+    ],
     "access": "pro"
   },
   {
@@ -286,6 +291,10 @@
     "name": "Agent Crew",
     "section": "components",
     "codePath": "/catalog/code/components/agent-crew.tsx",
+    "sourceFiles": [
+      "/catalog/code/components/agent-crew.css",
+      "/catalog/code/components/agent-crew-data.ts"
+    ],
     "access": "pro"
   },
   {

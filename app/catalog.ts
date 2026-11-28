@@ -15,10 +15,13 @@ export type CatalogItem = {
   codePath: string;
   access: string;
   stylePath?: string;
+  sourceFiles?: string[];
   description?: string;
 };
 
 const demoDescriptions: Record<string, string> = {
+  "components/agent-checkpoints": "A run shown as rewindable checkpoints, with new attempts branching off earlier steps.",
+  "components/agent-crew": "A live tree of agents showing their work, context usage, and handoffs between cards.",
   "components/ai-answer": "An answer with source cards, citations and follow-up prompts.",
   "components/chat-composer": "Prompt composer with model selection and a send action.",
   "components/thinking-state": "A progress panel with searched sources and thinking steps.",

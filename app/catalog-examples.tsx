@@ -3,6 +3,8 @@
 import { useRef, useState, type ReactNode } from "react";
 import { LogoMarquee } from "../public/catalog/code/blocks/logo-marquee";
 import { TestimonialWall } from "../public/catalog/code/blocks/testimonial-wall";
+import { AgentCheckpoints } from "../public/catalog/code/components/agent-checkpoints";
+import { AgentCrew } from "../public/catalog/code/components/agent-crew";
 import { Avatar, AvatarGroup } from "../public/catalog/code/components/avatar";
 import { Badge } from "../public/catalog/code/components/badge";
 import { Breadcrumb } from "../public/catalog/code/components/breadcrumb";
@@ -115,6 +117,7 @@ function BadgeExample() {
 }
 
 const examples: Record<string, ReactNode> = {
+  "components/agent-checkpoints": <AgentCheckpoints />,
   "components/ai-answer": <AiAnswer />,
   "components/chat-composer": <ChatComposer />,
   "components/thinking-state": <ThinkingState />,
@@ -196,6 +199,6 @@ const examples: Record<string, ReactNode> = {
   "motion/text-reveal": <TextReveal text="Your report is ready." className="text-lg font-medium" />,
 };
 
-export default function CatalogExample({ item }: { item: string }) {
-  return <div data-example={item} className="grid w-full min-w-0 max-w-full grid-cols-1 place-items-center">{examples[item] ?? "Preview unavailable."}</div>;
+export default function CatalogExample({ item, thumbnail }: { item: string; thumbnail?: boolean }) {
+  return <div data-example={item} className="grid w-full min-w-0 max-w-full grid-cols-1 place-items-center">{item === "components/agent-crew" ? <AgentCrew thumbnail={thumbnail} /> : examples[item] ?? "Preview unavailable."}</div>;
 }

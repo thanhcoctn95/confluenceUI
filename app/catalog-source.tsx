@@ -7,15 +7,15 @@ import { Icon } from "./icons";
 export const smallButton = "inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full bg-raised px-3 text-xs text-ink hover:bg-line focus-visible:outline-2 focus-visible:outline-accent";
 
 export function CatalogSource({ item }: { item: CatalogItem }) {
-  const [styles, setStyles] = useState(false);
-  const path = styles ? item.stylePath : item.codePath;
+  const [file, setFile] = useState(0);
+  const files = [item.codePath, ...(item.sourceFiles ?? (item.stylePath ? [item.stylePath] : []))];
+  const path = files[file];
   return (
     <div className="min-w-0">
-      {item.stylePath && (
+      {files.length > 1 && (
         <div role="group" aria-label="Source files" className="mb-3 flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => setStyles(false)} aria-pressed={!styles} className={`${smallButton} aria-pressed:bg-line`}>TSX</button>
-          <button type="button" onClick={() => setStyles(true)} aria-pressed={styles} className={`${smallButton} aria-pressed:bg-line`}>Tailwind CSS</button>
-          <a href="/catalog/AFFECTUI-LICENSE.txt" className="ml-auto text-xs text-muted underline underline-offset-4">MIT license</a>
+          {files.map((path, i) => <button key={path} type="button" onClick={() => setFile(i)} aria-pressed={file === i} className={`${smallButton} aria-pressed:bg-line`}>{item.sourceFiles ? path.split("/").at(-1) : i === 0 ? "TSX" : "Tailwind CSS"}</button>)}
+          {item.stylePath && <a href="/catalog/AFFECTUI-LICENSE.txt" className="ml-auto text-xs text-muted underline underline-offset-4">MIT license</a>}
         </div>
       )}
       {path && <SourceFile key={path} path={path} />}

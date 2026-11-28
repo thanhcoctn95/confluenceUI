@@ -14,12 +14,14 @@ const tab = `flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 
 export function CatalogDetail({ item }: { item: CatalogItem }) {
   const [showCode, setShowCode] = useState(false);
   const [preview, setPreview] = useState(0);
+  const [previewTheme, setPreviewTheme] = useState<"light" | "dark">();
   const { saved, toggleSaved, setQuery, setView } = useCatalogUI();
   const group = sections.find((group) => group.id === item.section);
   const isSaved = saved.includes(itemKey(item));
   const demo = demoDescription(item);
   const free = item.access === "free";
   const upstream = `https://www.affectui.com/${itemKey(item)}`;
+  const themedPreview = upstream.endsWith("/components/agent-checkpoints") || upstream.endsWith("/components/agent-crew");
 
   return (
     <div className="mx-auto max-w-[74rem] px-4 pt-6 pb-14 sm:px-10 lg:px-[60px] lg:pt-7">
@@ -35,18 +37,22 @@ export function CatalogDetail({ item }: { item: CatalogItem }) {
           : <a href={upstream} className={smallButton}><Icon name="bolt" className="size-3.5 text-accent" /> View on Affect UI <Icon name="diagonal" className="size-3" /></a>}
         <button type="button" aria-pressed={isSaved} onClick={() => toggleSaved(item)} className={`${smallButton} border border-line aria-pressed:text-accent`}><Icon name="bookmark" className={`size-3.5 ${isSaved ? "fill-current" : ""}`} /> Save</button>
       </div>
-      {demo && <p className="mt-3 text-xs text-muted">This is a local Tailwind demo; there’s no downloadable source in the catalog.</p>}
+      {item.sourceFiles ? <p className="mt-3 text-xs text-muted">To reuse this local React demo, copy all files from the Code tab into the same folder, then import <code>{item.name.replaceAll(" ", "")}</code> from <code>./{item.id}</code>.</p>
+        : demo && <p className="mt-3 text-xs text-muted">This is a local Tailwind demo; there’s no downloadable source in the catalog.</p>}
       <div className="mt-6 mb-3 flex flex-wrap items-center justify-between gap-2 sm:mt-7">
         <div role="group" aria-label="Item view" className="inline-flex items-center rounded-full bg-raised p-0.5">
           <button type="button" aria-pressed={!showCode} onClick={() => setShowCode(false)} className={tab}><Icon name="eye" className="size-3.5" /> Preview</button>
-          {free && <button type="button" aria-pressed={showCode} onClick={() => setShowCode(true)} className={tab}><Icon name="code" className="size-3.5" /> Code</button>}
+          {(free || item.sourceFiles) && <button type="button" aria-pressed={showCode} onClick={() => setShowCode(true)} className={tab}><Icon name="code" className="size-3.5" /> Code</button>}
         </div>
         {isReady(item) && !showCode && <div className="flex items-center gap-2">
           <span className="hidden items-center gap-1.5 px-2 text-[13px] text-muted sm:flex"><Icon name="palette" className="size-3.5" /> Style <span className="text-ink">Clean</span></span>
+          {themedPreview && <div role="group" aria-label="Preview theme" className="flex rounded-full bg-raised p-0.5">
+            {(["light", "dark"] as const).map((theme) => <button key={theme} type="button" aria-label={`${theme === "light" ? "Light" : "Dark"} preview`} aria-pressed={previewTheme === theme} onClick={() => setPreviewTheme(theme)} className={`grid size-7 cursor-pointer place-items-center rounded-full text-muted aria-pressed:bg-line aria-pressed:text-ink ${focus}`}><Icon name={theme === "light" ? "sun" : "moon"} className="size-3.5" /></button>)}
+          </div>}
           <button type="button" onClick={() => setPreview(preview + 1)} className={smallButton}>Reset preview</button>
         </div>}
       </div>
-      {showCode ? <div className="motion-safe:animate-catalog-in"><CatalogSource item={item} /></div> : <CatalogPreview key={preview} item={item} />}
+      {showCode ? <div className="motion-safe:animate-catalog-in"><CatalogSource item={item} /></div> : <CatalogPreview key={preview} item={item} theme={previewTheme} />}
       {free && (
         <section id="usage" className="mt-9 scroll-mt-6 border-t border-line pt-6">
           <h2 className="text-xl font-semibold tracking-tight">Installation</h2>

@@ -15,6 +15,7 @@ export const nav = `flex min-h-[30px] min-w-0 cursor-pointer items-center gap-2 
 export const round = `grid size-[30px] shrink-0 cursor-pointer place-items-center rounded-full border border-line bg-surface text-muted hover:bg-raised hover:text-ink motion-safe:transition motion-safe:active:scale-95 ${focus}`;
 
 const groups = catalogGroups.map((group) => ({ ...group, entries: [...group.entries].sort((a, b) => a.name.localeCompare(b.name, "en")) }));
+const designSystemLinks = ["Overview", "Colors", "Typography", "Radius", "Shadows", "Spacing", "Motion", "Iconography", "Focus", "Layers"].map((name) => ({ name, href: name === "Overview" ? "/design-system" : `/design-system/${name.toLowerCase()}` }));
 type View = { section: CatalogSection; free: boolean; status: "all" | "ready" | "waiting"; bookmarked: boolean };
 export const defaultView: View = { section: "all", free: false, status: "all", bookmarked: false };
 const CatalogUI = createContext<{
@@ -94,7 +95,12 @@ export function CatalogShell({ children }: { children: ReactNode }) {
           </nav> : <nav aria-label="Catalog sections">
             <Link href="/components" aria-current={inLibrary && view.section === "all" && !view.bookmarked ? "page" : undefined} onClick={() => goToView(defaultView)} className={nav}><Icon name="library" className="size-[15px] text-muted" /> Library</Link>
             <Link href="/components/badge#usage" onClick={() => setMobile(false)} className={nav}><Icon name="book" className="size-[15px] text-muted" /> Docs <Icon name="chevron" className="size-3 text-muted" /></Link>
-            <a href="https://www.affectui.com/design-system" className={nav}><Icon name="palette" className="size-[15px] text-muted" /> Design System <Icon name="chevron" className="size-3 text-muted" /></a>
+            <details className="group" open={pathname.startsWith("/design-system")}>
+              <summary className={`${nav} list-none [&::-webkit-details-marker]:hidden`}><Icon name="palette" className="size-[15px] text-muted" /> Design System <Icon name="chevron" className="size-3 text-muted group-open:rotate-90 motion-safe:transition-transform" /></summary>
+              <ul>
+                {designSystemLinks.map(({ name, href }) => <li key={href}><Link prefetch={false} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setMobile(false)} className={`${nav} pl-8 text-muted aria-[current=page]:text-ink`}>{name}</Link></li>)}
+              </ul>
+            </details>
             <Link href="/components" aria-current={inLibrary && view.bookmarked ? "page" : undefined} onClick={() => goToView({ ...defaultView, bookmarked: true })} className={nav}><Icon name="bookmark" className="size-[15px] text-muted" /> Saved <span className="text-xs text-muted tabular-nums">{saved.length}</span></Link>
             <div className="mt-7 flex min-h-[30px] items-center gap-2 px-2.5 text-[13px]"><Icon name="palette" className="size-[15px] text-muted" /> Style <span className="text-muted">Clean</span></div>
             {groups.map((group) => (

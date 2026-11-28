@@ -7,11 +7,13 @@ import { Icon } from "./icons";
 
 const Example = dynamic(() => import("./catalog-examples"), { ssr: false });
 
-export function CatalogPreview({ item, thumbnail = false }: { item: CatalogItem; thumbnail?: boolean }) {
+export function CatalogPreview({ item, thumbnail = false, theme }: { item: CatalogItem; thumbnail?: boolean; theme?: "light" | "dark" }) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const demo = !!demoDescription(item);
   const available = isReady(item);
+  const key = itemKey(item);
+  const stageTheme = thumbnail ? undefined : theme ?? "";
 
   useEffect(() => {
     const node = ref.current;
@@ -22,12 +24,12 @@ export function CatalogPreview({ item, thumbnail = false }: { item: CatalogItem;
   }, [thumbnail, available]);
 
   return (
-    <div ref={ref} inert={thumbnail ? true : undefined} aria-hidden={thumbnail ? true : undefined} className={thumbnail
+    <div ref={ref} data-checkpoint-stage={key === "components/agent-checkpoints" ? stageTheme : undefined} data-crew-stage={key === "components/agent-crew" ? stageTheme : undefined} inert={thumbnail ? true : undefined} aria-hidden={thumbnail ? true : undefined} className={thumbnail
       ? `grid aspect-[16/10] min-h-48 w-full grid-cols-1 place-items-center overflow-hidden rounded-lg border border-line bg-stage px-2 pb-2 xl:min-h-[230px] ${demo ? "items-start pt-11" : "pt-8"}`
       : "grid min-h-72 grid-cols-1 place-items-center overflow-x-auto rounded-[18px] border border-line bg-stage px-4 py-10 sm:min-h-96 sm:px-8"}>
       {available && (!thumbnail || near) && (
         <div className={`grid min-w-0 max-w-full grid-cols-1 place-items-center ${demo ? "w-full" : ""} ${thumbnail ? "[zoom:.78]" : "motion-safe:animate-catalog-in"}`}>
-          <Example item={itemKey(item)} />
+          <Example item={key} thumbnail={thumbnail} />
         </div>
       )}
       {!available && <div className="grid justify-items-center gap-2 text-xs text-muted"><span className="grid size-9 place-items-center rounded-lg border border-line bg-surface"><Icon name="eye" /></span>{thumbnail ? "No local preview yet" : "A local preview isn’t available yet."}</div>}

@@ -86,7 +86,7 @@ function CatalogCard({ item, onCode }: { item: CatalogItem; onCode: (item: Catal
           <h3 className="truncate font-medium"><Link prefetch={false} href={`/${id}`} className="after:absolute after:inset-0 after:rounded-[14px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-accent">{item.name}</Link></h3>
           <p className="truncate text-muted">{item.description ?? demo ?? "Not implemented locally yet"}</p>
         </div>
-        {item.access === "free" ? <button type="button" onClick={() => onCode(item)} className={`${round} relative z-10`} aria-label={`View code for ${item.name}`} aria-haspopup="dialog"><Icon name="copy" className="size-3.5" /></button>
+        {(item.access === "free" || item.sourceFiles) ? <button type="button" onClick={() => onCode(item)} className={`${round} relative z-10`} aria-label={`View code for ${item.name}`} aria-haspopup="dialog"><Icon name="copy" className="size-3.5" /></button>
           : <a href={`https://www.affectui.com/${id}`} className={`${round} relative z-10 ${focus}`} aria-label={`${item.name} on Affect UI`}><Icon name="diagonal" className="size-3.5" /></a>}
       </div>
     </article>
