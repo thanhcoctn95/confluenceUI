@@ -1,0 +1,201 @@
+"use client";
+
+import { useRef, useState, type ReactNode } from "react";
+import { LogoMarquee } from "../public/catalog/code/blocks/logo-marquee";
+import { TestimonialWall } from "../public/catalog/code/blocks/testimonial-wall";
+import { Avatar, AvatarGroup } from "../public/catalog/code/components/avatar";
+import { Badge } from "../public/catalog/code/components/badge";
+import { Breadcrumb } from "../public/catalog/code/components/breadcrumb";
+import { Button } from "../public/catalog/code/components/button";
+import { Card, CardContent, CardHeader } from "../public/catalog/code/components/card";
+import { ChangeSummary } from "../public/catalog/code/components/change-summary";
+import { Checkbox } from "../public/catalog/code/components/checkbox";
+import { CodeBlock } from "../public/catalog/code/components/code-block";
+import { ColorPicker } from "../public/catalog/code/components/color-picker";
+import { CommentThread } from "../public/catalog/code/components/comment-thread";
+import { ContextMenu } from "../public/catalog/code/components/context-menu";
+import { DatePicker } from "../public/catalog/code/components/date-picker";
+import { DecisionInbox } from "../public/catalog/code/components/decision-inbox";
+import { Dialog } from "../public/catalog/code/components/dialog";
+import { DropdownMenu } from "../public/catalog/code/components/dropdown-menu";
+import { EmailDraft } from "../public/catalog/code/components/email-draft";
+import { EmptyState } from "../public/catalog/code/components/empty-state";
+import { FilterMenu } from "../public/catalog/code/components/filter-menu";
+import { FormField } from "../public/catalog/code/components/form-field";
+import { HoverCard } from "../public/catalog/code/components/hover-card";
+import { IconButton } from "../public/catalog/code/components/icon-button";
+import { Kbd } from "../public/catalog/code/components/kbd";
+import { MessageActions } from "../public/catalog/code/components/message-actions";
+import { NotificationStack } from "../public/catalog/code/components/notification-stack";
+import { NumberInput } from "../public/catalog/code/components/number-input";
+import { OtpInput } from "../public/catalog/code/components/otp-input";
+import { Pagination } from "../public/catalog/code/components/pagination";
+import { Popover } from "../public/catalog/code/components/popover";
+import { ProfileMenu } from "../public/catalog/code/components/profile-menu";
+import { ProgressTracker } from "../public/catalog/code/components/progress-tracker";
+import { Rating } from "../public/catalog/code/components/rating";
+import { ReactionBar } from "../public/catalog/code/components/reaction-bar";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "../public/catalog/code/components/resizable";
+import { ScrollArea } from "../public/catalog/code/components/scroll-area";
+import { SegmentedControl } from "../public/catalog/code/components/segmented-control";
+import { Select } from "../public/catalog/code/components/select";
+import { Separator } from "../public/catalog/code/components/separator";
+import { Skeleton } from "../public/catalog/code/components/skeleton";
+import { SmartRecommendation } from "../public/catalog/code/components/smart-recommendation";
+import { Spinner } from "../public/catalog/code/components/spinner";
+import { Switch } from "../public/catalog/code/components/switch";
+import { TagInput } from "../public/catalog/code/components/tag-input";
+import { TextArea } from "../public/catalog/code/components/text-area";
+import { TextField } from "../public/catalog/code/components/text-field";
+import { ThinkingLoader } from "../public/catalog/code/components/thinking-loader";
+import { TimePicker } from "../public/catalog/code/components/time-picker";
+import { TipsPanel } from "../public/catalog/code/components/tips-panel";
+import { ToggleGroup } from "../public/catalog/code/components/toggle-group";
+import { ToolCallCard } from "../public/catalog/code/components/tool-call-card";
+import { Tooltip } from "../public/catalog/code/components/tooltip";
+import { TreeView } from "../public/catalog/code/components/tree-view";
+import { AgentTeam } from "../public/catalog/code/illustrations/agent-team";
+import { CoverFlow } from "../public/catalog/code/illustrations/cover-flow";
+import { EmptyCalendar } from "../public/catalog/code/illustrations/empty-calendar";
+import { EnrichmentOrbit } from "../public/catalog/code/illustrations/enrichment-orbit";
+import { FrostCloud } from "../public/catalog/code/illustrations/frost-cloud";
+import { GhostedChat } from "../public/catalog/code/illustrations/ghosted-chat";
+import { GlowCloud } from "../public/catalog/code/illustrations/glow-cloud";
+import { IntegrationBeam } from "../public/catalog/code/illustrations/integration-beam";
+import { IntegrationGrid } from "../public/catalog/code/illustrations/integration-grid";
+import { LayerStack } from "../public/catalog/code/illustrations/layer-stack";
+import { LeadSourcing } from "../public/catalog/code/illustrations/lead-sourcing";
+import { LogoCluster } from "../public/catalog/code/illustrations/logo-cluster";
+import { ModelOrbit } from "../public/catalog/code/illustrations/model-orbit";
+import { ModelWheel } from "../public/catalog/code/illustrations/model-wheel";
+import { RegionDach } from "../public/catalog/code/illustrations/region-dach";
+import { SideFolder } from "../public/catalog/code/illustrations/side-folder";
+import { TabOverload } from "../public/catalog/code/illustrations/tab-overload";
+import { TeamInvite } from "../public/catalog/code/illustrations/team-invite";
+import { GridBackground } from "../public/catalog/code/motion/grid-background";
+import { NumberTicker } from "../public/catalog/code/motion/number-ticker";
+import { ShimmerText } from "../public/catalog/code/motion/shimmer-loader";
+import { TextReveal } from "../public/catalog/code/motion/text-reveal";
+import { AiAnswer } from "./components/ai-answer";
+import { ChatComposer } from "./components/chat-composer";
+import { ThinkingState } from "./components/thinking-state";
+import { WritingAssistant } from "./components/writing-assistant";
+import { Icon } from "./icons";
+
+const options = [{ value: "overview", label: "Overview" }, { value: "activity", label: "Activity" }, { value: "tasks", label: "Tasks" }];
+const menu = [{ label: "Open project" }, { label: "Duplicate" }, { label: "Archive", danger: true }];
+const avatar = "/catalog/demo-avatar.svg";
+const panel = "w-72 max-w-full";
+
+function PaginationExample() {
+  const [page, setPage] = useState(2);
+  return <Pagination compact page={page} pageCount={7} onPageChange={setPage} />;
+}
+
+function PopoverExample() {
+  const [open, setOpen] = useState(false);
+  const anchor = useRef<HTMLButtonElement>(null);
+  return <><Button ref={anchor} onClick={() => setOpen(!open)}>Project settings</Button><Popover anchor={anchor} open={open} onClose={() => setOpen(false)} title="Settings">Review project preferences.</Popover></>;
+}
+
+function BadgeExample() {
+  const runs = [
+    { name: "Sync invoices to the dashboard", time: "Started 2 min ago", status: <Badge tone="info" live>Running</Badge> },
+    { name: "Draft replies for the support queue", time: "Waiting for review", status: <Badge tone="warning" dot>Needs you</Badge> },
+    { name: "Prepare the weekly usage report", time: "Finished 12 min ago", status: <Badge tone="success" dot>Done</Badge> },
+  ];
+  return (
+    <div className="w-[25rem] max-w-full rounded-xl border border-line bg-canvas text-[13px]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3 text-xs text-muted"><span className="flex items-center gap-1.5">RUNS <Badge count={runs.length} /></span><span className="flex items-center gap-1.5">Needs you <Badge tone="warning" count={104} /></span></div>
+      <ul className="space-y-3 px-4 py-3">
+        {runs.map(({ name, time, status }) => <li key={name} className="flex items-center justify-between gap-2"><div className="min-w-0"><p className="truncate font-medium">{name}</p><p className="text-xs text-muted">{time}</p></div>{status}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+const examples: Record<string, ReactNode> = {
+  "components/ai-answer": <AiAnswer />,
+  "components/chat-composer": <ChatComposer />,
+  "components/thinking-state": <ThinkingState />,
+  "components/writing-assistant": <WritingAssistant />,
+  "blocks/logo-marquee": <LogoMarquee logos={[{ name: "Confluence", svg: <Icon name="logo" /> }, { name: "Studio", svg: <Icon name="grid" /> }, { name: "Orbit", svg: <Icon name="sun" /> }]} labels="beside" />,
+  "blocks/testimonial-wall": <TestimonialWall columns={1} items={[{ name: "Jamie Park", role: "Designer", quote: "We found what we needed in minutes." }, { name: "Alex Lane", role: "Engineer", quote: "It fits right into our workflow." }]} />,
+  "components/avatar": <AvatarGroup><Avatar name="Taylor Chen" status="online" /><Avatar name="Jamie Park" /><Avatar name="Build agent" kind="agent" working /></AvatarGroup>,
+  "components/badge": <BadgeExample />,
+  "components/breadcrumb": <Breadcrumb items={[{ label: "Workspace" }, { label: "Projects" }, { label: "Agent run" }]} />,
+  "components/button": <div className="flex gap-2"><Button variant="secondary">Cancel</Button><Button>Run agent</Button></div>,
+  "components/card": <Card className={panel}><CardHeader title="Weekly report" description="Last updated just now" /><CardContent>Everything is up to date.</CardContent></Card>,
+  "components/change-summary": <ChangeSummary title="This week" changes={[{ label: "Runs", change: "+18%", tone: "good", direction: "up" }, { label: "Spend", change: "−4%", tone: "good", direction: "down" }]} />,
+  "components/checkbox": <Checkbox label="Notify me when finished" description="Get a notification for each run." defaultChecked />,
+  "components/code-block": <div className={panel}><CodeBlock code={'const result = await run("summary");\nconsole.log(result);'} filename="run.ts" language="ts" showLineNumbers /></div>,
+  "components/color-picker": <ColorPicker defaultValue="#3b82f6" label="Accent color" showValue />,
+  "components/comment-thread": <div className={panel}><CommentThread title="Run notes" currentUser={{ name: "Taylor" }} messages={[{ id: "1", author: { name: "Jamie" }, createdAt: 0, text: "The report is ready for review." }]} /></div>,
+  "components/context-menu": <ContextMenu items={menu}><div tabIndex={0} className="rounded-xl border border-dashed border-line px-8 py-6 text-sm">Right-click here</div></ContextMenu>,
+  "components/date-picker": <DatePicker label="Due date" defaultValue={new Date(2026, 0, 12)} />,
+  "components/decision-inbox": <DecisionInbox decisions={[{ id: "1", title: "Publish the report?", detail: "The weekly report is ready for review.", primary: "Approve", secondary: "Reject" }]} />,
+  "components/dialog": <Dialog title="Start a run" trigger={<Button>Open dialog</Button>}>The agent will prepare a summary.</Dialog>,
+  "components/dropdown-menu": <DropdownMenu items={menu} trigger={({ triggerProps }) => <Button variant="secondary" {...triggerProps}>Actions</Button>} />,
+  "components/email-draft": <EmailDraft reference="INV-1024" account="Orbit Studio" amount="$180" />,
+  "components/empty-state": <EmptyState title="No runs yet" text="Start an agent run to see its progress here." action={<Button>Start a run</Button>} />,
+  "components/filter-menu": <FilterMenu groups={[{ id: "status", label: "Status", options: options.map(({ value, label }) => ({ id: value, value, label })) }]} />,
+  "components/form-field": <FormField label="Agent name" hint="A name your team will recognize.">{(props) => <input {...props} placeholder="Example agent" className="rounded-lg border border-line bg-canvas px-3 py-2 text-sm" />}</FormField>,
+  "components/hover-card": <HoverCard content={<span className="p-2 text-sm">Confluence workspace</span>}><Button variant="secondary">Hover me</Button></HoverCard>,
+  "components/icon-button": <IconButton icon={<Icon name="copy" />} label="Copy" variant="secondary" />,
+  "components/kbd": <Kbd keys={["Ctrl", "K"]} />,
+  "components/message-actions": <MessageActions text="Here’s your weekly report." versions={3} />,
+  "components/notification-stack": <NotificationStack notices={[{ id: "1", title: "Run complete", text: "Your report is ready." }, { id: "2", title: "New comment", text: "Jamie left a note." }]} />,
+  "components/number-input": <NumberInput label="Daily limit" defaultValue={120} min={0} max={500} />,
+  "components/otp-input": <OtpInput label="Verification code" defaultValue="42" separator />,
+  "components/pagination": <PaginationExample />,
+  "components/popover": <PopoverExample />,
+  "components/profile-menu": <ProfileMenu name="Jamie Park" email="jamie@example.com" />,
+  "components/progress-tracker": <ProgressTracker title="Preparing report" steps={[{ id: "1", label: "Read sources", done: true }, { id: "2", label: "Summarize results" }]} />,
+  "components/rating": <Rating defaultValue={4} />,
+  "components/reaction-bar": <ReactionBar />,
+  "components/resizable": <ResizablePanelGroup className="h-24 w-72 rounded-lg border border-line"><ResizablePanel className="grid place-items-center">Sources</ResizablePanel><ResizableHandle /><ResizablePanel className="grid place-items-center">Result</ResizablePanel></ResizablePanelGroup>,
+  "components/scroll-area": <ScrollArea maxHeight={115} className={panel}>{Array.from({ length: 8 }, (_, i) => <p key={i} className="border-b border-line p-2 text-sm">Activity {i + 1}</p>)}</ScrollArea>,
+  "components/segmented-control": <SegmentedControl options={options} defaultValue="overview" aria-label="Workspace view" />,
+  "components/select": <Select label="Workspace view" options={options} defaultValue="overview" />,
+  "components/separator": <div className={panel}><Separator label="Or continue with" /></div>,
+  "components/skeleton": <div className="flex w-56 items-center gap-3"><Skeleton width={35} height={35} radius="50%" /><div className="flex-1 space-y-2"><Skeleton line /><Skeleton line width="60%" /></div></div>,
+  "components/smart-recommendation": <SmartRecommendation defaultOpen options={[{ id: "1", label: "Review authorization", reason: "This run touched a restricted tool.", signal: 2 }]} />,
+  "components/spinner": <Spinner size={24} label="Loading" />,
+  "components/switch": <Switch label="Allow notifications" defaultChecked />,
+  "components/tag-input": <TagInput label="Topics" defaultValue={["Agents", "Research"]} />,
+  "components/text-area": <TextArea label="Notes" defaultValue="Summarize the latest changes." minRows={2} />,
+  "components/text-field": <TextField label="Workspace" placeholder="Workspace name" defaultValue="Confluence" clearable />,
+  "components/thinking-loader": <ThinkingLoader phases={["Comparing pricing", "Reading sources", "Preparing answer"]} loop />,
+  "components/time-picker": <TimePicker label="Start time" defaultValue="09:30" />,
+  "components/tips-panel": <TipsPanel tips={[{ id: "1", title: "Connect a tool", description: "Give your agent the context it needs.", action: "Connect", primary: true }]} />,
+  "components/toggle-group": <ToggleGroup type="single" items={options} defaultValue="overview" aria-label="View" />,
+  "components/tool-call-card": <ToolCallCard name="search_sources" summary="Read three documents" status="success" duration={1200} result={{ matched: 3 }} />,
+  "components/tooltip": <Tooltip content="Copy to clipboard" shortcut="Ctrl+C"><IconButton icon={<Icon name="copy" />} label="Copy" /></Tooltip>,
+  "components/tree-view": <TreeView defaultExpanded={["docs"]} items={[{ id: "docs", label: "Documents", children: [{ id: "notes", label: "notes.md" }, { id: "report", label: "report.md" }] }]} aria-label="Files" />,
+  "illustrations/agent-team": <AgentTeam members={[{ role: "Research", avatar }, { role: "Review", avatar }, { role: "Plan", avatar }]} />,
+  "illustrations/cover-flow": <CoverFlow itemWidth={128} itemHeight={150} items={options.map(({ value, label }) => ({ id: value, title: label, cover: <div className="grid size-full place-items-center bg-accent/20 font-medium">{label}</div> }))} />,
+  "illustrations/empty-calendar": <EmptyCalendar />,
+  "illustrations/enrichment-orbit": <EnrichmentOrbit />,
+  "illustrations/frost-cloud": <FrostCloud followPointer={false} />,
+  "illustrations/ghosted-chat": <GhostedChat />,
+  "illustrations/glow-cloud": <GlowCloud followPointer={false} />,
+  "illustrations/integration-beam": <IntegrationBeam />,
+  "illustrations/integration-grid": <IntegrationGrid />,
+  "illustrations/layer-stack": <LayerStack />,
+  "illustrations/lead-sourcing": <LeadSourcing />,
+  "illustrations/logo-cluster": <LogoCluster />,
+  "illustrations/model-orbit": <ModelOrbit />,
+  "illustrations/model-wheel": <ModelWheel />,
+  "illustrations/region-dach": <RegionDach />,
+  "illustrations/side-folder": <SideFolder />,
+  "illustrations/tab-overload": <TabOverload />,
+  "illustrations/team-invite": <TeamInvite avatars={[{ src: avatar, name: "Taylor" }, { src: avatar, name: "Jamie" }, { src: avatar, name: "Alex" }]} />,
+  "motion/grid-background": <div className="relative isolate grid h-40 w-64 place-items-center overflow-hidden rounded-xl"><GridBackground><span className="font-medium">Agent workspace</span></GridBackground></div>,
+  "motion/number-ticker": <span className="text-4xl tabular-nums"><NumberTicker value={2348} /></span>,
+  "motion/shimmer-loader": <ShimmerText>Reading sources…</ShimmerText>,
+  "motion/text-reveal": <TextReveal text="Your report is ready." className="text-lg font-medium" />,
+};
+
+export default function CatalogExample({ item }: { item: string }) {
+  return <div data-example={item} className="grid w-full min-w-0 max-w-full grid-cols-1 place-items-center">{examples[item] ?? "Preview unavailable."}</div>;
+}

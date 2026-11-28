@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Confluence UI
 
-## Getting Started
+A React and Tailwind CSS v4 catalog inspired by [Affect UI](https://www.affectui.com/components). Open [`/components`](http://localhost:3000/components) to browse 268 entries across Components (162), Screens (51), Blocks (16), Illustrations (31), and Motion (8). Use the **Free** filter to see 75 items adapted from Affect UI’s public [MIT-licensed registry](https://github.com/flohoeller/affectui/blob/main/LICENSE). Pro entries link upstream; the four labeled **Local demo** are independently built Tailwind previews, not the Pro source.
 
-First, run the development server:
+## Run locally
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Tailwind is already configured through the Turbopack loader in `next.config.ts` and the import in `app/globals.css`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Use a component
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Open a free item, such as [Badge](http://localhost:3000/components/badge), and choose **Code**. Copy the TSX and Tailwind CSS files.
+2. Import the stylesheet after `@import "tailwindcss";` in your Tailwind v4 entry point, then import the component in React. Keep the [Affect UI MIT notice](public/catalog/AFFECTUI-LICENSE.txt).
 
-## Learn More
+[`public/catalog/components.json`](public/catalog/components.json) maps entries to their source files. Live examples are wired in [`app/catalog-examples.tsx`](app/catalog-examples.tsx). Anything in `public/` is downloadable; do not put secrets there.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+With the site running and `agent-browser` installed, run `bash scripts/smoke-ui.sh` to check the manifest and catalog.

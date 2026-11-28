@@ -1,26 +1,71 @@
 @import "tailwindcss";
+@import "./catalog-styles.css";
+@source not "../public/catalog/code";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/catalog/inter.woff2") format("woff2");
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  --animate-catalog-in: catalog-in 220ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  --animate-catalog-overlay: catalog-overlay 180ms ease-out both;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes catalog-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes catalog-overlay {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-shell: var(--shell);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-stage: var(--stage);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-primary: var(--primary);
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --shell: #0c0c0d;
+  --canvas: #121213;
+  --surface: #19191b;
+  --raised: #1f1f21;
+  --stage: #1f1f21;
+  --line: #28282a;
+  --ink: #ededed;
+  --muted: #9a9a9c;
+  --accent: #ee83c5;
+  --accent-ink: #361328;
+  --primary: #c9affd;
+}
+
+.light {
+  --shell: #f6f6f7;
+  --canvas: #ffffff;
+  --surface: #fafafb;
+  --raised: #f2f2f4;
+  --stage: #f4f4f5;
+  --line: #e2e2e7;
+  --ink: #1c1c20;
+  --muted: #65646c;
+  --accent: #a22173;
+  --accent-ink: #ffffff;
+  --primary: #6234ac;
 }
