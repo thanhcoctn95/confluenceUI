@@ -5,12 +5,22 @@ import { LogoMarquee } from "../catalog/code/blocks/logo-marquee";
 import { TestimonialWall } from "../catalog/code/blocks/testimonial-wall";
 import { AgentCheckpoints } from "../catalog/code/components/agent-checkpoints";
 import { AgentCrew } from "../catalog/code/components/agent-crew";
+import AgentCursorsDemo from "../catalog/code/components/agent-cursors/demo";
+import AgentFindingsDemo from "../catalog/code/components/agent-findings/demo";
 import AgentFleetDemo from "../catalog/code/components/agent-fleet/demo";
 import { AgentGraphDemo } from "../catalog/code/components/agent-graph/demo";
 import AgentHandoffDemo from "../catalog/code/components/agent-handoff";
+import AgentLanesDemo from "../catalog/code/components/agent-lanes/demo";
+import AgentFinderDemo from "../catalog/code/components/agent-finder/demo";
 import AgentFlameGraphDemo from "../catalog/code/components/agent-flame-graph/demo";
+import AgentInboxDemo from "../catalog/code/components/agent-inbox/demo";
+import AgentIssueStackDemo from "../catalog/code/components/agent-issue-stack/demo";
+import AgentLedgerDemo from "../catalog/code/components/agent-ledger/demo";
 import AgentLoopDemo from "../catalog/code/components/agent-loop";
 import AgentMetroMapDemo from "../catalog/code/components/agent-metro-map";
+import AgentOrgChartDemo from "../catalog/code/components/agent-org-chart/demo";
+import AgentOverlapMapDemo from "../catalog/code/components/agent-overlap-map/demo";
+import AgentPlanDemo from "../catalog/code/components/agent-plan/demo";
 import AgentMonitorDemo from "../catalog/code/components/agent-monitor";
 import AgentQueueDemo from "../catalog/code/components/agent-queue";
 import AgentSequenceDemo from "../catalog/code/components/agent-sequence/demo";
@@ -127,11 +137,21 @@ function BadgeExample() {
 
 const examples: Record<string, ReactNode> = {
   "components/agent-checkpoints": <AgentCheckpoints />,
+  "components/agent-cursors": <AgentCursorsDemo />,
+  "components/agent-finder": <AgentFinderDemo />,
   "components/agent-flame-graph": <AgentFlameGraphDemo />,
+  "components/agent-findings": <AgentFindingsDemo />,
   "components/agent-fleet": <AgentFleetDemo />,
   "components/agent-graph": <AgentGraphDemo />,
   "components/agent-handoff": <AgentHandoffDemo />,
+  "components/agent-inbox": <AgentInboxDemo />,
+  "components/agent-issue-stack": <AgentIssueStackDemo />,
+  "components/agent-ledger": <AgentLedgerDemo />,
+  "components/agent-lanes": <AgentLanesDemo />,
   "components/agent-loop": <AgentLoopDemo />,
+  "components/agent-org-chart": <AgentOrgChartDemo />,
+  "components/agent-overlap-map": <AgentOverlapMapDemo />,
+  "components/agent-plan": <AgentPlanDemo />,
   "components/agent-metro-map": <AgentMetroMapDemo />,
   "components/agent-monitor": <AgentMonitorDemo />,
   "components/agent-queue": <AgentQueueDemo />,

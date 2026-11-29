@@ -302,6 +302,11 @@
     "name": "Agent Cursors",
     "section": "components",
     "codePath": "/catalog/code/components/agent-cursors/index.tsx",
+    "sourceFiles": [
+      "/catalog/code/components/agent-cursors/demo.tsx",
+      "/catalog/code/components/agent-cursors/index.css"
+    ],
+    "description": "Agents working in a document like teammates in a multiplayer editor – live pointers with names, suggestions typed letter by letter and comments beside the page.",
     "access": "pro"
   },
   {
@@ -309,7 +314,15 @@
     "name": "Agent Finder",
     "section": "components",
     "codePath": "/catalog/code/components/agent-finder/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/agent-finder/index.css",
+    "description": "A multi-agent run as a macOS Finder window – every agent a folder, every tool call a document, with Quick Look for what was sent and what came back.",
+    "sourceFiles": [
+      "/catalog/code/components/agent-finder/index.css",
+      "/catalog/code/components/agent-finder/icons.tsx",
+      "/catalog/code/components/agent-finder/demo.tsx",
+      "/catalog/code/components/agent-finder/demo-data.ts"
+    ]
   },
   {
     "id": "agent-findings",
@@ -390,6 +403,11 @@
     "name": "Agent Lanes",
     "section": "components",
     "codePath": "/catalog/code/components/agent-lanes/index.tsx",
+    "sourceFiles": [
+      "/catalog/code/components/agent-lanes/demo.tsx",
+      "/catalog/code/components/agent-lanes/index.css"
+    ],
+    "description": "Where every agent is right now – a live timeline with a lane per agent, tasks growing into “now”, hand-offs drawn between agents and approvals right on the block.",
     "access": "pro"
   },
   {
