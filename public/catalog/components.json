@@ -4,28 +4,49 @@
     "name": "AI Answer",
     "section": "components",
     "codePath": "/catalog/code/components/ai-answer/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/ai-answer/index.css",
+    "description": "Streamed answer with source cards, citation chips that preview their source, copy, regenerate, feedback and follow-ups",
+    "sourceFiles": [
+      "/catalog/code/components/ai-answer/index.css"
+    ]
   },
   {
     "id": "chat-composer",
     "name": "Chat Composer",
     "section": "components",
     "codePath": "/catalog/code/components/chat-composer/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/chat-composer/index.css",
+    "description": "Prompt composer with model picker, voice input, app connections and approval request",
+    "sourceFiles": [
+      "/catalog/code/components/chat-composer/index.css"
+    ]
   },
   {
     "id": "thinking-state",
     "name": "Thinking State",
     "section": "components",
     "codePath": "/catalog/code/components/thinking-state/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/thinking-state/index.css",
+    "description": "AI working panel with a live timer, searched sources and thinking steps that appear one by one",
+    "sourceFiles": [
+      "/catalog/code/components/thinking-state/demo.tsx",
+      "/catalog/code/components/thinking-state/index.css"
+    ]
   },
   {
     "id": "writing-assistant",
     "name": "Writing Assistant",
     "section": "components",
     "codePath": "/catalog/code/components/writing-assistant/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/writing-assistant/index.css",
+    "description": "AI chat card with a soft gradient glow, suggestions, streaming replies and live voice dictation",
+    "sourceFiles": [
+      "/catalog/code/components/writing-assistant/index.css"
+    ]
   },
   {
     "id": "thinking-loader",

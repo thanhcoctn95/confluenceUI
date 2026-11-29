@@ -145,10 +145,10 @@ import { GridBackground } from "../catalog/code/motion/grid-background";
 import { NumberTicker } from "../catalog/code/motion/number-ticker";
 import { ShimmerText } from "../catalog/code/motion/shimmer-loader";
 import { TextReveal } from "../catalog/code/motion/text-reveal";
-import { AiAnswer } from "./components/ai-answer";
-import { ChatComposer } from "./components/chat-composer";
-import { ThinkingState } from "./components/thinking-state";
-import { WritingAssistant } from "./components/writing-assistant";
+import AiAnswerDemo from "../catalog/code/components/ai-answer";
+import ChatComposerDemo from "../catalog/code/components/chat-composer";
+import ThinkingStateDemo from "../catalog/code/components/thinking-state/demo";
+import WritingAssistantDemo from "../catalog/code/components/writing-assistant";
 import { Icon } from "./icons";
 
 const options = [{ value: "overview", label: "Overview" }, { value: "activity", label: "Activity" }, { value: "tasks", label: "Tasks" }];
@@ -252,10 +252,10 @@ const examples: Record<string, ReactNode> = {
   "components/agent-monitor": <AgentMonitorDemo />,
   "components/agent-queue": <AgentQueueDemo />,
   "components/agent-sequence": <AgentSequenceDemo />,
-  "components/ai-answer": <AiAnswer />,
-  "components/chat-composer": <ChatComposer />,
-  "components/thinking-state": <ThinkingState />,
-  "components/writing-assistant": <WritingAssistant />,
+  "components/ai-answer": <AiAnswerDemo />,
+  "components/chat-composer": <ChatComposerDemo />,
+  "components/thinking-state": <ThinkingStateDemo />,
+  "components/writing-assistant": <WritingAssistantDemo />,
   "blocks/logo-marquee": <LogoMarquee logos={[{ name: "Confluence", svg: <Icon name="logo" /> }, { name: "Studio", svg: <Icon name="grid" /> }, { name: "Orbit", svg: <Icon name="sun" /> }]} labels="beside" />,
   "blocks/testimonial-wall": <TestimonialWall columns={1} items={[{ name: "Jamie Park", role: "Designer", quote: "We found what we needed in minutes." }, { name: "Alex Lane", role: "Engineer", quote: "It fits right into our workflow." }]} />,
   "components/avatar": <AvatarGroup><Avatar name="Taylor Chen" status="online" /><Avatar name="Jamie Park" /><Avatar name="Build agent" kind="agent" working /></AvatarGroup>,
