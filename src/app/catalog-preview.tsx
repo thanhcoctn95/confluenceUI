@@ -28,7 +28,7 @@ export function CatalogPreview({ item, thumbnail = false, theme }: { item: Catal
       ? `grid aspect-[16/10] min-h-48 w-full grid-cols-1 place-items-center overflow-hidden rounded-lg border border-line bg-stage px-2 pb-2 xl:min-h-[230px] ${demo ? "items-start pt-11" : "pt-8"}`
       : "grid min-h-72 grid-cols-1 place-items-center overflow-x-auto rounded-[18px] border border-line bg-stage px-4 py-10 sm:min-h-96 sm:px-8"}>
       {available && (!thumbnail || near) && (
-        <div className={`grid min-w-0 max-w-full grid-cols-1 place-items-center ${demo ? "w-full" : ""} ${thumbnail ? "[zoom:.78]" : "motion-safe:animate-catalog-in"}`}>
+        <div className={`grid w-full min-w-0 max-w-full grid-cols-1 place-items-center ${thumbnail ? "[zoom:.78]" : "motion-safe:animate-catalog-in"}`}>
           <Example item={key} thumbnail={thumbnail} />
         </div>
       )}

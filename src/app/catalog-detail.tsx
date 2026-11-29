@@ -6,7 +6,7 @@ import { demoDescription, isReady, itemKey, sections, type CatalogItem } from ".
 import { CatalogPreview } from "./catalog-preview";
 import { defaultView, focus, useCatalogUI } from "./catalog-shell";
 import { CatalogSource, smallButton } from "./catalog-source";
-import { CatalogStatus } from "./catalog-status";
+import { CatalogStatusControl } from "./catalog-status-control";
 import { Icon } from "./icons";
 
 const tab = `flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[13px] text-muted hover:text-ink motion-safe:transition-colors aria-pressed:bg-surface aria-pressed:text-ink ${focus}`;
@@ -30,7 +30,7 @@ export function CatalogDetail({ item }: { item: CatalogItem }) {
         <Icon name="chevron" className="size-3" />
         <span aria-current="page" className="text-ink">{item.name}</span>
       </nav>
-      <div className="flex flex-wrap items-center gap-3 motion-safe:animate-catalog-in"><h1 className="text-[28px] leading-[1.375] font-semibold tracking-tight sm:text-[32px]">{item.name}</h1><CatalogStatus item={item} /></div>
+      <div className="flex flex-wrap items-center gap-3 motion-safe:animate-catalog-in"><h1 className="text-[28px] leading-[1.375] font-semibold tracking-tight sm:text-[32px]">{item.name}</h1><CatalogStatusControl item={item} variant="buttons" /></div>
       <p className="mt-2 max-w-[95ch] text-sm leading-6 text-muted sm:text-base">{item.description ?? demo ?? "This component has not been implemented locally yet."}</p>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {free ? <a href="#usage" className={`flex min-h-[34px] max-w-full items-center gap-2 rounded-[10px] border border-line bg-raised px-3 text-[13px] hover:border-muted ${focus}`}><Icon name="terminal" className="size-3.5 shrink-0 text-muted" /> <span className="truncate">Install in a Tailwind v4 project</span></a>

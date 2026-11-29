@@ -67,6 +67,8 @@ export function CatalogShell({ children }: { children: ReactNode }) {
     if (inLibrary) window.scrollTo(0, 0);
   }
 
+  if (pathname === "/") return children;
+
   return (
     <CatalogUI.Provider value={{ view, setView, query, setQuery, saved, toggleSaved }}>
       <a href="#catalog-main" className="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:rounded focus:bg-surface focus:p-2">Skip to content</a>
@@ -101,6 +103,7 @@ export function CatalogShell({ children }: { children: ReactNode }) {
               </ul>
             </details>
             <Link href="/components" aria-current={inLibrary && view.bookmarked ? "page" : undefined} onClick={() => goToView({ ...defaultView, bookmarked: true })} className={nav}><Icon name="bookmark" className="size-[15px] text-muted" /> Saved <span className="text-xs text-muted tabular-nums">{saved.length}</span></Link>
+            {process.env.NODE_ENV !== "production" && <Link href="/manager" aria-current={pathname === "/manager" ? "page" : undefined} onClick={() => setMobile(false)} className={nav}><Icon name="check" className="size-[15px] text-muted" /> Manager</Link>}
             <div className="mt-7 flex min-h-[30px] items-center gap-2 px-2.5 text-[13px]"><Icon name="palette" className="size-[15px] text-muted" /> Style <span className="text-muted">Clean</span></div>
             {groups.map((group) => (
               <details key={group.id} className="group" open>

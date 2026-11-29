@@ -12,9 +12,6 @@ const nextConfig: NextConfig = {
       .map((host) => host.trim())
       .filter(Boolean) ?? []),
   ],
-  async redirects() {
-    return [{ source: "/", destination: "/components", permanent: false }];
-  },
   experimental: {
     agentFeedback: true,
   },

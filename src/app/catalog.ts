@@ -8,12 +8,15 @@ export const sections = [
   { id: "motion", name: "Motion", icon: "activity" },
 ] as const;
 
+export type ItemStatus = "ready" | "done" | "waiting";
+
 export type CatalogItem = {
   id: string;
   name: string;
   section: string;
   codePath: string;
   access: string;
+  status?: ItemStatus;
   stylePath?: string;
   sourceFiles?: string[];
   description?: string;
@@ -45,12 +48,51 @@ const demoDescriptions: Record<string, string> = {
   "components/chat-composer": "Prompt composer with model selection and a send action.",
   "components/thinking-state": "A progress panel with searched sources and thinking steps.",
   "components/writing-assistant": "A writing chat card with suggested prompts and a reply preview.",
+  "components/stepper-form": "A multi-step flow for onboarding and setup – steps that fill and check off, sliding steps, a card that morphs to each step, inline validation and a success state.",
+  "components/toaster": "Calm toasts from anywhere – a stack that fans out on hover, promise toasts that morph from spinner to check, swipe to dismiss.",
+  "components/usage-meter": "Plan usage and AI credits – a stacked credits meter by category, daily sparkline, limits and a button that speaks up near the limit.",
+  "components/kpi-chart": "Metric card with a multi-line chart and a tooltip that follows the pointer.",
+  "components/latency-range": "How fast an agent answers, hour by hour, like a blood-pressure chart – every hour as a bar from p50 to p95, pink above the target, the latest large and in blue.",
+  "components/memory-graph": "An agent in the middle with what it remembers and the tools it can reach in a ring around it – every memory a card with its source, a light running to each tool it uses.",
+  "components/memory-panel": "What the assistant remembers about you, grouped and editable – a master switch, category filters, and on every memory edit in place, pause or forget with Undo on the tray.",
+  "components/metering-chart": "Usage per day as soft gradient bars drifting from blue to lilac, with a live bar for today that keeps growing, a Real-time badge and rolling totals.",
+  "components/model-picker": "The model menu of an AI chat – point at a model and its speed, quality and cost bars fill, switch on extended thinking and its effort unfolds, with first-token time and price.",
+  "components/model-router": "How a gateway splits its traffic across AI models – streaks of light into each model’s line, as wide as its share; pick Cost, Balanced or Quality and the split and price change.",
+  "components/model-usage": "How much each AI company’s models were used – one stacked bar per company with a segment per model, switch between tokens, cost and requests, and see what it all went into.",
+  "components/parallel-attempts": "An agent tries the same task several ways at once and the best one wins – every attempt races as a row with its model and live bar, gets a score, and the best is picked.",
+  "components/permission-request": "An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with Revoke.",
+  "components/petri-net": "Agents working in parallel and waiting on each other, as a Petri net – tokens in places, steps that fire only when every input is ready, a person’s step waiting for approval.",
+  "components/plan-vs-actual": "An agent’s plan against what really happens – every step’s bar grows over its dashed planned ghost, overruns turn amber, and the expected finish moves away from the planned one.",
+  "components/project-card": "A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover.",
+  "components/prompt-library": "Saved prompt templates with variables – type straight into the sentence, watch the finished prompt assemble below, and use it once every variable is filled.",
+  "components/reasoning-summary": "How an agent spent its time on one answer, in one small card – a bar with a segment per step, the time per kind, the models that took part and the sources it searched.",
+  "components/repo-map": "A codebase as a treemap with coding agents working on it – every file a tile as large as its lines, each agent hopping from file to file and coloring what it edits.",
+  "components/review-center": "A focused workspace for what your agents want to do – the queue sorted by risk, one item at a time with the shaky spans marked, and Approve, Edit, Reject and Skip on single keys.",
+  "components/root-cause-tree": "How an agent finds out why a run failed, as a fault tree – it checks one hypothesis after another, rules some out, confirms the cause, and the way up to the failure lights up.",
+  "components/run-transit": "An agent carrying a job from one place to another like a flight on its way – where it comes from, where it goes, the time left and a bar its pixel mark rides on.",
+  "components/run-window": "When an agent may run, as a block on a time ruler with its pixel mark and a thin line for now – drag the window or its grips to move it.",
+  "components/running-now": "A live status of background agent tasks for a header or sidebar – one quiet pill that opens into the tasks with their steps, Pause and Resume, and Open on the ones waiting for you.",
+  "components/scheduled-runs": "Agent tasks sorted into a week of sessions – each session has a usage limit, small tasks fill the gaps and big ones are split across sessions.",
+  "components/stat-card": "One number with its label, how it changed – green or red, lower can be better – and room for a chart below or beside it; numbers roll, the card can be a link.",
+  "components/token-budget": "How many tokens an agent’s runs take against a limit – the average per run large, every run as a bar in its model’s color, the part above the limit in pink.",
+  "components/token-flow": "Where an agent’s tokens and cost go, as a Sankey diagram of cards – system prompt, tool results and memory flow into the models and on into answered, retried or cancelled.",
+  "components/tool-access-map": "An agent in the middle with every tool it can reach around it – which ones it used, which failed and which it calls right now; open a tool for its calls and replay one on its own.",
+  "components/tool-activity": "Which tools an agent used, day by day, as a field of dots – each lights up in its tool’s color, the stronger the busier, with today’s calls and the total on top.",
+  "components/tool-calls-network": "Every LLM and tool call of an agent run as rows, like the Network tab of DevTools – a waterfall per call, filters, sorting, and each call’s request, response and retries as JSON.",
+  "components/trace-waterfall": "Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with cost per step and the slowest call marked.",
+  "components/trend-chart": "The chart on its own for any card or layout – line, area, bars or a sparkline from the same data, with a tooltip and this period against the last.",
+  "components/voice-session": "A live voice call with an agent – both voices as audio waves with the pause between them measured, the words as they are spoken, voice-to-voice latency split up against a budget.",
+  "components/response-stream": "One agent answer through every state – words streaming in, stopped and continued from the exact word, failed and retried from there, done – with steer and queued messages.",
+  "components/run-controls": "Every control a running agent needs, in one composer – stop it, resume from the word it stopped at, retry, steer it mid-answer or queue what’s next, with Chat or Act.",
+  "components/setup-guide": "Onboarding panel with a progress bar and collapsible task groups that strike through when done.",
+  "components/rate-limit-planner": "Plan when your agents run so they stay under the API’s rate limit – the day’s load as a line chart, one row per run to drag; Spread out lowers the peak, overflow hatched red.",
 };
 
 export const itemKey = (item: CatalogItem) => `${item.section}/${item.id}`;
+export const itemStatus = (item: CatalogItem): ItemStatus => item.status ?? "waiting";
 export const demoDescription = (item: CatalogItem) => demoDescriptions[itemKey(item)];
 export const isReady = (item: CatalogItem) => Boolean(item.stylePath || demoDescription(item));
-export const catalog: CatalogItem[] = manifest;
+export const catalog: CatalogItem[] = manifest as CatalogItem[];
 export const readyCount = catalog.filter(isReady).length;
 export const freeCount = catalog.filter((item) => item.access === "free").length;
 export const catalogGroups = sections.map((group) => ({

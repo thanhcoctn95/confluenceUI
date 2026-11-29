@@ -123,6 +123,44 @@ import { ToggleGroup } from "../catalog/code/components/toggle-group";
 import { ToolCallCard } from "../catalog/code/components/tool-call-card";
 import { Tooltip } from "../catalog/code/components/tooltip";
 import { TreeView } from "../catalog/code/components/tree-view";
+import { KpiChart } from "../catalog/code/components/kpi-chart";
+import { LatencyRange } from "../catalog/code/components/latency-range";
+import { MemoryGraph } from "../catalog/code/components/memory-graph";
+import { MemoryPanel } from "../catalog/code/components/memory-panel";
+import { MeteringChart } from "../catalog/code/components/metering-chart";
+import { ModelPicker } from "../catalog/code/components/model-picker";
+import { ModelRouter } from "../catalog/code/components/model-router";
+import { ModelUsage } from "../catalog/code/components/model-usage";
+import { ParallelAttempts } from "../catalog/code/components/parallel-attempts";
+import { PermissionRequest } from "../catalog/code/components/permission-request";
+import { PetriNet } from "../catalog/code/components/petri-net";
+import { PlanVsActual } from "../catalog/code/components/plan-vs-actual";
+import { ProjectCard } from "../catalog/code/components/project-card";
+import { PromptLibrary } from "../catalog/code/components/prompt-library";
+import { RateLimitPlanner } from "../catalog/code/components/rate-limit-planner";
+import { ReasoningSummary } from "../catalog/code/components/reasoning-summary";
+import { RepoMap } from "../catalog/code/components/repo-map";
+import { ResponseStream } from "../catalog/code/components/response-stream";
+import { ReviewCenter } from "../catalog/code/components/review-center";
+import { RootCauseTree } from "../catalog/code/components/root-cause-tree";
+import { RunControls } from "../catalog/code/components/run-controls";
+import { RunTransit } from "../catalog/code/components/run-transit";
+import { RunWindow } from "../catalog/code/components/run-window";
+import { RunningNow } from "../catalog/code/components/running-now";
+import { ScheduledRuns } from "../catalog/code/components/scheduled-runs";
+import { SetupGuide } from "../catalog/code/components/setup-guide";
+import { StatCard } from "../catalog/code/components/stat-card";
+import { StepperForm } from "../catalog/code/components/stepper-form";
+import { Toaster } from "../catalog/code/components/toaster";
+import { TokenBudget } from "../catalog/code/components/token-budget";
+import { TokenFlow } from "../catalog/code/components/token-flow";
+import { ToolAccessMap } from "../catalog/code/components/tool-access-map";
+import { ToolActivity } from "../catalog/code/components/tool-activity";
+import { ToolCallsNetwork } from "../catalog/code/components/tool-calls-network";
+import { TraceWaterfall } from "../catalog/code/components/trace-waterfall";
+import { TrendChart } from "../catalog/code/components/trend-chart";
+import { UsageMeter } from "../catalog/code/components/usage-meter";
+import { VoiceSession } from "../catalog/code/components/voice-session";
 import { AgentTeam } from "../catalog/code/illustrations/agent-team";
 import { CoverFlow } from "../catalog/code/illustrations/cover-flow";
 import { EmptyCalendar } from "../catalog/code/illustrations/empty-calendar";
@@ -309,6 +347,44 @@ const examples: Record<string, ReactNode> = {
   "components/tool-call-card": <ToolCallCard name="search_sources" summary="Read three documents" status="success" duration={1200} result={{ matched: 3 }} />,
   "components/tooltip": <Tooltip content="Copy to clipboard" shortcut="Ctrl+C"><IconButton icon={<Icon name="copy" />} label="Copy" /></Tooltip>,
   "components/tree-view": <TreeView defaultExpanded={["docs"]} items={[{ id: "docs", label: "Documents", children: [{ id: "notes", label: "notes.md" }, { id: "report", label: "report.md" }] }]} aria-label="Files" />,
+  "components/kpi-chart": <KpiChart />,
+  "components/latency-range": <LatencyRange />,
+  "components/memory-graph": <MemoryGraph />,
+  "components/memory-panel": <MemoryPanel />,
+  "components/metering-chart": <MeteringChart />,
+  "components/model-picker": <ModelPicker />,
+  "components/model-router": <ModelRouter />,
+  "components/model-usage": <ModelUsage />,
+  "components/parallel-attempts": <ParallelAttempts />,
+  "components/permission-request": <PermissionRequest />,
+  "components/petri-net": <PetriNet />,
+  "components/plan-vs-actual": <PlanVsActual />,
+  "components/project-card": <ProjectCard />,
+  "components/prompt-library": <PromptLibrary />,
+  "components/rate-limit-planner": <RateLimitPlanner />,
+  "components/reasoning-summary": <ReasoningSummary />,
+  "components/repo-map": <RepoMap />,
+  "components/response-stream": <ResponseStream />,
+  "components/review-center": <ReviewCenter />,
+  "components/root-cause-tree": <RootCauseTree />,
+  "components/run-controls": <RunControls />,
+  "components/run-transit": <RunTransit />,
+  "components/run-window": <RunWindow />,
+  "components/running-now": <RunningNow />,
+  "components/scheduled-runs": <ScheduledRuns />,
+  "components/setup-guide": <SetupGuide />,
+  "components/stat-card": <StatCard />,
+  "components/stepper-form": <StepperForm />,
+  "components/toaster": <Toaster />,
+  "components/token-budget": <TokenBudget />,
+  "components/token-flow": <TokenFlow />,
+  "components/tool-access-map": <ToolAccessMap />,
+  "components/tool-activity": <ToolActivity />,
+  "components/tool-calls-network": <ToolCallsNetwork />,
+  "components/trace-waterfall": <TraceWaterfall />,
+  "components/trend-chart": <TrendChart />,
+  "components/usage-meter": <UsageMeter />,
+  "components/voice-session": <VoiceSession />,
   "illustrations/agent-team": <AgentTeam members={[{ role: "Research", avatar }, { role: "Review", avatar }, { role: "Plan", avatar }]} />,
   "illustrations/cover-flow": <CoverFlow itemWidth={128} itemHeight={150} items={options.map(({ value, label }) => ({ id: value, title: label, cover: <div className="grid size-full place-items-center bg-accent/20 font-medium">{label}</div> }))} />,
   "illustrations/empty-calendar": <EmptyCalendar />,

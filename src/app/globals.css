@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "./catalog-styles.css";
-@source not "../catalog/code";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

@@ -7,7 +7,7 @@ import { catalog, catalogGroups, demoDescription, freeCount, isReady, itemKey, r
 import { CatalogPreview } from "./catalog-preview";
 import { defaultView, focus, nav, round, useCatalogUI } from "./catalog-shell";
 import { CatalogSource, smallButton } from "./catalog-source";
-import { CatalogStatus } from "./catalog-status";
+import { CatalogStatusControl } from "./catalog-status-control";
 import { Icon } from "./icons";
 
 export function Library() {
@@ -79,7 +79,7 @@ function CatalogCard({ item, onCode }: { item: CatalogItem; onCode: (item: Catal
       <CatalogPreview item={item} thumbnail />
       <div className="pointer-events-none absolute inset-x-[18px] top-[18px] flex items-start justify-between gap-2 text-[11px] font-medium">
         <button type="button" aria-pressed={isSaved} aria-label={`Save ${item.name}`} onClick={() => toggleSaved(item)} className={`${round} pointer-events-auto relative z-10 size-[23px] aria-pressed:text-accent`}><Icon name="bookmark" className={`size-3.5 ${isSaved ? "fill-current" : ""}`} /></button>
-        <CatalogStatus item={item} />
+        <CatalogStatusControl item={item} />
       </div>
       <div className="flex min-h-[57px] items-center gap-2 px-3">
         <div className="min-w-0 flex-1 text-[13px] leading-[19px]">
