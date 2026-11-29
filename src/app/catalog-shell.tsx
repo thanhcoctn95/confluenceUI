@@ -8,6 +8,7 @@ import { catalog, catalogGroups, freeCount, itemKey, type CatalogItem, type Cata
 import { toggleSaved, useBookmarks } from "./catalog-bookmarks";
 import { ThemeSwitch } from "./catalog-theme";
 import { CatalogStatus } from "./catalog-status";
+import { guides } from "./docs/guides";
 import { Icon } from "./icons";
 
 export const focus = "focus-visible:outline-2 focus-visible:outline-accent";
@@ -94,7 +95,10 @@ export function CatalogShell({ children }: { children: ReactNode }) {
             {matches.map((item) => <Link key={itemKey(item)} prefetch={false} href={`/${itemKey(item)}`} onClick={() => { setQuery(""); setMobile(false); }} className={nav}>{item.name}</Link>)}
           </nav> : <nav aria-label="Catalog sections">
             <Link href="/components" aria-current={inLibrary && view.section === "all" && !view.bookmarked ? "page" : undefined} onClick={() => goToView(defaultView)} className={nav}><Icon name="library" className="size-[15px] text-muted" /> Library</Link>
-            <Link href="/components/badge#usage" onClick={() => setMobile(false)} className={nav}><Icon name="book" className="size-[15px] text-muted" /> Docs <Icon name="chevron" className="size-3 text-muted" /></Link>
+            <Link href="/docs" aria-current={pathname === "/docs" ? "page" : undefined} onClick={() => setMobile(false)} className={nav}><Icon name="book" className="size-[15px] text-muted" /> Docs <Icon name="chevron" className={`size-3 text-muted ${pathname === "/docs" ? "rotate-90" : ""}`} /></Link>
+            {pathname === "/docs" && <ul>
+              {guides.map(({ id, title }) => <li key={id}><a href={`#${id}`} onClick={() => flushSync(() => setMobile(false))} className={`${nav} pl-8 text-muted`}>{title}</a></li>)}
+            </ul>}
             <details className="group" open={pathname.startsWith("/design-system")}>
               <summary className={`${nav} list-none [&::-webkit-details-marker]:hidden`}><Icon name="palette" className="size-[15px] text-muted" /> Design System <Icon name="chevron" className="size-3 text-muted group-open:rotate-90 motion-safe:transition-transform" /></summary>
               <ul>
