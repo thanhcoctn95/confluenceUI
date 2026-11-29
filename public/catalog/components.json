@@ -330,21 +330,40 @@
     "name": "Agent Fleet",
     "section": "components",
     "codePath": "/catalog/code/components/agent-fleet/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/agent-fleet/index.css",
+    "description": "Several agents side by side – each card sums up its sub-agents, and a click opens its tree to the right while the last one folds back into its card.",
+    "sourceFiles": [
+      "/catalog/code/components/agent-fleet/demo.tsx",
+      "/catalog/code/components/agent-fleet/icons.tsx",
+      "/catalog/code/components/agent-fleet/index.css"
+    ]
   },
   {
     "id": "agent-graph",
     "name": "Agent Graph",
     "section": "components",
     "codePath": "/catalog/code/components/agent-graph/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/agent-graph/index.css",
+    "description": "Agents and the tools they call as a living network – a pulse along the link for every call and its answer, and agents that turn amber when they need you.",
+    "sourceFiles": [
+      "/catalog/code/components/agent-graph/demo.tsx",
+      "/catalog/code/components/agent-graph/icons.tsx",
+      "/catalog/code/components/agent-graph/index.css"
+    ]
   },
   {
     "id": "agent-handoff",
     "name": "Agent Handoff",
     "section": "components",
     "codePath": "/catalog/code/components/agent-handoff/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/agent-handoff/index.css",
+    "description": "A task passed from agent to agent like a relay – at every handoff what went along to the next one, and what got lost on the way.",
+    "sourceFiles": [
+      "/catalog/code/components/agent-handoff/index.css"
+    ]
   },
   {
     "id": "agent-inbox",
@@ -379,21 +398,37 @@
     "name": "Agent Loop",
     "section": "components",
     "codePath": "/catalog/code/components/agent-loop/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/agent-loop/index.css",
+    "description": "A run of agents working in steps – Plan, Build, QA, Review, Security – as a row of cards, with every time the run went back drawn as a counted arc underneath.",
+    "sourceFiles": [
+      "/catalog/code/components/agent-loop/index.css",
+      "/catalog/code/components/agent-loop/demo-state.tsx"
+    ]
   },
   {
     "id": "agent-metro-map",
     "name": "Agent Metro Map",
     "section": "components",
     "codePath": "/catalog/code/components/agent-metro-map/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/agent-metro-map/index.css",
+    "description": "A multi-agent run drawn as a metro map – every agent a line, every step a station, lines meeting at an interchange where work is handed over, a train riding each one.",
+    "sourceFiles": [
+      "/catalog/code/components/agent-metro-map/index.css"
+    ]
   },
   {
     "id": "agent-monitor",
     "name": "Agent Monitor",
     "section": "components",
     "codePath": "/catalog/code/components/agent-monitor/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/agent-monitor/index.css",
+    "description": "One agent at work, as a card – its current step with a clock and the bill so far, the finished steps with each tool's logo, and the exact command when it needs your OK.",
+    "sourceFiles": [
+      "/catalog/code/components/agent-monitor/index.css"
+    ]
   },
   {
     "id": "agent-org-chart",
@@ -414,7 +449,12 @@
     "name": "Agent Queue",
     "section": "components",
     "codePath": "/catalog/code/components/agent-queue/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/agent-queue/index.css",
+    "description": "The work waiting for your agents, and how fast it moves – jobs glide into worker slots and land in Done or Failed, while a depth chart shows the backlog build up and drain.",
+    "sourceFiles": [
+      "/catalog/code/components/agent-queue/index.css"
+    ]
   },
   {
     "id": "agent-recap",
@@ -435,7 +475,13 @@
     "name": "Agent Sequence",
     "section": "components",
     "codePath": "/catalog/code/components/agent-sequence/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/agent-sequence/index.css",
+    "description": "One agent run as a sequence diagram – a lifeline for you, every agent and every tool, with calls solid, replies dashed and parallel or retried messages in frames.",
+    "sourceFiles": [
+      "/catalog/code/components/agent-sequence/demo.tsx",
+      "/catalog/code/components/agent-sequence/index.css"
+    ]
   },
   {
     "id": "agent-state-machine",
@@ -1622,7 +1668,7 @@
     "codePath": "/catalog/code/blocks/logo-marquee/index.tsx",
     "access": "free",
     "stylePath": "/catalog/code/blocks/logo-marquee/index.css",
-    "description": "The endless \u201cTrusted by\u201d strip"
+    "description": "The endless “Trusted by” strip"
   },
   {
     "id": "metrics-dashboard",
@@ -2016,7 +2062,7 @@
     "codePath": "/catalog/code/motion/shimmer-loader/index.tsx",
     "access": "free",
     "stylePath": "/catalog/code/motion/shimmer-loader/index.css",
-    "description": "Skeleton blocks that share one soft light sweep, plus shimmering text for \u201cThinking\u2026\u201d states"
+    "description": "Skeleton blocks that share one soft light sweep, plus shimmering text for “Thinking…” states"
   },
   {
     "id": "text-reveal",

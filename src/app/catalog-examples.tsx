@@ -5,6 +5,15 @@ import { LogoMarquee } from "../catalog/code/blocks/logo-marquee";
 import { TestimonialWall } from "../catalog/code/blocks/testimonial-wall";
 import { AgentCheckpoints } from "../catalog/code/components/agent-checkpoints";
 import { AgentCrew } from "../catalog/code/components/agent-crew";
+import AgentFleetDemo from "../catalog/code/components/agent-fleet/demo";
+import { AgentGraphDemo } from "../catalog/code/components/agent-graph/demo";
+import AgentHandoffDemo from "../catalog/code/components/agent-handoff";
+import { AgentFlameGraphDemo } from "../catalog/code/components/agent-flame-graph/demo";
+import AgentLoopDemo from "../catalog/code/components/agent-loop";
+import AgentMetroMapDemo from "../catalog/code/components/agent-metro-map";
+import AgentMonitorDemo from "../catalog/code/components/agent-monitor";
+import AgentQueueDemo from "../catalog/code/components/agent-queue";
+import AgentSequenceDemo from "../catalog/code/components/agent-sequence/demo";
 import { Avatar, AvatarGroup } from "../catalog/code/components/avatar";
 import { Badge } from "../catalog/code/components/badge";
 import { Breadcrumb } from "../catalog/code/components/breadcrumb";
@@ -118,6 +127,15 @@ function BadgeExample() {
 
 const examples: Record<string, ReactNode> = {
   "components/agent-checkpoints": <AgentCheckpoints />,
+  "components/agent-flame-graph": <AgentFlameGraphDemo />,
+  "components/agent-fleet": <AgentFleetDemo />,
+  "components/agent-graph": <AgentGraphDemo />,
+  "components/agent-handoff": <AgentHandoffDemo />,
+  "components/agent-loop": <AgentLoopDemo />,
+  "components/agent-metro-map": <AgentMetroMapDemo />,
+  "components/agent-monitor": <AgentMonitorDemo />,
+  "components/agent-queue": <AgentQueueDemo />,
+  "components/agent-sequence": <AgentSequenceDemo />,
   "components/ai-answer": <AiAnswer />,
   "components/chat-composer": <ChatComposer />,
   "components/thinking-state": <ThinkingState />,

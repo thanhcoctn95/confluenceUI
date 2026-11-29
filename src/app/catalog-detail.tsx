@@ -21,7 +21,7 @@ export function CatalogDetail({ item }: { item: CatalogItem }) {
   const demo = demoDescription(item);
   const free = item.access === "free";
   const upstream = `https://www.affectui.com/${itemKey(item)}`;
-  const themedPreview = upstream.endsWith("/components/agent-checkpoints") || upstream.endsWith("/components/agent-crew");
+  const themedPreview = upstream.endsWith("/components/agent-checkpoints") || upstream.endsWith("/components/agent-crew") || upstream.endsWith("/components/agent-fleet") || upstream.endsWith("/components/agent-graph") || upstream.endsWith("/components/agent-sequence") || upstream.endsWith("/components/agent-handoff");
 
   return (
     <div className="mx-auto max-w-[74rem] px-4 pt-6 pb-14 sm:px-10 lg:px-[60px] lg:pt-7">

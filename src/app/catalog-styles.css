@@ -73,3 +73,10 @@
 @import "../catalog/code/motion/number-ticker/index.css";
 @import "../catalog/code/motion/shimmer-loader/index.css";
 @import "../catalog/code/motion/text-reveal/index.css";
+
+/* Give the fleet enough room for its side tree in the catalog preview. */
+.agf-demo > .ui-agfc {
+  width: 680px;
+  max-width: 100%;
+  margin-inline: auto;
+}
