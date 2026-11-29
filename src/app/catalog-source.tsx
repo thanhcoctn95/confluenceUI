@@ -10,7 +10,8 @@ export const smallButton = "inline-flex min-h-8 cursor-pointer items-center gap-
 
 export function CatalogSource({ item }: { item: CatalogItem }) {
   const [file, setFile] = useState(0);
-  const files = [item.codePath, ...(item.sourceFiles ?? (item.stylePath ? [item.stylePath] : []))];
+  // Some catalog entries list codePath again inside sourceFiles; keep each file once so keys stay unique.
+  const files = [...new Set([item.codePath, ...(item.sourceFiles ?? (item.stylePath ? [item.stylePath] : []))])];
   const path = files[file];
   return (
     <div className="min-w-0">

@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { itemKey, sections, type CatalogItem, type ItemStatus } from "../catalog";
-import { CatalogStatus } from "../catalog-status";
+import { CatalogStatus, setLocalStatus, useStatusOverrides } from "../catalog-status";
 import { focus, nav } from "../catalog-shell";
 import { Icon } from "../icons";
 
@@ -17,32 +16,33 @@ const statusButton: Record<ItemStatus, string> = {
 };
 
 export function ManagerUI({ items, dev }: { items: CatalogItem[]; dev: boolean }) {
-  const router = useRouter();
   const [current, setCurrent] = useState(items);
+  const overrides = useStatusOverrides();
+  const effective = useMemo(() => current.map((item) => ({ ...item, status: overrides.get(itemKey(item)) ?? item.status })), [current, overrides]);
   const [query, setQuery] = useState("");
   const [section, setSection] = useState("all");
   const [status, setStatus] = useState("all");
   const [pending, setPending] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ text: string; error?: boolean } | null>(null);
 
-  const counts = useMemo(() => current.reduce<Record<ItemStatus, number>>((acc, item) => {
+  const counts = useMemo(() => effective.reduce<Record<ItemStatus, number>>((acc, item) => {
     acc[item.status ?? "waiting"] += 1;
     return acc;
-  }, { ready: 0, done: 0, waiting: 0 }), [current]);
+  }, { ready: 0, done: 0, waiting: 0 }), [effective]);
 
   const groups = useMemo(() => {
     const term = query.trim().toLowerCase();
     return sections
       .map((group) => ({
         ...group,
-        entries: current
+        entries: effective
           .filter((item) => item.section === group.id)
           .filter((item) => section === "all" || item.section === section)
           .filter((item) => status === "all" || (item.status ?? "waiting") === status)
           .filter((item) => item.name.toLowerCase().includes(term)),
       }))
       .filter((group) => group.entries.length > 0);
-  }, [current, query, section, status]);
+  }, [effective, query, section, status]);
 
   const total = groups.reduce((sum, group) => sum + group.entries.length, 0);
 
@@ -61,7 +61,7 @@ export function ManagerUI({ items, dev }: { items: CatalogItem[]; dev: boolean }
       if (!response.ok) throw new Error(data.error ?? "Could not save status.");
       setCurrent((list) => list.map((entry) => (itemKey(entry) === key ? { ...entry, status: next } : entry)));
       setNotice({ text: `${item.name} → ${statusLabels[next]}` });
-      router.refresh();
+      setLocalStatus(item, next);
     } catch (error) {
       setNotice({ text: error instanceof Error ? error.message : "Could not save status.", error: true });
     } finally {
@@ -83,12 +83,12 @@ export function ManagerUI({ items, dev }: { items: CatalogItem[]; dev: boolean }
 
       <div className={`mt-6 flex flex-wrap items-center gap-2 rounded-[12px] border px-3 py-2.5 text-[12px] ${dev ? "border-accent/25 bg-accent/8 text-accent" : "border-line bg-surface text-muted"}`}>
         <Icon name={dev ? "bolt" : "eye"} className="size-4" />
-        <span>{dev ? "Dev mode — changes are written straight into public/catalog/components.json." : "Production — status edits are disabled. Changes only apply while running the dev server."}</span>
+        <span>{dev ? "Dev mode — changes are saved in .status-overrides.json and apply across the catalog instantly." : "Production — status edits are disabled. Changes only apply while running the dev server."}</span>
       </div>
 
       <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {[
-          { label: "Pieces", value: current.length, tone: "text-ink" },
+          { label: "Pieces", value: effective.length, tone: "text-ink" },
           ...statusOrder.map((key) => ({ label: statusLabels[key], value: counts[key], tone: key === "ready" ? "text-emerald-600 dark:text-emerald-300" : key === "done" ? "text-accent" : "text-muted" })),
         ].map(({ label, value, tone }) => (
           <div key={label} className="rounded-[12px] border border-line bg-surface px-4 py-3">

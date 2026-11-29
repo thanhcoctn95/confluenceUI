@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "goal": "main",
+  "orchestrator": {
+    "workspace": "orchestrator",
+    "provider": "opencode",
+    "model": "opencode/hy4-flash-free",
+    "effort": "high"
+  },
+  "roles": [
+    {
+      "name": "staff-1",
+      "provider": "opencode",
+      "model": "opencode/hy4-flash-free",
+      "effort": "high",
+      "folders": [],
+      "instructions": ""
+    },
+    {
+      "name": "staff-2",
+      "provider": "pi",
+      "model": "opencode-go/hy4-flash-free",
+      "effort": "high",
+      "folders": [],
+      "instructions": ""
+    },
+    {
+      "name": "staff-3",
+      "provider": "opencode",
+      "model": "opencode/hy4-flash-free",
+      "effort": "high",
+      "folders": [],
+      "instructions": ""
+    }
+  ]
+}

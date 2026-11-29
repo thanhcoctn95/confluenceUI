@@ -95,8 +95,11 @@ export const isReady = (item: CatalogItem) => Boolean(item.stylePath || demoDesc
 export const catalog: CatalogItem[] = manifest as CatalogItem[];
 export const readyCount = catalog.filter(isReady).length;
 export const freeCount = catalog.filter((item) => item.access === "free").length;
+
+// One canonical order shared by the sidebar, the library and the manager.
+export const sortedCatalog = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
 export const catalogGroups = sections.map((group) => ({
   ...group,
-  entries: catalog.filter((item) => item.section === group.id),
+  entries: sortedCatalog.filter((item) => item.section === group.id),
 }));
 export type CatalogSection = "all" | (typeof sections)[number]["id"];

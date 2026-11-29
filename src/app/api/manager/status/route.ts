@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
-import { readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
-import { sections, type ItemStatus } from "../../../catalog";
+import { catalog, sections, type ItemStatus } from "../../../catalog";
+import { readStatusOverrides, writeStatusOverride } from "../../../status-overrides";
 
-const manifestPath = path.join(process.cwd(), "public", "catalog", "components.json");
 const statuses: ItemStatus[] = ["ready", "done", "waiting"];
 const sectionIds = new Set<string>(sections.map((section) => section.id));
 
-type ManifestEntry = { section: string; id: string; name: string; status?: ItemStatus };
+export async function GET() {
+  return NextResponse.json({ overrides: await readStatusOverrides() });
+}
 
 export async function POST(request: Request) {
   if (process.env.NODE_ENV === "production") {
@@ -31,24 +31,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid item key." }, { status: 400 });
   }
 
-  let entries: ManifestEntry[];
-  try {
-    entries = JSON.parse(await readFile(manifestPath, "utf8")) as ManifestEntry[];
-  } catch {
-    return NextResponse.json({ error: "Could not read components.json." }, { status: 500 });
-  }
-
-  const entry = entries.find((item) => item.section === section && item.id === id);
-  if (!entry) {
+  const item = catalog.find((entry) => entry.section === section && entry.id === id);
+  if (!item) {
     return NextResponse.json({ error: "Item not found." }, { status: 404 });
   }
 
-  entry.status = status as ItemStatus;
   try {
-    await writeFile(manifestPath, `${JSON.stringify(entries, null, 2)}\n`, "utf8");
+    await writeStatusOverride(key, status as ItemStatus);
   } catch {
-    return NextResponse.json({ error: "Could not write components.json." }, { status: 500 });
+    return NextResponse.json({ error: "Could not write status overrides." }, { status: 500 });
   }
 
-  return NextResponse.json({ ok: true, key, status, name: entry.name });
+  return NextResponse.json({ ok: true, key, status, name: item.name });
 }

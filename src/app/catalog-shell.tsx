@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { catalog, catalogGroups, itemKey, type CatalogItem, type CatalogSection } from "./catalog";
+import { catalogGroups, itemKey, sortedCatalog, type CatalogItem, type CatalogSection, type ItemStatus } from "./catalog";
 import { toggleSaved, useBookmarks } from "./catalog-bookmarks";
 import { ThemeSwitch } from "./catalog-theme";
-import { CatalogStatus } from "./catalog-status";
+import { CatalogStatus, setStatusOverrides } from "./catalog-status";
 import { guides } from "./docs/guides";
 import { Icon } from "./icons";
 
@@ -15,7 +15,6 @@ export const focus = "focus-visible:outline-2 focus-visible:outline-accent";
 export const nav = `flex min-h-[30px] min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2.5 text-left text-[13px] motion-safe:transition-colors hover:bg-raised aria-[current=page]:bg-raised ${focus}`;
 export const round = `grid size-[30px] shrink-0 cursor-pointer place-items-center rounded-full border border-line bg-surface text-muted hover:bg-raised hover:text-ink motion-safe:transition motion-safe:active:scale-95 ${focus}`;
 
-const groups = catalogGroups.map((group) => ({ ...group, entries: [...group.entries].sort((a, b) => a.name.localeCompare(b.name, "en")) }));
 const designSystemLinks = ["Overview", "Colors", "Typography", "Radius", "Shadows", "Spacing", "Motion", "Iconography", "Focus", "Layers"].map((name) => ({ name, href: name === "Overview" ? "/design-system" : `/design-system/${name.toLowerCase()}` }));
 type View = { section: CatalogSection; free: boolean; status: "all" | "ready" | "waiting"; bookmarked: boolean };
 export const defaultView: View = { section: "all", free: false, status: "all", bookmarked: false };
@@ -46,7 +45,17 @@ export function CatalogShell({ children }: { children: ReactNode }) {
   const menuButton = useRef<HTMLButtonElement>(null);
   const showSidebar = useRef<HTMLButtonElement>(null);
   const term = query.trim().toLowerCase();
-  const matches = term ? catalog.filter((item) => item.name.toLowerCase().includes(term)) : [];
+  const matches = term ? sortedCatalog.filter((item) => item.name.toLowerCase().includes(term)) : [];
+
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production") return;
+    void fetch("/api/manager/status", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data: { overrides?: Record<string, ItemStatus> }) => {
+        if (data.overrides) setStatusOverrides(data.overrides);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
@@ -105,7 +114,7 @@ export function CatalogShell({ children }: { children: ReactNode }) {
             <Link href="/components" aria-current={inLibrary && view.bookmarked ? "page" : undefined} onClick={() => goToView({ ...defaultView, bookmarked: true })} className={nav}><Icon name="bookmark" className="size-[15px] text-muted" /> Saved <span className="text-xs text-muted tabular-nums">{saved.length}</span></Link>
             {process.env.NODE_ENV !== "production" && <Link href="/manager" aria-current={pathname === "/manager" ? "page" : undefined} onClick={() => setMobile(false)} className={nav}><Icon name="check" className="size-[15px] text-muted" /> Manager</Link>}
             <div className="mt-7 flex min-h-[30px] items-center gap-2 px-2.5 text-[13px]"><Icon name="palette" className="size-[15px] text-muted" /> Style <span className="text-muted">Clean</span></div>
-            {groups.map((group) => (
+            {catalogGroups.map((group) => (
               <details key={group.id} className="group" open>
                 <summary className={`${nav} list-none [&::-webkit-details-marker]:hidden`}><Icon name={group.icon} className="size-[15px] text-muted" /> {group.name} <span className="text-xs text-muted tabular-nums">{group.entries.length}</span><Icon name="chevron" className="size-3 text-muted group-open:rotate-90 motion-safe:transition-transform" /></summary>
                 <ul>

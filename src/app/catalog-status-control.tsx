@@ -1,9 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { itemKey, type CatalogItem, type ItemStatus } from "./catalog";
-import { CatalogStatus, statusStyle } from "./catalog-status";
+import { CatalogStatus, setLocalStatus, statusStyle, useCatalogStatus } from "./catalog-status";
 import { Icon } from "./icons";
 
 const options: { value: ItemStatus; label: string }[] = [
@@ -23,8 +22,7 @@ export function CatalogStatusControl({ item, variant = "menu" }: { item: Catalog
 }
 
 function EditableStatus({ item, variant }: { item: CatalogItem; variant: "menu" | "buttons" }) {
-  const router = useRouter();
-  const [status, setStatus] = useState<ItemStatus>(item.status ?? "waiting");
+  const status = useCatalogStatus(item);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -59,8 +57,7 @@ function EditableStatus({ item, variant }: { item: CatalogItem; variant: "menu" 
       });
       const data = await response.json() as { error?: string };
       if (!response.ok) throw new Error(data.error ?? "Could not save status.");
-      setStatus(next);
-      router.refresh();
+      setLocalStatus(item, next);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not save status.");
     } finally {

@@ -16,8 +16,8 @@ export type FormFieldControlProps = {
   "aria-describedby"?: string;
   "aria-invalid"?: true;
   "aria-required"?: true;
-  /** The label's id – for controls a <label> can't name, like a radio group: pass it as aria-labelledby */
-  labelId: string;
+  /** The label's id – for controls a <label> can't name, like a radio group: spread it as aria-labelledby */
+  "aria-labelledby": string;
   disabled?: boolean;
 };
 
@@ -78,7 +78,7 @@ export function FormField({
     "aria-describedby": describedBy,
     "aria-invalid": invalid || undefined,
     "aria-required": required || undefined,
-    labelId,
+    "aria-labelledby": labelId,
     disabled: disabled || undefined,
   };
 

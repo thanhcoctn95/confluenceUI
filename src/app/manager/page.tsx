@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { catalog } from "../catalog";
+import { sortedCatalog } from "../catalog";
 import { ManagerUI } from "./manager-ui";
 
 export const metadata: Metadata = {
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function ManagerPage() {
-  return <ManagerUI items={catalog} dev={process.env.NODE_ENV !== "production"} />;
+  return <ManagerUI items={sortedCatalog} dev={process.env.NODE_ENV !== "production"} />;
 }
