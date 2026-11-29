@@ -69,3 +69,22 @@
   --accent-ink: #ffffff;
   --primary: #6234ac;
 }
+
+.catalog-code {
+  --syntax-string: #a6d9b0;
+  --syntax-type: #f2ce8c;
+  --syntax-function: #a1caff;
+}
+
+.catalog-code .token:is(.keyword, .important, .atrule) { color: var(--accent); }
+.catalog-code .token:is(.boolean, .number, .constant) { color: var(--primary); }
+.catalog-code .token:is(.string, .attr-value, .regex, .url) { color: var(--syntax-string); }
+.catalog-code .token:is(.class-name, .builtin, .tag, .selector) { color: var(--syntax-type); }
+.catalog-code .token:is(.function, .property, .attr-name) { color: var(--syntax-function); }
+.catalog-code .token.comment { color: var(--muted); }
+
+.light .catalog-code {
+  --syntax-string: #21643e;
+  --syntax-type: #79501c;
+  --syntax-function: #235d9e;
+}
