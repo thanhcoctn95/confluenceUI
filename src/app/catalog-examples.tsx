@@ -30,6 +30,26 @@ import AgentTimingDemo from "../catalog/code/components/agent-timing";
 import AgentTrailDemo from "../catalog/code/components/agent-trail";
 import AgentTreeDemo from "../catalog/code/components/agent-tree/demo";
 import AgentWorkbenchDemo from "../catalog/code/components/agent-workbench";
+import ApprovalGatesDemo from "../catalog/code/components/approval-gates";
+import AutonomyDialDemo from "../catalog/code/components/autonomy-dial";
+import AwaySummaryDemo from "../catalog/code/components/away-summary";
+import CitedAnswerDemo from "../catalog/code/components/cited-answer";
+import CollaborationStreamDemo from "../catalog/code/components/collaboration-stream/demo";
+import CompactBreakdownDemo from "../catalog/code/components/compact-breakdown";
+import ConflictRadarDemo from "../catalog/code/components/conflict-radar";
+import ContextCompactionDemo from "../catalog/code/components/context-compaction";
+import ContextMapDemo from "../catalog/code/components/context-map/demo";
+import ContextWindowDemo from "../catalog/code/components/context-window/demo";
+import CostWaterfallDemo from "../catalog/code/components/cost-waterfall";
+import CriticalPathDemo from "../catalog/code/components/critical-path";
+import DecisionCardDemo from "../catalog/code/components/decision-card";
+import DecisionTableDemo from "../catalog/code/components/decision-table";
+import DecisionTreeDemo from "../catalog/code/components/decision-tree";
+import DeepResearchProgressDemo from "../catalog/code/components/deep-research-progress";
+import DelegateBoardDemo from "../catalog/code/components/delegate-board";
+import ExperimentCardDemo from "../catalog/code/components/experiment-card";
+import FallbackChainDemo from "../catalog/code/components/fallback-chain";
+import FanOutGridDemo from "../catalog/code/components/fan-out-grid";
 import AgentMonitorDemo from "../catalog/code/components/agent-monitor";
 import AgentQueueDemo from "../catalog/code/components/agent-queue";
 import AgentSequenceDemo from "../catalog/code/components/agent-sequence/demo";
@@ -170,6 +190,26 @@ const examples: Record<string, ReactNode> = {
   "components/agent-trail": <AgentTrailDemo />,
   "components/agent-tree": <AgentTreeDemo />,
   "components/agent-workbench": <AgentWorkbenchDemo />,
+  "components/approval-gates": <ApprovalGatesDemo />,
+  "components/autonomy-dial": <AutonomyDialDemo />,
+  "components/away-summary": <AwaySummaryDemo />,
+  "components/cited-answer": <CitedAnswerDemo />,
+  "components/collaboration-stream": <CollaborationStreamDemo />,
+  "components/compact-breakdown": <CompactBreakdownDemo />,
+  "components/conflict-radar": <ConflictRadarDemo />,
+  "components/context-compaction": <ContextCompactionDemo />,
+  "components/context-map": <ContextMapDemo />,
+  "components/context-window": <ContextWindowDemo />,
+  "components/cost-waterfall": <CostWaterfallDemo />,
+  "components/critical-path": <CriticalPathDemo />,
+  "components/decision-card": <DecisionCardDemo />,
+  "components/decision-table": <DecisionTableDemo />,
+  "components/decision-tree": <DecisionTreeDemo />,
+  "components/deep-research-progress": <DeepResearchProgressDemo />,
+  "components/delegate-board": <DelegateBoardDemo />,
+  "components/experiment-card": <ExperimentCardDemo />,
+  "components/fallback-chain": <FallbackChainDemo />,
+  "components/fan-out-grid": <FanOutGridDemo />,
   "components/agent-metro-map": <AgentMetroMapDemo />,
   "components/agent-monitor": <AgentMonitorDemo />,
   "components/agent-queue": <AgentQueueDemo />,

@@ -610,28 +610,48 @@
     "name": "Approval Gates",
     "section": "components",
     "codePath": "/catalog/code/components/approval-gates/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/approval-gates/index.css",
+    "description": "The approval requests of an agent run as a stack of cards – the one to decide now on top with the diff or arguments, approve, reject or change it, then the next rises",
+    "sourceFiles": [
+      "/catalog/code/components/approval-gates/index.css"
+    ]
   },
   {
     "id": "autonomy-dial",
     "name": "Autonomy Dial",
     "section": "components",
     "codePath": "/catalog/code/components/autonomy-dial/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/autonomy-dial/index.css",
+    "description": "How much an agent may do on its own – a three-stop dial, and its real actions gliding between “Runs on its own” and “Asks you first”, with a lock for what always asks",
+    "sourceFiles": [
+      "/catalog/code/components/autonomy-dial/index.css"
+    ]
   },
   {
     "id": "away-summary",
     "name": "Away Summary",
     "section": "components",
     "codePath": "/catalog/code/components/away-summary/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/away-summary/index.css",
+    "description": "The “While you were away” card for a chat thread – how long you were gone, what needs you, what failed and what's done, with one action per row",
+    "sourceFiles": [
+      "/catalog/code/components/away-summary/index.css"
+    ]
   },
   {
     "id": "cited-answer",
     "name": "Cited Answer",
     "section": "components",
     "codePath": "/catalog/code/components/cited-answer/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/cited-answer/index.css",
+    "description": "An AI answer wired to its sources – point at a citation to light up its sentence and source, click to unfold the quoted passage with the matching words marked",
+    "sourceFiles": [
+      "/catalog/code/components/cited-answer/index.css"
+    ]
   },
   {
     "id": "code-block",
@@ -647,91 +667,159 @@
     "name": "Collaboration Stream",
     "section": "components",
     "codePath": "/catalog/code/components/collaboration-stream/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/collaboration-stream/index.css",
+    "description": "What agents actually say to each other – a quiet chat showing who each message is from and for, handoffs and questions for you tagged, files as chips and a composer with @",
+    "sourceFiles": [
+      "/catalog/code/components/collaboration-stream/demo.tsx",
+      "/catalog/code/components/collaboration-stream/index.css"
+    ]
   },
   {
     "id": "compact-breakdown",
     "name": "Compact Breakdown",
     "section": "components",
     "codePath": "/catalog/code/components/compact-breakdown/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/compact-breakdown/index.css",
+    "description": "A total split into its parts in one small card – numbers roll, the bar glides and the ranked rows trade places when the period changes",
+    "sourceFiles": [
+      "/catalog/code/components/compact-breakdown/index.css"
+    ]
   },
   {
     "id": "conflict-radar",
     "name": "Conflict Radar",
     "section": "components",
     "codePath": "/catalog/code/components/conflict-radar/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/conflict-radar/index.css",
+    "description": "Agents on their own branches at once, and where they collide – a row per file, a column per agent, each one's way in a sentence to pick from, and Merge once all are settled",
+    "sourceFiles": [
+      "/catalog/code/components/conflict-radar/index.css"
+    ]
   },
   {
     "id": "context-compaction",
     "name": "Context Compaction",
     "section": "components",
     "codePath": "/catalog/code/components/context-compaction/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/context-compaction/index.css",
+    "description": "An agent's context window filling up and being compacted – a bar of slices as wide as their tokens, folding into one summary row, or by hand with Compact now",
+    "sourceFiles": [
+      "/catalog/code/components/context-compaction/index.css"
+    ]
   },
   {
     "id": "context-map",
     "name": "Context Map",
     "section": "components",
     "codePath": "/catalog/code/components/context-map/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/context-map/index.css",
+    "description": "What fills an agent's context window, as a living treemap – system prompt, tools, memory, files and chat as tiles that glide as it grows, and compaction squeezing old turns",
+    "sourceFiles": [
+      "/catalog/code/components/context-map/demo.tsx",
+      "/catalog/code/components/context-map/index.css"
+    ]
   },
   {
     "id": "context-window",
     "name": "Context Window",
     "section": "components",
     "codePath": "/catalog/code/components/context-window/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/context-window/index.css",
+    "description": "What fills the model's context, as a field of cells – hover a part to light it up, remove files, and compact the conversation while its cells shimmer and clear",
+    "sourceFiles": [
+      "/catalog/code/components/context-window/demo.tsx",
+      "/catalog/code/components/context-window/index.css"
+    ]
   },
   {
     "id": "cost-waterfall",
     "name": "Cost Waterfall",
     "section": "components",
     "codePath": "/catalog/code/components/cost-waterfall/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/cost-waterfall/index.css",
+    "description": "Where the money and tokens of an agent run go – every LLM call, tool call and sub-agent as a waterfall step, the most expensive on top, with a switch between cost and tokens",
+    "sourceFiles": [
+      "/catalog/code/components/cost-waterfall/index.css"
+    ]
   },
   {
     "id": "critical-path",
     "name": "Critical Path",
     "section": "components",
     "codePath": "/catalog/code/components/critical-path/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/critical-path/index.css",
+    "description": "An agent run's spans on a timeline, one lane per agent – the critical path that decides when the run ends in full tint, and drag a span to see a what-if",
+    "sourceFiles": [
+      "/catalog/code/components/critical-path/index.css"
+    ]
   },
   {
     "id": "decision-card",
     "name": "Decision Card",
     "section": "components",
     "codePath": "/catalog/code/components/decision-card/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/decision-card/index.css",
+    "description": "An agent's question, asked the way Claude asks one – its own card above the chat composer with numbered options, Approve / Decline, previews and a row for your own words",
+    "sourceFiles": [
+      "/catalog/code/components/decision-card/index.css"
+    ]
   },
   {
     "id": "decision-table",
     "name": "Decision Table",
     "section": "components",
     "codePath": "/catalog/code/components/decision-table/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/decision-table/index.css",
+    "description": "An agent deciding by a DMN decision table – the request on top, rules below checked row by row until the matching rule lights up with its outputs",
+    "sourceFiles": [
+      "/catalog/code/components/decision-table/index.css"
+    ]
   },
   {
     "id": "decision-tree",
     "name": "Decision Tree",
     "section": "components",
     "codePath": "/catalog/code/components/decision-tree/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/decision-tree/index.css",
+    "description": "An agent stuck on a decision lays out its options as a tree – consequences of each branch, risky ones marked, its pick highlighted – and you choose a path or write your own",
+    "sourceFiles": [
+      "/catalog/code/components/decision-tree/index.css"
+    ]
   },
   {
     "id": "deep-research-progress",
     "name": "Deep Research Progress",
     "section": "components",
     "codePath": "/catalog/code/components/deep-research-progress/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/deep-research-progress/index.css",
+    "description": "An agent researching a question – the sources it finds on the left, the report taking shape section by section on the right, a line running from each source to the section it feeds",
+    "sourceFiles": [
+      "/catalog/code/components/deep-research-progress/index.css"
+    ]
   },
   {
     "id": "delegate-board",
     "name": "Delegate Board",
     "section": "components",
     "codePath": "/catalog/code/components/delegate-board/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/delegate-board/index.css",
+    "description": "Hand work to your agents by dragging it onto them – each agent previews its new “busy until” time, or switch to Auto and every new task goes to whoever is free first",
+    "sourceFiles": [
+      "/catalog/code/components/delegate-board/index.css"
+    ]
   },
   {
     "id": "dialog",
@@ -747,21 +835,36 @@
     "name": "Experiment Card",
     "section": "components",
     "codePath": "/catalog/code/components/experiment-card/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/experiment-card/index.css",
+    "description": "An A/B test in two lines that quietly unfolds on hover – variants linked to a tiny chart, a metric switch with rolling numbers, and a winner you pick with a click",
+    "sourceFiles": [
+      "/catalog/code/components/experiment-card/index.css"
+    ]
   },
   {
     "id": "fallback-chain",
     "name": "Fallback Chain",
     "section": "components",
     "codePath": "/catalog/code/components/fallback-chain/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/fallback-chain/index.css",
+    "description": "One request finding a model that answers, as a flow diagram – it branches to each model in fallback order, failed branches break red, the one that answers runs on to the response",
+    "sourceFiles": [
+      "/catalog/code/components/fallback-chain/index.css"
+    ]
   },
   {
     "id": "fan-out-grid",
     "name": "Fan-out Grid",
     "section": "components",
     "codePath": "/catalog/code/components/fan-out-grid/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/fan-out-grid/index.css",
+    "description": "One agent hands a big job to many workers – every task a cell on a live grid that fills in as they get through it, with retries, failures, cost and the time left",
+    "sourceFiles": [
+      "/catalog/code/components/fan-out-grid/index.css"
+    ]
   },
   {
     "id": "form-field",
