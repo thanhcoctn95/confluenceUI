@@ -1193,7 +1193,12 @@
     "name": "Approval Card",
     "section": "components",
     "codePath": "/catalog/code/components/approval-card/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/approval-card/index.css",
+    "description": "An agent asks before it acts – risk badge, preview, Approve and Deny with shortcuts, a pausing countdown, and a smooth morph into a resolved row",
+    "sourceFiles": [
+      "/catalog/code/components/approval-card/index.css"
+    ]
   },
   {
     "id": "breakdown-chart",

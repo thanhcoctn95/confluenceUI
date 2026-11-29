@@ -30,6 +30,7 @@ import AgentTimingDemo from "../catalog/code/components/agent-timing";
 import AgentTrailDemo from "../catalog/code/components/agent-trail";
 import AgentTreeDemo from "../catalog/code/components/agent-tree/demo";
 import AgentWorkbenchDemo from "../catalog/code/components/agent-workbench";
+import ApprovalCardDemo from "../catalog/code/components/approval-card";
 import ApprovalGatesDemo from "../catalog/code/components/approval-gates";
 import AutonomyDialDemo from "../catalog/code/components/autonomy-dial";
 import AwaySummaryDemo from "../catalog/code/components/away-summary";
@@ -190,6 +191,7 @@ const examples: Record<string, ReactNode> = {
   "components/agent-trail": <AgentTrailDemo />,
   "components/agent-tree": <AgentTreeDemo />,
   "components/agent-workbench": <AgentWorkbenchDemo />,
+  "components/approval-card": <ApprovalCardDemo />,
   "components/approval-gates": <ApprovalGatesDemo />,
   "components/autonomy-dial": <AutonomyDialDemo />,
   "components/away-summary": <AwaySummaryDemo />,
