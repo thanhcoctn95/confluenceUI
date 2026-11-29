@@ -41,6 +41,15 @@ import CommitTrailDemo from "../catalog/code/components/commit-trail";
 import DataTableDemo from "../catalog/code/components/data-table/demo";
 import DateRangePickerDemo from "../catalog/code/components/date-range-picker";
 import DiffTimelineDemo from "../catalog/code/components/diff-timeline";
+import DropzoneDemo from "../catalog/code/components/dropzone";
+import FlowBuilderDemo from "../catalog/code/components/flow-builder";
+import GuardrailFunnelDemo from "../catalog/code/components/guardrail-funnel";
+import HandoffRelayDemo from "../catalog/code/components/handoff-relay";
+import HandoffSwimlanesDemo from "../catalog/code/components/handoff-swimlanes/demo";
+import InlineDiffDemo from "../catalog/code/components/inline-diff/demo";
+import IntegrationPickerDemo from "../catalog/code/components/integration-picker/demo";
+import IntegrationSettingsDemo from "../catalog/code/components/integration-settings";
+import JudgeBracketDemo from "../catalog/code/components/judge-bracket";
 import AutonomyDialDemo from "../catalog/code/components/autonomy-dial";
 import AwaySummaryDemo from "../catalog/code/components/away-summary";
 import CitedAnswerDemo from "../catalog/code/components/cited-answer";
@@ -211,6 +220,15 @@ const examples: Record<string, ReactNode> = {
   "components/data-table": <DataTableDemo />,
   "components/date-range-picker": <DateRangePickerDemo />,
   "components/diff-timeline": <DiffTimelineDemo />,
+  "components/dropzone": <DropzoneDemo />,
+  "components/flow-builder": <FlowBuilderDemo />,
+  "components/guardrail-funnel": <GuardrailFunnelDemo />,
+  "components/handoff-relay": <HandoffRelayDemo />,
+  "components/handoff-swimlanes": <HandoffSwimlanesDemo />,
+  "components/inline-diff": <InlineDiffDemo />,
+  "components/integration-picker": <IntegrationPickerDemo />,
+  "components/integration-settings": <IntegrationSettingsDemo />,
+  "components/judge-bracket": <JudgeBracketDemo />,
   "components/autonomy-dial": <AutonomyDialDemo />,
   "components/away-summary": <AwaySummaryDemo />,
   "components/cited-answer": <CitedAnswerDemo />,
