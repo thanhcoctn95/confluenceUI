@@ -10,3 +10,4 @@
 .aw-composer{background:var(--card,#fff);height:48px;color:var(--text-subtle,#0006);border-radius:14px;justify-content:space-between;align-items:center;gap:12px;padding:0 10px 0 14px;display:flex;box-shadow:0 0 0 .5px #00000014,0 1px 2px #0000000d,0 6px 18px -10px #0000001f}
 .aw-send{background:var(--primary,#171717);width:28px;height:28px;color:var(--primary-fg,#fff);opacity:.25;border-radius:50%;place-items:center;display:grid}
 :where(.dark,[data-theme=dark]) .aw-avatar,:where(.dark,[data-theme=dark]) .aw-composer{box-shadow:0 0 0 .5px #ffffff1a,0 1px 2px #0006}
+:where(.dark,[data-theme=dark]) .aw-demo{--card:#19191b;--text:#ededed;--hover-bg:#ffffff12;--text-subtle:#ffffff66;--primary:#ededed;--primary-fg:#121213}
