@@ -233,4 +233,5 @@
   from { opacity: 0; transform: scale(0.6); }
 }
 }
+[data-example="components/decision-inbox"]{grid-template-columns:minmax(0,440px)}
 
