@@ -25,6 +25,11 @@ import AgentRecapDemo from "../catalog/code/components/agent-recap/demo";
 import AgentRouterDemo from "../catalog/code/components/agent-router";
 import AgentStateMachineDemo from "../catalog/code/components/agent-state-machine";
 import AgentSteeringDemo from "../catalog/code/components/agent-steering/demo";
+import AgentTimeSplitDemo from "../catalog/code/components/agent-time-split/demo";
+import AgentTimingDemo from "../catalog/code/components/agent-timing";
+import AgentTrailDemo from "../catalog/code/components/agent-trail";
+import AgentTreeDemo from "../catalog/code/components/agent-tree/demo";
+import AgentWorkbenchDemo from "../catalog/code/components/agent-workbench";
 import AgentMonitorDemo from "../catalog/code/components/agent-monitor";
 import AgentQueueDemo from "../catalog/code/components/agent-queue";
 import AgentSequenceDemo from "../catalog/code/components/agent-sequence/demo";
@@ -160,6 +165,11 @@ const examples: Record<string, ReactNode> = {
   "components/agent-router": <AgentRouterDemo />,
   "components/agent-state-machine": <AgentStateMachineDemo />,
   "components/agent-steering": <AgentSteeringDemo />,
+  "components/agent-time-split": <AgentTimeSplitDemo />,
+  "components/agent-timing": <AgentTimingDemo />,
+  "components/agent-trail": <AgentTrailDemo />,
+  "components/agent-tree": <AgentTreeDemo />,
+  "components/agent-workbench": <AgentWorkbenchDemo />,
   "components/agent-metro-map": <AgentMetroMapDemo />,
   "components/agent-monitor": <AgentMonitorDemo />,
   "components/agent-queue": <AgentQueueDemo />,
