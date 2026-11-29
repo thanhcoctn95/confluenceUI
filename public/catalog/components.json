@@ -194,14 +194,25 @@
     "name": "Combobox",
     "section": "components",
     "codePath": "/catalog/code/components/combobox/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/combobox/index.css",
+    "description": "Pick one or many from a searchable, grouped list – chips with avatars, highlighted matches, create-on-the-fly and full keyboard support",
+    "sourceFiles": [
+      "/catalog/code/components/combobox/index.css"
+    ]
   },
   {
     "id": "command-menu",
     "name": "Command Menu",
     "section": "components",
     "codePath": "/catalog/code/components/command-menu/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/command-menu/index.css",
+    "description": "Search and run anything from one field – tool actions with logos and ⌘1–⌘5, everyday commands with icons",
+    "sourceFiles": [
+      "/catalog/code/components/command-menu/demo.tsx",
+      "/catalog/code/components/command-menu/index.css"
+    ]
   },
   {
     "id": "context-menu",
@@ -1205,7 +1216,13 @@
     "name": "Breakdown Chart",
     "section": "components",
     "codePath": "/catalog/code/components/breakdown-chart/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/breakdown-chart/index.css",
+    "description": "Stacked bar chart with measure, slice and segment pickers, a hover breakdown and a linked table",
+    "sourceFiles": [
+      "/catalog/code/components/breakdown-chart/demo.tsx",
+      "/catalog/code/components/breakdown-chart/index.css"
+    ]
   },
   {
     "id": "button",
@@ -1301,7 +1318,12 @@
     "name": "Billing Schedule",
     "section": "components",
     "codePath": "/catalog/code/components/billing-schedule/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/billing-schedule/index.css",
+    "description": "Build a billing phase – start date, duration, products with repeats and timing, discount, minimum and live totals",
+    "sourceFiles": [
+      "/catalog/code/components/billing-schedule/index.css"
+    ]
   },
   {
     "id": "change-summary",
@@ -1317,14 +1339,24 @@
     "name": "Comments Panel",
     "section": "components",
     "codePath": "/catalog/code/components/comments-panel/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/comments-panel/index.css",
+    "description": "Comment feed with filters, runnable /edit commands, resolve and a composer",
+    "sourceFiles": [
+      "/catalog/code/components/comments-panel/index.css"
+    ]
   },
   {
     "id": "commit-trail",
     "name": "Commit Trail",
     "section": "components",
     "codePath": "/catalog/code/components/commit-trail/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/commit-trail/index.css",
+    "description": "One line per commit on a blue trail – message, a colored tag for the kind of change and how long ago, open for who wrote it, and merges that fold the commits they brought in",
+    "sourceFiles": [
+      "/catalog/code/components/commit-trail/index.css"
+    ]
   },
   {
     "id": "email-draft",
