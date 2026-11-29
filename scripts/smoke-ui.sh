@@ -42,7 +42,8 @@ check() {
 
 trap 'browser close || true' EXIT
 browser set viewport 1440 900
-browser open "${1:-http://localhost:3000}/components"
+browser open "${1:-http://localhost:3000}/"
+check "location.pathname === '/components'"
 check "document.querySelectorAll('main article').length === 268"
 browser wait --fn "Boolean(document.querySelector('[data-example=\"components/ai-answer\"]'))"
 check "document.querySelector('[data-example=\"components/ai-answer\"] > div').getBoundingClientRect().right <= document.querySelector('main article').getBoundingClientRect().right"

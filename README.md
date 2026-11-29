@@ -9,6 +9,8 @@ npm ci
 npm run dev
 ```
 
+On the same Wi-Fi or LAN, open `http://<dev-machine-ip>:3000`. The dev server automatically allows the machine’s IPv4 addresses for hot reload. For custom LAN hostnames, add `NEXT_ALLOWED_DEV_ORIGINS=confluence.local,ui.lan` to `.env.local` and restart. Use hostnames only, without a scheme or port. Keep the dev server on trusted networks; don’t forward its port to the internet.
+
 Tailwind is already configured through the Turbopack loader in `next.config.ts` and the import in `app/globals.css`.
 
 ## Use a component
