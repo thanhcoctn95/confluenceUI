@@ -8,7 +8,7 @@ import { AgentCrew } from "../catalog/code/components/agent-crew";
 import AgentFleetDemo from "../catalog/code/components/agent-fleet/demo";
 import { AgentGraphDemo } from "../catalog/code/components/agent-graph/demo";
 import AgentHandoffDemo from "../catalog/code/components/agent-handoff";
-import { AgentFlameGraphDemo } from "../catalog/code/components/agent-flame-graph/demo";
+import AgentFlameGraphDemo from "../catalog/code/components/agent-flame-graph/demo";
 import AgentLoopDemo from "../catalog/code/components/agent-loop";
 import AgentMetroMapDemo from "../catalog/code/components/agent-metro-map";
 import AgentMonitorDemo from "../catalog/code/components/agent-monitor";

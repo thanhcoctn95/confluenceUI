@@ -15,7 +15,7 @@ for (const [section, count] of Object.entries(expected)) {
 }
 assert.equal(items.filter(item => item.access === 'free').length, 75);
 const examples = readFileSync('src/app/catalog-examples.tsx', 'utf8');
-for (const { id, name, section, codePath, access, stylePath } of items) {
+for (const { id, name, section, codePath, access, stylePath, sourceFiles } of items) {
   assert.match(id, /^[a-z0-9-]+$/);
   assert.ok(name.trim());
   assert.equal(codePath, `/catalog/code/${section}/${id}/index.tsx`);
@@ -26,7 +26,7 @@ for (const { id, name, section, codePath, access, stylePath } of items) {
     assert.ok(examples.includes(`"${section}/${id}":`), `Missing preview: ${section}/${id}`);
   } else {
     assert.equal(access, 'pro');
-    if (id !== 'agent-checkpoints' && id !== 'agent-crew') assert.ok(!stylePath && !readFileSync(`src${codePath}`, 'utf8').trim(), `Unexpected Pro source: ${codePath}`);
+    if (!sourceFiles) assert.ok(!stylePath && !readFileSync(`src${codePath}`, 'utf8').trim(), `Unexpected Pro source: ${codePath}`);
   }
 }
 JS

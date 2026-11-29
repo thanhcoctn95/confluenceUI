@@ -204,10 +204,15 @@ export function AgentFlameGraph({
   const tipRef = useRef<HTMLDivElement>(null);
   const blockRefs = useRef(new Map<string, HTMLDivElement>());
   const moveTimer = useRef<number | undefined>(undefined);
-  const nowLocal = useRef(0);
+  const [tick, setTick] = useState(() => Date.now());
 
-  const now = nowProp ?? (startedAt != null ? Date.now() - startedAt : Math.max(0, finite(root.end ?? root.start)));
-  nowLocal.current = now;
+  useEffect(() => {
+    if (nowProp !== undefined || startedAt === undefined) return;
+    const id = window.setInterval(() => setTick(Date.now()), 100);
+    return () => window.clearInterval(id);
+  }, [nowProp, startedAt]);
+
+  const now = nowProp ?? (startedAt != null ? Math.max(0, tick - startedAt) : Math.max(0, finite(root.end ?? root.start)));
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => setReady(true));
@@ -309,14 +314,14 @@ export function AgentFlameGraph({
     const raw = span / 5;
     // Time ticks stay on round 10s marks as the run grows, like the original.
     const step = metric === "time" && raw >= 10_000 ? Math.max(10_000, Math.round(raw / 10_000) * 10_000) : niceStep(raw);
-    const out: { x: number; label: string }[] = [];
+    const out: { value: number; x: number; label: string }[] = [];
     for (let i = 0; i * step <= span * 1.001 && i < 12; i++) {
       const v = i * step;
       let label: string;
       if (metric === "time") label = v === 0 ? "0" : duration(v).replace(/\.0s$/, "s").replace(/ 00s$/, "");
       else if (metric === "tokens") label = v === 0 ? "0" : compact(v);
       else label = v === 0 ? "0" : formatCost(v);
-      out.push({ x: v * scale, label });
+      out.push({ value: v, x: v * scale, label });
     }
     return out;
   }, [span, scale, metric, formatCost]);
@@ -523,7 +528,7 @@ export function AgentFlameGraph({
 
       <div className="ui-afgc__chart" style={chartStyle}>
         <div className="ui-afgc__grid" aria-hidden="true">
-          {ticks.map((tick) => <span className="ui-afgc__tick" data-zero={tick.x === 0 ? "" : undefined} key={tick.label + tick.x} style={{ transform: `translateX(${tick.x}px)` }}><span>{tick.label}</span></span>)}
+          {ticks.map((tick) => <span className="ui-afgc__tick" data-zero={tick.value === 0 ? "" : undefined} key={`${metric}:${tick.value}`} style={{ transform: `translateX(${tick.x}px)` }}><span>{tick.label}</span></span>)}
           <span className="ui-afgc__now" style={{ transform: `translateX(${nowX}px)` }} />
         </div>
         <div className="ui-afgc__view" ref={viewRef}>
@@ -571,8 +576,15 @@ export function AgentFlameGraph({
                   style={style}
                   onPointerEnter={() => !f.off && showTip(node.id)}
                   onPointerLeave={hideTip}
-                  onFocus={() => setFocusKey(node.id)}
-                  onClick={() => { setFocusKey(node.id); if (node.id !== zoomFlat.node.id) setZoom(node.id); else showTip(node.id, true); }}
+                  onFocus={(event) => {
+                    setFocusKey(node.id);
+                    if (event.currentTarget.matches(":focus-visible") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) showTip(node.id, true);
+                  }}
+                  onClick={() => {
+                    setFocusKey(node.id);
+                    setZoom(node.id === zoomFlat.node.id ? (f.parentId && f.parentId !== root.id ? f.parentId : null) : node.id);
+                    showTip(node.id, true);
+                  }}
                   onKeyDown={(e) => handleBlockKey(e, f)}
                 >
                   <span className="ui-afgc__in">

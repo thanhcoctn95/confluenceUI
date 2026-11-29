@@ -1,4 +1,4 @@
-/* Agent Flame Graph — ported 1:1 from the affectUI preview (classes, tokens, motion). */
+/* Agent Flame Graph — component styles, design tokens and motion. */
 .ui-afgc {
   --ui-afgc-card: #ffffff;
   --ui-afgc-strong: var(--aui-ink, rgba(0, 0, 0, 0.88));
@@ -133,7 +133,7 @@
 .ui-afgc__tick[data-zero] { background: var(--ui-afgc-zero); }
 .ui-afgc__tick > span { position: absolute; top: 2px; left: 5px; font-size: 12px; line-height: 16px; color: var(--ui-afgc-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-afgc__now { position: absolute; top: 0; bottom: 0; left: -0.5px; width: 1px; background: var(--ui-afgc-now); }
-.ui-afgc[data-ready] .ui-afgc__now { transition: transform var(--ui-afgc-t); }
+.ui-afgc[data-ready] :is(.ui-afgc__tick, .ui-afgc__now) { transition: transform var(--ui-afgc-t); }
 .ui-afgc__now::before { content: ""; position: absolute; top: 20px; left: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--ui-afgc-m); box-shadow: 0 0 0 3px var(--aui-surface, var(--ui-afgc-card)); }
 .ui-afgc__view { position: relative; height: calc(var(--ui-afgc-rows) * 22px); overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
 .ui-afgc__view::-webkit-scrollbar { display: none; }

@@ -323,7 +323,13 @@
     "name": "Agent Flame Graph",
     "section": "components",
     "codePath": "/catalog/code/components/agent-flame-graph/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "sourceFiles": [
+      "/catalog/code/components/agent-flame-graph/demo.tsx",
+      "/catalog/code/components/agent-flame-graph/icons.tsx",
+      "/catalog/code/components/agent-flame-graph/index.css"
+    ],
+    "description": "A multi-agent run's call stack as a flame graph – the orchestrator on top, then subagents and their LLM and tool calls, every block as wide as it took."
   },
   {
     "id": "agent-fleet",
