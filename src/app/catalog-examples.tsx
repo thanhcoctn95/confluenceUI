@@ -21,6 +21,10 @@ import AgentMetroMapDemo from "../catalog/code/components/agent-metro-map";
 import AgentOrgChartDemo from "../catalog/code/components/agent-org-chart/demo";
 import AgentOverlapMapDemo from "../catalog/code/components/agent-overlap-map/demo";
 import AgentPlanDemo from "../catalog/code/components/agent-plan/demo";
+import AgentRecapDemo from "../catalog/code/components/agent-recap/demo";
+import AgentRouterDemo from "../catalog/code/components/agent-router";
+import AgentStateMachineDemo from "../catalog/code/components/agent-state-machine";
+import AgentSteeringDemo from "../catalog/code/components/agent-steering/demo";
 import AgentMonitorDemo from "../catalog/code/components/agent-monitor";
 import AgentQueueDemo from "../catalog/code/components/agent-queue";
 import AgentSequenceDemo from "../catalog/code/components/agent-sequence/demo";
@@ -152,6 +156,10 @@ const examples: Record<string, ReactNode> = {
   "components/agent-org-chart": <AgentOrgChartDemo />,
   "components/agent-overlap-map": <AgentOverlapMapDemo />,
   "components/agent-plan": <AgentPlanDemo />,
+  "components/agent-recap": <AgentRecapDemo />,
+  "components/agent-router": <AgentRouterDemo />,
+  "components/agent-state-machine": <AgentStateMachineDemo />,
+  "components/agent-steering": <AgentSteeringDemo />,
   "components/agent-metro-map": <AgentMetroMapDemo />,
   "components/agent-monitor": <AgentMonitorDemo />,
   "components/agent-queue": <AgentQueueDemo />,

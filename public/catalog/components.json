@@ -485,14 +485,25 @@
     "name": "Agent Recap",
     "section": "components",
     "codePath": "/catalog/code/components/agent-recap/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/agent-recap/index.css",
+    "description": "What the agents did while you were away – the night as a small chart with a peak per event, then a board of what needs you, what failed and what's done, acted on right on the card",
+    "sourceFiles": [
+      "/catalog/code/components/agent-recap/demo.tsx",
+      "/catalog/code/components/agent-recap/index.css"
+    ]
   },
   {
     "id": "agent-router",
     "name": "Agent Router",
     "section": "components",
     "codePath": "/catalog/code/components/agent-router/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/agent-router/index.css",
+    "description": "A router agent sorting incoming requests to the agents that handle them – a light runs to the chosen agent with a confidence, and unsure requests go to a person",
+    "sourceFiles": [
+      "/catalog/code/components/agent-router/index.css"
+    ]
   },
   {
     "id": "agent-sequence",
@@ -512,14 +523,25 @@
     "name": "Agent State Machine",
     "section": "components",
     "codePath": "/catalog/code/components/agent-state-machine/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/agent-state-machine/index.css",
+    "description": "One agent as a state diagram – every state a card, every transition a line with a count of how often the run took it, retries as loops and the current state glowing",
+    "sourceFiles": [
+      "/catalog/code/components/agent-state-machine/index.css"
+    ]
   },
   {
     "id": "agent-steering",
     "name": "Agent Steering",
     "section": "components",
     "codePath": "/catalog/code/components/agent-steering/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/agent-steering/index.css",
+    "description": "Steer an agent while it works – queue a note for the next step and watch it glide into the plan when the agent picks it up, or interrupt right away",
+    "sourceFiles": [
+      "/catalog/code/components/agent-steering/demo.tsx",
+      "/catalog/code/components/agent-steering/index.css"
+    ]
   },
   {
     "id": "agent-time-split",
