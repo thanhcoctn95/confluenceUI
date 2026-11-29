@@ -38,6 +38,9 @@ import ComboboxDemo from "../catalog/code/components/combobox";
 import CommandMenuDemo from "../catalog/code/components/command-menu/demo";
 import CommentsPanelDemo from "../catalog/code/components/comments-panel";
 import CommitTrailDemo from "../catalog/code/components/commit-trail";
+import DataTableDemo from "../catalog/code/components/data-table/demo";
+import DateRangePickerDemo from "../catalog/code/components/date-range-picker";
+import DiffTimelineDemo from "../catalog/code/components/diff-timeline";
 import AutonomyDialDemo from "../catalog/code/components/autonomy-dial";
 import AwaySummaryDemo from "../catalog/code/components/away-summary";
 import CitedAnswerDemo from "../catalog/code/components/cited-answer";
@@ -205,6 +208,9 @@ const examples: Record<string, ReactNode> = {
   "components/command-menu": <CommandMenuDemo />,
   "components/comments-panel": <CommentsPanelDemo />,
   "components/commit-trail": <CommitTrailDemo />,
+  "components/data-table": <DataTableDemo />,
+  "components/date-range-picker": <DateRangePickerDemo />,
+  "components/diff-timeline": <DiffTimelineDemo />,
   "components/autonomy-dial": <AutonomyDialDemo />,
   "components/away-summary": <AwaySummaryDemo />,
   "components/cited-answer": <CitedAnswerDemo />,

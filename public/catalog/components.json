@@ -228,7 +228,12 @@
     "name": "Date Range Picker",
     "section": "components",
     "codePath": "/catalog/code/components/date-range-picker/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/date-range-picker/index.css",
+    "description": "Presets and two calendars with a hover preview, comparison with the previous period or year, full keyboard control",
+    "sourceFiles": [
+      "/catalog/code/components/date-range-picker/index.css"
+    ]
   },
   {
     "id": "dropzone",
@@ -1238,7 +1243,13 @@
     "name": "Data Table",
     "section": "components",
     "codePath": "/catalog/code/components/data-table/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/data-table/index.css",
+    "description": "Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort",
+    "sourceFiles": [
+      "/catalog/code/components/data-table/demo.tsx",
+      "/catalog/code/components/data-table/index.css"
+    ]
   },
   {
     "id": "filter-menu",
@@ -1467,7 +1478,12 @@
     "name": "Diff Timeline",
     "section": "components",
     "codePath": "/catalog/code/components/diff-timeline/index.tsx",
-    "access": "pro"
+    "access": "pro",
+    "stylePath": "/catalog/code/components/diff-timeline/index.css",
+    "description": "What an agent changed in a pull request, edit by edit – lines added and removed as two lines laid over each other, a diff bar per file, and every edit's diff on hover",
+    "sourceFiles": [
+      "/catalog/code/components/diff-timeline/index.css"
+    ]
   },
   {
     "id": "notification-stack",
