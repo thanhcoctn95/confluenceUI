@@ -49,9 +49,10 @@ export function useCatalogStatus(item: CatalogItem): ItemStatus {
 }
 
 export const statusStyle = {
-  ready: { label: "Ready", className: "border-emerald-500/25 bg-surface text-emerald-700 dark:text-emerald-300" },
-  done: { label: "Pro", className: "border-accent/25 bg-accent/10 text-accent" },
   waiting: { label: "Waiting", className: "border-line bg-surface text-muted" },
+  pending: { label: "Pending", className: "border-amber-500/25 bg-surface text-amber-700 dark:text-amber-300" },
+  ready: { label: "Ready", className: "border-emerald-500/25 bg-surface text-emerald-700 dark:text-emerald-300" },
+  done: { label: "Free", className: "border-accent/25 bg-accent/10 text-accent" },
 } as const;
 
 export function CatalogStatus({ item }: { item: CatalogItem }) {

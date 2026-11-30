@@ -8,7 +8,7 @@ export const sections = [
   { id: "motion", name: "Motion", icon: "activity" },
 ] as const;
 
-export type ItemStatus = "ready" | "done" | "waiting";
+export type ItemStatus = "waiting" | "pending" | "ready" | "done";
 
 export type CatalogItem = {
   id: string;

@@ -7,12 +7,13 @@ import { CatalogStatus, setLocalStatus, useStatusOverrides } from "../catalog-st
 import { focus, nav } from "../catalog-shell";
 import { Icon } from "../icons";
 
-const statusLabels: Record<ItemStatus, string> = { ready: "Ready", done: "Pro", waiting: "Waiting" };
-const statusOrder: ItemStatus[] = ["ready", "done", "waiting"];
+const statusLabels: Record<ItemStatus, string> = { waiting: "Waiting", pending: "Pending", ready: "Ready", done: "Free" };
+const statusOrder: ItemStatus[] = ["waiting", "pending", "ready", "done"];
 const statusButton: Record<ItemStatus, string> = {
+  waiting: "border-line text-muted aria-pressed:bg-raised aria-pressed:text-ink",
+  pending: "border-amber-500/25 text-amber-700 aria-pressed:bg-amber-500/10 dark:text-amber-300",
   ready: "border-emerald-500/25 text-emerald-700 aria-pressed:bg-emerald-500/10 dark:text-emerald-300",
   done: "border-accent/25 text-accent aria-pressed:bg-accent/10",
-  waiting: "border-line text-muted aria-pressed:bg-raised aria-pressed:text-ink",
 };
 
 export function ManagerUI({ items, dev }: { items: CatalogItem[]; dev: boolean }) {
@@ -28,7 +29,7 @@ export function ManagerUI({ items, dev }: { items: CatalogItem[]; dev: boolean }
   const counts = useMemo(() => effective.reduce<Record<ItemStatus, number>>((acc, item) => {
     acc[item.status ?? "waiting"] += 1;
     return acc;
-  }, { ready: 0, done: 0, waiting: 0 }), [effective]);
+  }, { waiting: 0, pending: 0, ready: 0, done: 0 }), [effective]);
 
   const groups = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -75,7 +76,7 @@ export function ManagerUI({ items, dev }: { items: CatalogItem[]; dev: boolean }
         <div>
           <h1 className="text-[22px] leading-[1.25] font-medium tracking-[-.025em] sm:text-2xl">Component manager</h1>
           <p className="mt-2 max-w-2xl text-[13px] leading-6 text-muted">
-            Set a piece to <span className="text-ink">Ready</span> when its code is done. After you check it, set it to <span className="text-ink">Pro</span> — the Ready badge is replaced across the catalog.
+            Waiting stays the default. Move a piece through <span className="text-ink">Pending</span> and <span className="text-ink">Ready</span>, then to <span className="text-ink">Free</span> once checked — the badge is replaced across the catalog.
           </p>
         </div>
         <Link href="/components" className={`${nav} w-auto shrink-0 bg-surface`}><Icon name="back" className="size-4 text-muted" /> Library</Link>
@@ -86,10 +87,10 @@ export function ManagerUI({ items, dev }: { items: CatalogItem[]; dev: boolean }
         <span>{dev ? "Dev mode — changes are saved in .status-overrides.json and apply across the catalog instantly." : "Production — status edits are disabled. Changes only apply while running the dev server."}</span>
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-5">
         {[
           { label: "Pieces", value: effective.length, tone: "text-ink" },
-          ...statusOrder.map((key) => ({ label: statusLabels[key], value: counts[key], tone: key === "ready" ? "text-emerald-600 dark:text-emerald-300" : key === "done" ? "text-accent" : "text-muted" })),
+          ...statusOrder.map((key) => ({ label: statusLabels[key], value: counts[key], tone: key === "pending" ? "text-amber-600 dark:text-amber-300" : key === "ready" ? "text-emerald-600 dark:text-emerald-300" : key === "done" ? "text-accent" : "text-muted" })),
         ].map(({ label, value, tone }) => (
           <div key={label} className="rounded-[12px] border border-line bg-surface px-4 py-3">
             <p className="text-xs text-muted">{label}</p>

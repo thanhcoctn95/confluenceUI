@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { catalog, sections, type ItemStatus } from "../../../catalog";
 import { readStatusOverrides, writeStatusOverride } from "../../../status-overrides";
 
-const statuses: ItemStatus[] = ["ready", "done", "waiting"];
+const statuses: ItemStatus[] = ["waiting", "pending", "ready", "done"];
 const sectionIds = new Set<string>(sections.map((section) => section.id));
 
 export async function GET() {
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
 
   const { key, status } = (body ?? {}) as { key?: unknown; status?: unknown };
   if (typeof key !== "string" || typeof status !== "string" || !statuses.includes(status as ItemStatus)) {
-    return NextResponse.json({ error: "Expected a key and one of ready, done, waiting." }, { status: 400 });
+    return NextResponse.json({ error: "Expected a key and one of waiting, pending, ready, done." }, { status: 400 });
   }
 
   const [section, id] = key.split("/");
