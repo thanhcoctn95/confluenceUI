@@ -1,7 +1,8 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { CatalogItem } from "./catalog";
+import { copyText } from "./clipboard";
 import { Icon } from "./icons";
 
 const HighlightedCode = lazy(() => import("./catalog-highlight"));
@@ -30,6 +31,7 @@ function SourceFile({ path }: { path: string }) {
   const [source, setSource] = useState<string | null>(null);
   const [error, setError] = useState(false);
   const [copyStatus, setCopyStatus] = useState("");
+  const preRef = useRef<HTMLPreElement>(null);
   const sourceUrl = `/api/source${path}`;
 
   useEffect(() => {
@@ -50,12 +52,19 @@ function SourceFile({ path }: { path: string }) {
 
   async function copy() {
     if (!source) return;
-    try {
-      await navigator.clipboard.writeText(source);
+    if (await copyText(source)) {
       setCopyStatus("Code copied.");
-    } catch {
-      setCopyStatus("Couldn’t copy automatically. Select and copy the code below.");
+      return;
     }
+    // Both clipboard APIs are blocked: select the code so ⌘C / Ctrl+C works.
+    if (preRef.current) {
+      const range = document.createRange();
+      range.selectNodeContents(preRef.current);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+    }
+    setCopyStatus("Couldn’t copy automatically. Select and copy the code below.");
   }
 
   if (error || !source?.trim()) {
@@ -70,7 +79,7 @@ function SourceFile({ path }: { path: string }) {
         <a href={sourceUrl} download className={smallButton}>Download</a>
         <button type="button" onClick={copy} className={smallButton}><Icon name="copy" className="size-3.5" /> Copy code</button>
       </div>
-      <pre tabIndex={0} className="catalog-code max-h-[55dvh] overflow-auto bg-raised p-4 font-mono text-xs leading-relaxed focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent">
+      <pre ref={preRef} tabIndex={0} className="catalog-code max-h-[55dvh] overflow-auto bg-raised p-4 font-mono text-xs leading-relaxed focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent">
         <code><Suspense fallback={source}><HighlightedCode source={source} path={path} /></Suspense></code>
       </pre>
     </div>

@@ -60,18 +60,29 @@
 @import "../catalog/code/illustrations/region-dach/index.css";
 @import "../catalog/code/illustrations/empty-calendar/index.css";
 @import "../catalog/code/illustrations/tab-overload/index.css";
+@import "../catalog/code/illustrations/project-flow/index.css";
+@import "../catalog/code/illustrations/progress-pill/index.css";
 @import "../catalog/code/illustrations/ghosted-chat/index.css";
 @import "../catalog/code/illustrations/lead-sourcing/index.css";
 @import "../catalog/code/illustrations/enrichment-orbit/index.css";
 @import "../catalog/code/illustrations/side-folder/index.css";
 @import "../catalog/code/illustrations/team-invite/index.css";
 @import "../catalog/code/illustrations/layer-stack/index.css";
+@import "../catalog/code/illustrations/agent-mode/index.css";
 @import "../catalog/code/illustrations/agent-team/index.css";
 @import "../catalog/code/illustrations/integration-grid/index.css";
-@import "../catalog/code/motion/grid-background/index.css";
-@import "../catalog/code/motion/number-ticker/index.css";
-@import "../catalog/code/motion/shimmer-loader/index.css";
+@import "../catalog/code/illustrations/glass-folder/index.css";
+@import "../catalog/code/illustrations/glow-keyboard/index.css";
+@import "../catalog/code/illustrations/inspect-agent-card/index.css";
+@import "../catalog/code/illustrations/inspect-composer/index.css";
+@import "../catalog/code/illustrations/integration-flow/index.css";
+@import "../catalog/code/illustrations/world-map/index.css";
+@import "../catalog/code/illustrations/voice-orb/index.css";
+@import "../catalog/code/motion/blur-crossfade/index.css";
+@import "../catalog/code/motion/gradient-floor/index.css";
+@import "../catalog/code/motion/gradient-text/index.css";
 @import "../catalog/code/motion/text-reveal/index.css";
+@import "../catalog/code/motion/tilt-card/index.css";
 
 /* Give the fleet enough room for its side tree in the catalog preview. */
 .agf-demo > .ui-agfc {
