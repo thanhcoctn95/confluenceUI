@@ -6,8 +6,11 @@ import { readCatalogStatuses } from "./status-overrides";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://confluence-ui.vercel.app"),
   title: "Confluence UI — Free React components for AI products",
   description: "Browse the Confluence UI catalog of React and Tailwind CSS components, screens, blocks, illustrations, and motion.",
+  openGraph: { type: "website", siteName: "Confluence UI" },
+  twitter: { card: "summary_large_image" },
   icons: { icon: "/favicon.svg" },
 };
 
