@@ -1,0 +1,99 @@
+/* Affect UI styling, MIT. Import after Tailwind CSS v4. See /catalog/AFFECTUI-LICENSE.txt. */
+.ui-prc {
+  --ui-prc-card: var(--aui-surface, #ffffff);
+  --ui-prc-ink: var(--aui-ink, rgba(0, 0, 0, 0.88));
+  --ui-prc-text: var(--aui-muted, rgba(0, 0, 0, 0.61));
+  --ui-prc-muted: var(--aui-muted, rgba(0, 0, 0, 0.45));
+  --ui-prc-line: var(--aui-border, rgba(0, 0, 0, 0.08));
+  --ui-prc-fill: var(--aui-subtle, rgba(0, 0, 0, 0.04));
+  --ui-prc-amber: var(--aui-warning, #b25e00);
+  --ui-prc-amber-bg: rgba(255, 156, 0, 0.16);
+  --ui-prc-red: var(--aui-red, #e5484d);
+  --ui-prc-red-bg: rgba(229, 72, 77, 0.1);
+  --ui-prc-green: var(--aui-green, #1e8a4f);
+  --ui-prc-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --ui-prc-focus: var(--aui-focus, rgba(0, 96, 226, 0.7));
+  --ui-prc-ease: var(--aui-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --ui-prc-font: var(--aui-font, "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 389px;
+  font-family: var(--ui-prc-font);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ui-prc-text);
+  -webkit-font-smoothing: antialiased;
+  container-type: inline-size;
+}
+.ui-prc *, .ui-prc *::before, .ui-prc *::after { box-sizing: border-box; }
+.ui-prc h3, .ui-prc p, .ui-prc ul { margin: 0; }
+.ui-prc button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.ui-prc :is(button, [tabindex]):focus-visible { outline: 2px solid var(--ui-prc-focus); outline-offset: 2px; }
+.ui-prc__card { padding: 14px 16px 12px; border-radius: 12px; background: var(--ui-prc-card); box-shadow: var(--ui-prc-shadow); animation: ui-prc-in 300ms var(--ui-prc-ease) both; }
+.ui-prc__ask { display: flex; align-items: flex-start; gap: 10px; }
+.ui-prc__avatar { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--ui-prc-fill); font-size: 11px; font-weight: 500; color: var(--ui-prc-text); }
+.ui-prc__avatar svg { width: 16px; height: 16px; }
+.ui-prc__body { flex: 1; min-width: 0; }
+.ui-prc__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.ui-prc__title { font-size: 13px; line-height: 20px; color: var(--ui-prc-text); }
+.ui-prc__title b { font-weight: 500; color: var(--ui-prc-ink); }
+.ui-prc__risk { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 19px; padding: 0 6px; border-radius: 999px; background: var(--ui-prc-amber-bg); color: var(--ui-prc-amber); font-size: 11px; line-height: 16px; white-space: nowrap; }
+.ui-prc__risk[data-risk="destructive"] { background: var(--ui-prc-red-bg); color: var(--ui-prc-red); }
+.ui-prc__target { display: flex; align-items: center; gap: 5px; margin-top: 1px; font-size: 10px; line-height: 16px; color: var(--ui-prc-muted); }
+.ui-prc__tool { display: inline-flex; width: 12px; height: 12px; }
+.ui-prc__tool svg { width: 100%; height: 100%; }
+.ui-prc__reason { margin-top: 12px !important; padding: 8px 10px; border-left: 2px solid var(--ui-prc-amber); border-radius: 0 6px 6px 0; background: var(--ui-prc-fill); font-size: 11px; line-height: 17px; color: var(--ui-prc-text); }
+.ui-prc[data-risk="safe"] .ui-prc__reason { border-color: var(--ui-prc-green); }
+.ui-prc__preview { margin-top: 14px; }
+.ui-prc__preview-title { display: flex; align-items: center; gap: 6px; padding: 0 2px 6px; font-size: 10px; line-height: 16px; color: var(--ui-prc-muted); }
+.ui-prc__preview-title span { letter-spacing: 0; }
+.ui-prc__preview ul { display: grid; gap: 1px; border-top: 0.5px solid var(--ui-prc-line); }
+.ui-prc__preview li { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 4px 2px; border-bottom: 0.5px solid var(--ui-prc-line); font-size: 11px; line-height: 16px; color: var(--ui-prc-text); animation: ui-prc-row 320ms var(--ui-prc-ease) both; }
+.ui-prc__row-icon { display: inline-flex; flex: none; width: 14px; height: 14px; color: var(--ui-prc-muted); }
+.ui-prc__row-icon svg { width: 100%; height: 100%; }
+.ui-prc__row-label { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ui-prc__row-meta { flex: none; color: var(--ui-prc-muted); font-size: 10px; }
+.ui-prc__more { color: var(--ui-prc-muted); font-size: 10px; }
+.ui-prc__scopes { display: grid; grid-template-columns: repeat(var(--ui-prc-n, 3), minmax(0, 1fr)); grid-auto-flow: column; gap: 2px; margin-top: 14px; padding: 2px; border-radius: 8px; background: var(--ui-prc-fill); }
+.ui-prc .ui-prc__scope { height: 26px; border-radius: 6px; font-size: 12px; line-height: 18px; color: var(--ui-prc-muted); white-space: nowrap; }
+.ui-prc .ui-prc__scope[data-on] { background: var(--ui-prc-card); box-shadow: 0 0 0 0.5px var(--ui-prc-line); color: var(--ui-prc-ink); }
+.ui-prc__warning { margin-top: 6px !important; font-size: 10px; line-height: 16px; color: var(--ui-prc-red); }
+.ui-prc__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.ui-prc__deny, .ui-prc__allow { height: 30px; padding: 0 13px; border-radius: 999px; font-size: 11px; font-weight: 500; transition: background-color 140ms ease, transform 180ms var(--ui-prc-ease); }
+.ui-prc__deny { box-shadow: inset 0 0 0 0.5px var(--ui-prc-line); color: var(--ui-prc-text); }
+.ui-prc__deny:hover { background: var(--ui-prc-fill); }
+.ui-prc__allow { background: var(--ui-prc-accent, var(--aui-blue, #0060e0)); color: #fff; }
+.ui-prc__allow[data-risk="destructive"] { background: var(--ui-prc-red); }
+.ui-prc__allow:hover { transform: translateY(-1px); }
+.ui-prc--decided { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; background: var(--ui-prc-fill); overflow: hidden; animation: ui-prc-fold 340ms var(--ui-prc-ease) both; }
+.ui-prc__decided-icon { display: grid; flex: none; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ui-prc-green); color: #fff; font-size: 11px; animation: ui-prc-pop 320ms var(--ui-prc-ease) both; }
+.ui-prc--decided[data-allow] .ui-prc__decided-text b { color: var(--ui-prc-green); }
+.ui-prc:not([data-allow]) .ui-prc__decided-icon { background: var(--ui-prc-red); }
+.ui-prc--decided:not([data-allow]) .ui-prc__decided-text b { color: var(--ui-prc-red); }
+.ui-prc__decided-text { min-width: 0; overflow: hidden; font-size: 11px; line-height: 17px; color: var(--ui-prc-text); white-space: nowrap; text-overflow: ellipsis; }
+.ui-prc__decided-text b { font-weight: 500; }
+.ui-prc__decided-note { min-width: 0; overflow: hidden; font-size: 10px; color: var(--ui-prc-muted); white-space: nowrap; text-overflow: ellipsis; }
+.ui-prc__link { margin-left: auto; flex: none; font-size: 11px; font-weight: 500; color: var(--aui-blue, #0060e0); }
+.ui-prc__drain { position: absolute; left: 0; bottom: 0; width: var(--ui-prc-left); height: 2px; background: var(--ui-prc-amber); transition: width 900ms linear; }
+@keyframes ui-prc-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes ui-prc-row { from { opacity: 0; translate: 0 4px; } }
+@keyframes ui-prc-fold { from { opacity: 0; max-height: 320px; } to { opacity: 1; max-height: 60px; } }
+@keyframes ui-prc-pop { from { scale: 0.4; } }
+@container (max-width: 360px) { .ui-prc__card { padding: 12px; } .ui-prc__decided-note { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ui-prc__card, .ui-prc__preview li, .ui-prc--decided, .ui-prc__decided-icon, .ui-prc__allow, .ui-prc__drain { animation: none; transition: none; } }
+:where(.dark, [data-theme="dark"]) .ui-prc {
+  --ui-prc-card: var(--aui-surface, #1c1c1e);
+  --ui-prc-ink: var(--aui-ink, rgba(255, 255, 255, 0.9));
+  --ui-prc-text: var(--aui-muted, rgba(255, 255, 255, 0.62));
+  --ui-prc-muted: var(--aui-muted, rgba(255, 255, 255, 0.45));
+  --ui-prc-line: var(--aui-border, rgba(255, 255, 255, 0.08));
+  --ui-prc-fill: var(--aui-subtle, rgba(255, 255, 255, 0.06));
+  --ui-prc-amber: #ffb35c;
+  --ui-prc-amber-bg: rgba(251, 106, 0, 0.145);
+  --ui-prc-red: #ff6369;
+  --ui-prc-red-bg: rgba(255, 99, 105, 0.14);
+  --ui-prc-green: #5fc88a;
+  --ui-prc-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+}
+:where(.dark, [data-theme="dark"]) .ui-prc__avatar { background: #1c1c1f; }

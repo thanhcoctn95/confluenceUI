@@ -33,8 +33,7 @@ export function CatalogDetail({ item }: { item: CatalogItem }) {
       <div className="flex flex-wrap items-center gap-3 motion-safe:animate-catalog-in"><h1 className="text-[28px] leading-[1.375] font-semibold tracking-tight sm:text-[32px]">{item.name}</h1><CatalogStatusControl item={item} variant="buttons" /></div>
       <p className="mt-2 max-w-[95ch] text-sm leading-6 text-muted sm:text-base">{item.description ?? demo ?? "This component has not been implemented locally yet."}</p>
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        {free ? <a href="#usage" className={`flex min-h-[34px] max-w-full items-center gap-2 rounded-[10px] border border-line bg-raised px-3 text-[13px] hover:border-muted ${focus}`}><Icon name="terminal" className="size-3.5 shrink-0 text-muted" /> <span className="truncate">Install in a Tailwind v4 project</span></a>
-          : <a href={upstream} className={smallButton}><Icon name="bolt" className="size-3.5 text-accent" /> View on Affect UI <Icon name="diagonal" className="size-3" /></a>}
+        <a href={upstream} className={smallButton}><Icon name="bolt" className="size-3.5 text-accent" /> View on Affect UI <Icon name="diagonal" className="size-3" /></a>
         <button type="button" aria-pressed={isSaved} onClick={() => toggleSaved(item)} className={`${smallButton} border border-line aria-pressed:text-accent`}><Icon name="bookmark" className={`size-3.5 ${isSaved ? "fill-current" : ""}`} /> Save</button>
       </div>
       {item.sourceFiles ? <p className="mt-3 text-xs text-muted">To reuse this local React demo, copy all files from the Code tab into the same folder, then import <code>{item.name.replaceAll(" ", "")}</code> from <code>./{item.id}</code>.</p>

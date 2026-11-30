@@ -1,0 +1,96 @@
+/* Affect UI styling, MIT. Import after Tailwind CSS v4. See /catalog/AFFECTUI-LICENSE.txt. */
+.ui-pnc {
+  --ui-pnc-card: var(--aui-surface, #ffffff);
+  --ui-pnc-ink: var(--aui-ink, rgba(0, 0, 0, 0.88));
+  --ui-pnc-text: var(--aui-muted, rgba(0, 0, 0, 0.61));
+  --ui-pnc-muted: var(--aui-muted, rgba(0, 0, 0, 0.45));
+  --ui-pnc-line: var(--aui-border, rgba(0, 0, 0, 0.08));
+  --ui-pnc-fill: var(--aui-subtle, rgba(0, 0, 0, 0.04));
+  --ui-pnc-token: var(--aui-blue, #0060e0);
+  --ui-pnc-amber: var(--aui-amber, #b87900);
+  --ui-pnc-green: var(--aui-green, #1e8a4f);
+  --ui-pnc-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.07), 0 1px 3px -2px rgba(0, 0, 0, 0.14);
+  --ui-pnc-focus: var(--aui-focus, rgba(0, 96, 226, 0.7));
+  --ui-pnc-ease: var(--aui-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --ui-pnc-font: var(--aui-font, "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 756px;
+  padding: 14px 16px 12px;
+  border-radius: 16px;
+  background: var(--ui-pnc-card);
+  box-shadow: var(--ui-pnc-shadow);
+  font-family: var(--ui-pnc-font);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ui-pnc-text);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.ui-pnc *, .ui-pnc *::before, .ui-pnc *::after { box-sizing: border-box; }
+.ui-pnc h3, .ui-pnc p { margin: 0; }
+.ui-pnc button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.ui-pnc button:focus-visible { outline: 2px solid var(--ui-pnc-focus); outline-offset: 2px; }
+.ui-pnc__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ui-pnc__heading { display: flex; align-items: center; gap: 7px; }
+.ui-pnc__mark { display: grid; grid-template-columns: repeat(3, 2px); grid-auto-rows: 2px; gap: 1px; flex: none; color: var(--ui-pnc-token); }
+.ui-pnc__mark > svg { width: 14px; height: 14px; grid-column: 1 / -1; }
+.ui-pnc__mark i { border-radius: 0.5px; background: currentColor; opacity: 0; }
+.ui-pnc__mark i[data-on] { opacity: 1; }
+.ui-pnc__transition[data-active] .ui-pnc__mark i { animation: ui-pnc-twinkle 1.2s ease-in-out infinite both; animation-delay: var(--ui-pnc-delay); }
+.ui-pnc__person { display: grid; place-items: center; font-size: 9px; }
+.ui-pnc__name { font-size: 13px; line-height: 20px; font-weight: 500; color: var(--ui-pnc-ink); }
+.ui-pnc__stat { display: flex; align-items: center; gap: 8px; font-size: 10px; color: var(--ui-pnc-muted); }
+.ui-pnc__stat button { width: 20px; height: 20px; border-radius: 5px; color: var(--ui-pnc-muted); }
+.ui-pnc__stat button:hover { background: var(--ui-pnc-fill); }
+.ui-pnc__net { position: relative; height: 300px; margin-top: 14px; }
+.ui-pnc__arcs { position: absolute; inset: 6px 0 30px; width: 100%; height: calc(100% - 36px); overflow: visible; }
+.ui-pnc__arc { stroke: var(--ui-pnc-line); stroke-width: 0.35; vector-effect: non-scaling-stroke; fill: none; transition: stroke 200ms ease; }
+.ui-pnc__arc[data-active] { stroke: var(--ui-pnc-token); stroke-width: 0.6; stroke-dasharray: 4 12; animation: ui-pnc-flow 1.2s linear infinite; }
+.ui-pnc__place { position: absolute; z-index: 2; display: grid; justify-items: center; gap: 3px; transform: translate(-50%, -50%); }
+.ui-pnc__circle { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--ui-pnc-line); background: var(--ui-pnc-card); font-size: 10px; color: var(--ui-pnc-muted); transition: box-shadow 200ms ease, color 200ms ease; }
+.ui-pnc__circle[data-has] { box-shadow: inset 0 0 0 1px var(--ui-pnc-token); color: var(--ui-pnc-token); }
+.ui-pnc__circle[data-end] { border-radius: 50%; }
+.ui-pnc__circle[data-has][data-end] { background: var(--ui-pnc-green); box-shadow: none; color: #fff; }
+.ui-pnc__place-label { max-width: 86px; overflow: hidden; font-size: 9px; line-height: 14px; color: var(--ui-pnc-muted); white-space: nowrap; text-overflow: ellipsis; }
+.ui-pnc__transition {
+  position: absolute; z-index: 3; display: grid; gap: 2px; width: 118px; padding: 7px 8px;
+  border-radius: 8px; background: var(--ui-pnc-card); box-shadow: var(--ui-pnc-shadow); text-align: left;
+  transform: translate(-50%, -50%);
+  animation: ui-pnc-in 320ms var(--ui-pnc-ease) both;
+  transition: box-shadow 180ms ease;
+}
+.ui-pnc__transition::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(105deg, transparent, color-mix(in srgb, var(--ui-pnc-color) 14%, transparent), transparent); translate: -120% 0; pointer-events: none; }
+.ui-pnc__transition[data-active]::after { animation: ui-pnc-sweep 1.6s var(--ui-pnc-ease) infinite; }
+.ui-pnc__transition[data-active] { box-shadow: 0 0 0 1px var(--ui-pnc-color), var(--ui-pnc-shadow); }
+.ui-pnc__transition[data-person][data-active]::after { background: linear-gradient(105deg, transparent, color-mix(in srgb, var(--ui-pnc-amber) 20%, transparent), transparent); animation-duration: 2.4s; }
+.ui-pnc__transition[data-fired] { opacity: 0.78; }
+.ui-pnc__who { display: flex; align-items: center; gap: 4px; color: var(--ui-pnc-muted); font-size: 9px; line-height: 14px; }
+.ui-pnc__transition b { font-size: 11px; line-height: 16px; font-weight: 500; color: var(--ui-pnc-ink); }
+.ui-pnc__meta { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 9px; line-height: 14px; color: var(--ui-pnc-muted); }
+.ui-pnc__meta i { font-style: normal; }
+.ui-pnc__transition[data-active] .ui-pnc__meta { color: var(--ui-pnc-token); }
+.ui-pnc__transition[data-person][data-active] .ui-pnc__meta { color: var(--ui-pnc-amber); }
+.ui-pnc__detail { position: absolute; top: calc(100% + 4px); left: 0; z-index: 6; display: grid; gap: 4px; width: 190px; padding: 7px 8px; border-radius: 7px; background: var(--aui-overlay, var(--ui-pnc-card)); box-shadow: var(--ui-pnc-shadow); font-size: 9px; color: var(--ui-pnc-text); }
+.ui-pnc__detail button { justify-self: start; padding: 2px 7px; border-radius: 999px; background: var(--ui-pnc-token); color: #fff; font-size: 9px; }
+.ui-pnc__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes ui-pnc-flow { to { stroke-dashoffset: -16; } }
+@keyframes ui-pnc-sweep { 60%, 100% { translate: 120% 0; } }
+@keyframes ui-pnc-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes ui-pnc-in { from { opacity: 0; scale: 0.96; } }
+@container (max-width: 620px) { .ui-pnc__net { height: 320px; } .ui-pnc__transition { width: 94px; padding: 5px 6px; } }
+@media (prefers-reduced-motion: reduce) { .ui-pnc__arc, .ui-pnc__transition, .ui-pnc__transition::after, .ui-pnc__mark i { animation: none; transition: none; } }
+:where(.dark, [data-theme="dark"]) .ui-pnc {
+  --ui-pnc-card: var(--aui-surface, #1c1c1e);
+  --ui-pnc-ink: var(--aui-ink, rgba(255, 255, 255, 0.9));
+  --ui-pnc-text: var(--aui-muted, rgba(255, 255, 255, 0.62));
+  --ui-pnc-muted: var(--aui-muted, rgba(255, 255, 255, 0.45));
+  --ui-pnc-line: var(--aui-border, rgba(255, 255, 255, 0.09));
+  --ui-pnc-fill: var(--aui-subtle, rgba(255, 255, 255, 0.07));
+  --ui-pnc-token: #4fb0fe;
+  --ui-pnc-amber: #e6c24d;
+  --ui-pnc-green: #5fc88a;
+  --ui-pnc-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}

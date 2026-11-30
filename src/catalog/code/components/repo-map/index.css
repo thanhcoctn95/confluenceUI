@@ -1,0 +1,70 @@
+/* Affect UI styling, MIT. Import after Tailwind CSS v4. See /catalog/AFFECTUI-LICENSE.txt. */
+.ui-rpmc {
+  --ui-rpmc-ink: var(--aui-ink, rgba(0, 0, 0, 0.88));
+  --ui-rpmc-text: var(--aui-muted, rgba(0, 0, 0, 0.61));
+  --ui-rpmc-muted: var(--aui-muted, rgba(0, 0, 0, 0.45));
+  --ui-rpmc-line: var(--aui-border, rgba(0, 0, 0, 0.09));
+  --ui-rpmc-fill: var(--aui-subtle, rgba(0, 0, 0, 0.045));
+  --ui-rpmc-card: var(--aui-surface, #ffffff);
+  --ui-rpmc-conflict: var(--aui-amber, #b87900);
+  --ui-rpmc-focus: var(--aui-focus, rgba(0, 96, 226, 0.7));
+  --ui-rpmc-ease: var(--aui-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --ui-rpmc-font: var(--aui-font, "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  font-family: var(--ui-rpmc-font);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ui-rpmc-text);
+  -webkit-font-smoothing: antialiased;
+  container-type: inline-size;
+}
+.ui-rpmc *, .ui-rpmc *::before, .ui-rpmc *::after { box-sizing: border-box; }
+.ui-rpmc h3, .ui-rpmc p { margin: 0; }
+.ui-rpmc button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.ui-rpmc :is(button, [role="group"]):focus-visible { outline: 2px solid var(--ui-rpmc-focus); outline-offset: 2px; }
+.ui-rpmc__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.ui-rpmc__repo { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ui-rpmc__folder { color: var(--ui-rpmc-text); font-size: 13px; }
+.ui-rpmc__repo b { font-size: 13px; font-weight: 500; color: var(--ui-rpmc-ink); }
+.ui-rpmc__branch { padding: 1px 6px; border-radius: 999px; background: var(--ui-rpmc-fill); font-size: 10px; color: var(--ui-rpmc-muted); white-space: nowrap; }
+.ui-rpmc__changed { flex: none; font-size: 10px; color: var(--ui-rpmc-muted); }
+.ui-rpmc__agents { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.ui-rpmc__agent { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 999px; box-shadow: inset 0 0 0 0.5px var(--ui-rpmc-line); font-size: 10px; color: var(--ui-rpmc-text); }
+.ui-rpmc__agent[aria-pressed="true"] { color: var(--ui-rpmc-color); box-shadow: inset 0 0 0 1px var(--ui-rpmc-color); }
+.ui-rpmc__agent span:last-child { color: var(--ui-rpmc-muted); }
+.ui-rpmc__mark { display: grid; grid-template-columns: repeat(3, 2px); grid-auto-rows: 2px; gap: 1px; flex: none; color: var(--ui-rpmc-color); }
+.ui-rpmc__mark i, .ui-rpmc__mark em { border-radius: 0.5px; background: currentColor; opacity: 0; font-style: normal; }
+.ui-rpmc__mark i[data-on], .ui-rpmc__mark em[data-on] { opacity: 1; }
+.ui-rpmc__mark[data-working] em { animation: ui-rpmc-twinkle 1.2s ease-in-out infinite both; animation-delay: var(--ui-rpmc-delay); }
+.ui-rpmc__map { display: flex; gap: 6px; height: 280px; padding: 6px; border-radius: 10px; background: var(--ui-rpmc-fill); overflow: hidden; }
+.ui-rpmc__folder { display: grid; flex: 1 1 0; grid-template-rows: 16px minmax(0, 1fr); gap: 4px; min-width: 0; }
+.ui-rpmc__folder-name { overflow: hidden; font-size: 9px; line-height: 14px; color: var(--ui-rpmc-muted); white-space: nowrap; text-overflow: ellipsis; }
+.ui-rpmc__tiles { display: flex; flex-direction: column; gap: 3px; min-height: 0; }
+.ui-rpmc__tile { position: relative; display: grid; align-content: start; gap: 2px; min-height: 26px; padding: 6px 7px; border-radius: 5px; background: color-mix(in srgb, var(--ui-rpmc-color) 12%, var(--ui-rpmc-card)); box-shadow: inset 0 0 0 0.5px var(--ui-rpmc-line); text-align: left; overflow: hidden; transition: opacity 180ms ease, box-shadow 160ms ease; animation: ui-rpmc-in 320ms var(--ui-rpmc-ease) both; }
+.ui-rpmc__tile[data-cursor] { box-shadow: inset 0 0 0 1.5px var(--ui-rpmc-color); }
+.ui-rpmc__tile[data-dim] { opacity: 0.3; }
+.ui-rpmc__tile[data-read] { box-shadow: inset 0 0 0 1px var(--ui-rpmc-color); background: var(--ui-rpmc-card); }
+.ui-rpmc__tile[data-conflict] { box-shadow: inset 0 0 0 1px var(--ui-rpmc-conflict); animation: ui-rpmc-blink 1.6s ease-in-out infinite; }
+.ui-rpmc__tile b { overflow: hidden; font-size: 10px; line-height: 15px; font-weight: 500; color: var(--ui-rpmc-ink); white-space: nowrap; text-overflow: ellipsis; }
+.ui-rpmc__tile > span { display: flex; gap: 4px; font-size: 8px; line-height: 13px; color: var(--ui-rpmc-muted); }
+.ui-rpmc__tile > span i { font-style: normal; }
+.ui-rpmc__tile .ui-rpmc__mark { position: absolute; right: 5px; bottom: 5px; }
+.ui-rpmc__detail { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; padding: 7px 9px; border-radius: 7px; background: var(--ui-rpmc-fill); font-size: 10px; color: var(--ui-rpmc-muted); }
+.ui-rpmc__detail b { color: var(--ui-rpmc-ink); font-weight: 500; }
+@keyframes ui-rpmc-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes ui-rpmc-blink { 50% { box-shadow: inset 0 0 0 2px var(--ui-rpmc-conflict); } }
+@keyframes ui-rpmc-in { from { opacity: 0; scale: 0.97; } }
+@container (max-width: 560px) { .ui-rpmc__map { height: 320px; gap: 3px; padding: 4px; } .ui-rpmc__tile { padding: 4px; } }
+@media (prefers-reduced-motion: reduce) { .ui-rpmc__mark em, .ui-rpmc__tile { animation: none; transition: none; } }
+:where(.dark, [data-theme="dark"]) .ui-rpmc {
+  --ui-rpmc-ink: var(--aui-ink, rgba(255, 255, 255, 0.9));
+  --ui-rpmc-text: var(--aui-muted, rgba(255, 255, 255, 0.62));
+  --ui-rpmc-muted: var(--aui-muted, rgba(255, 255, 255, 0.45));
+  --ui-rpmc-line: var(--aui-border, rgba(255, 255, 255, 0.09));
+  --ui-rpmc-fill: var(--aui-subtle, rgba(255, 255, 255, 0.055));
+  --ui-rpmc-card: var(--aui-surface, #1c1c1e);
+  --ui-rpmc-conflict: #e6c24d;
+}

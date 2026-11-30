@@ -72,20 +72,21 @@ import FanOutGridDemo from "../catalog/code/components/fan-out-grid";
 import AgentMonitorDemo from "../catalog/code/components/agent-monitor";
 import AgentQueueDemo from "../catalog/code/components/agent-queue";
 import AgentSequenceDemo from "../catalog/code/components/agent-sequence/demo";
-import { Avatar, AvatarGroup } from "../catalog/code/components/avatar";
-import { Badge } from "../catalog/code/components/badge";
-import { Breadcrumb } from "../catalog/code/components/breadcrumb";
+import AvatarDemo from "../catalog/code/components/avatar/demo";
+import BadgeDemo from "../catalog/code/components/badge/demo";
+import BreadcrumbDemo from "../catalog/code/components/breadcrumb/demo";
 import { Button } from "../catalog/code/components/button";
-import { Card, CardContent, CardHeader } from "../catalog/code/components/card";
-import { ChangeSummary } from "../catalog/code/components/change-summary";
-import { Checkbox } from "../catalog/code/components/checkbox";
-import { CodeBlock } from "../catalog/code/components/code-block";
-import { ColorPicker } from "../catalog/code/components/color-picker";
-import { CommentThread } from "../catalog/code/components/comment-thread";
-import { ContextMenu } from "../catalog/code/components/context-menu";
-import { DatePicker } from "../catalog/code/components/date-picker";
-import { DecisionInbox } from "../catalog/code/components/decision-inbox";
-import { Dialog } from "../catalog/code/components/dialog";
+import ButtonDemo from "../catalog/code/components/button/demo";
+import CardDemo from "../catalog/code/components/card/demo";
+import ChangeSummaryDemo from "../catalog/code/components/change-summary/demo";
+import CheckboxDemo from "../catalog/code/components/checkbox/demo";
+import CodeBlockDemo from "../catalog/code/components/code-block/demo";
+import ColorPickerDemo from "../catalog/code/components/color-picker/demo";
+import CommentThreadDemo from "../catalog/code/components/comment-thread/demo";
+import ContextMenuDemo from "../catalog/code/components/context-menu/demo";
+import DatePickerDemo from "../catalog/code/components/date-picker/demo";
+import DecisionInboxDemo from "../catalog/code/components/decision-inbox/demo";
+import DialogDemo from "../catalog/code/components/dialog/demo";
 import { DropdownMenu } from "../catalog/code/components/dropdown-menu";
 import { EmailDraft } from "../catalog/code/components/email-draft";
 import { EmptyState } from "../catalog/code/components/empty-state";
@@ -205,22 +206,6 @@ function PopoverExample() {
   return <><Button ref={anchor} onClick={() => setOpen(!open)}>Project settings</Button><Popover anchor={anchor} open={open} onClose={() => setOpen(false)} title="Settings">Review project preferences.</Popover></>;
 }
 
-function BadgeExample() {
-  const runs = [
-    { name: "Sync invoices to the dashboard", time: "Started 2 min ago", status: <Badge tone="info" live>Running</Badge> },
-    { name: "Draft replies for the support queue", time: "Waiting for review", status: <Badge tone="warning" dot>Needs you</Badge> },
-    { name: "Prepare the weekly usage report", time: "Finished 12 min ago", status: <Badge tone="success" dot>Done</Badge> },
-  ];
-  return (
-    <div className="w-[25rem] max-w-full rounded-xl border border-line bg-canvas text-[13px]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3 text-xs text-muted"><span className="flex items-center gap-1.5">RUNS <Badge count={runs.length} /></span><span className="flex items-center gap-1.5">Needs you <Badge tone="warning" count={104} /></span></div>
-      <ul className="space-y-3 px-4 py-3">
-        {runs.map(({ name, time, status }) => <li key={name} className="flex items-center justify-between gap-2"><div className="min-w-0"><p className="truncate font-medium">{name}</p><p className="text-xs text-muted">{time}</p></div>{status}</li>)}
-      </ul>
-    </div>
-  );
-}
-
 const examples: Record<string, ReactNode> = {
   "components/agent-checkpoints": <AgentCheckpoints />,
   "components/agent-cursors": <AgentCursorsDemo />,
@@ -296,20 +281,20 @@ const examples: Record<string, ReactNode> = {
   "components/writing-assistant": <WritingAssistantDemo />,
   "blocks/logo-marquee": <LogoMarquee logos={[{ name: "Confluence", svg: <Icon name="logo" /> }, { name: "Studio", svg: <Icon name="grid" /> }, { name: "Orbit", svg: <Icon name="sun" /> }]} labels="beside" />,
   "blocks/testimonial-wall": <TestimonialWall columns={1} items={[{ name: "Jamie Park", role: "Designer", quote: "We found what we needed in minutes." }, { name: "Alex Lane", role: "Engineer", quote: "It fits right into our workflow." }]} />,
-  "components/avatar": <AvatarGroup><Avatar name="Taylor Chen" status="online" /><Avatar name="Jamie Park" /><Avatar name="Build agent" kind="agent" working /></AvatarGroup>,
-  "components/badge": <BadgeExample />,
-  "components/breadcrumb": <Breadcrumb items={[{ label: "Workspace" }, { label: "Projects" }, { label: "Agent run" }]} />,
-  "components/button": <div className="flex gap-2"><Button variant="secondary">Cancel</Button><Button>Run agent</Button></div>,
-  "components/card": <Card className={panel}><CardHeader title="Weekly report" description="Last updated just now" /><CardContent>Everything is up to date.</CardContent></Card>,
-  "components/change-summary": <ChangeSummary title="This week" changes={[{ label: "Runs", change: "+18%", tone: "good", direction: "up" }, { label: "Spend", change: "−4%", tone: "good", direction: "down" }]} />,
-  "components/checkbox": <Checkbox label="Notify me when finished" description="Get a notification for each run." defaultChecked />,
-  "components/code-block": <div className={panel}><CodeBlock code={'const result = await run("summary");\nconsole.log(result);'} filename="run.ts" language="ts" showLineNumbers /></div>,
-  "components/color-picker": <ColorPicker defaultValue="#3b82f6" label="Accent color" showValue />,
-  "components/comment-thread": <div className={panel}><CommentThread title="Run notes" currentUser={{ name: "Taylor" }} messages={[{ id: "1", author: { name: "Jamie" }, createdAt: 0, text: "The report is ready for review." }]} /></div>,
-  "components/context-menu": <ContextMenu items={menu}><div tabIndex={0} className="rounded-xl border border-dashed border-line px-8 py-6 text-sm">Right-click here</div></ContextMenu>,
-  "components/date-picker": <DatePicker label="Due date" defaultValue={new Date(2026, 0, 12)} />,
-  "components/decision-inbox": <DecisionInbox decisions={[{ id: "1", title: "Publish the report?", detail: "The weekly report is ready for review.", primary: "Approve", secondary: "Reject" }]} />,
-  "components/dialog": <Dialog title="Start a run" trigger={<Button>Open dialog</Button>}>The agent will prepare a summary.</Dialog>,
+  "components/avatar": <AvatarDemo />,
+  "components/badge": <BadgeDemo />,
+  "components/breadcrumb": <BreadcrumbDemo />,
+  "components/button": <ButtonDemo />,
+  "components/card": <CardDemo />,
+  "components/change-summary": <ChangeSummaryDemo />,
+  "components/checkbox": <CheckboxDemo />,
+  "components/code-block": <CodeBlockDemo />,
+  "components/color-picker": <ColorPickerDemo />,
+  "components/comment-thread": <CommentThreadDemo />,
+  "components/context-menu": <ContextMenuDemo />,
+  "components/date-picker": <DatePickerDemo />,
+  "components/decision-inbox": <DecisionInboxDemo />,
+  "components/dialog": <DialogDemo />,
   "components/dropdown-menu": <DropdownMenu items={menu} trigger={({ triggerProps }) => <Button variant="secondary" {...triggerProps}>Actions</Button>} />,
   "components/email-draft": <EmailDraft reference="INV-1024" account="Orbit Studio" amount="$180" />,
   "components/empty-state": <EmptyState title="No runs yet" text="Start an agent run to see its progress here." action={<Button>Start a run</Button>} />,
@@ -372,7 +357,7 @@ const examples: Record<string, ReactNode> = {
   "components/run-window": <RunWindow />,
   "components/running-now": <RunningNow />,
   "components/scheduled-runs": <ScheduledRuns />,
-  "components/setup-guide": <SetupGuide />,
+  "components/setup-guide": <SetupGuide onEdit={() => {}} />,
   "components/stat-card": <StatCard />,
   "components/stepper-form": <StepperForm />,
   "components/toaster": <Toaster />,

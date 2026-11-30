@@ -1,10 +1,154 @@
-export function RunTransit() {
+/* Adapted from Affect UI (components/run-transit-clean.tsx), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
+"use client";
+
+import type { CSSProperties, ReactNode } from "react";
+import "./index.css";
+
+/*
+ * Run Transit – an agent carrying a job from one place to another, like a flight on its way.
+ * The two ends name where it comes from and where it goes, the pill says what is left (or what it
+ * took), and the agent's own pixel mark rides at the head of a bar that glides to every progress.
+ */
+
+export type TransitPlace = { code: string; label?: string };
+export type TransitAgent = { id: string; name: string };
+export type TransitStatus = "running" | "paused" | "done" | "failed";
+
+export type RunTransitProps = {
+  /** Where the job comes from and where it goes */
+  from?: TransitPlace;
+  to?: TransitPlace;
+  /** How far it is, 0 to 1 */
+  progress?: number;
+  /** Time left in ms – shown in the pill while it runs */
+  eta?: number;
+  /** How long it took in ms – shown in the pill once it's done */
+  took?: number;
+  /** Running sweeps a light over the bar; done fills it; failed turns it pink */
+  status?: TransitStatus;
+  /** The agent carrying the job – its id picks the pixel mark */
+  agent?: TransitAgent;
+  /** Heading on the frame */
+  title?: string;
+  /** A small mark before the title – defaults to a route */
+  icon?: ReactNode;
+  /** Button label on the top right */
+  actionLabel?: string;
+  /** Shows the button when given */
+  onAction?: () => void;
+  className?: string;
+};
+
+const WAVE = [0, 120, 240, 120, 240, 360, 240, 360, 480];
+
+/** An agent's own 3×3 pattern, mirrored left to right, from its id. */
+function pattern(id: string) {
+  let h = 0;
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  for (let k = 0; k < 64; k++) {
+    const bits = (h >> (k % 26)) & 63;
+    const cells = [0, 1, 2].flatMap((r) => [(bits >> (r * 2)) & 1, (bits >> (r * 2 + 1)) & 1, (bits >> (r * 2)) & 1]);
+    if (cells.filter(Boolean).length >= 5) return cells;
+    h = (h * 1103515245 + 12345) >>> 0;
+  }
+  return [1, 0, 1, 0, 1, 0, 1, 0, 1];
+}
+
+function Mark({ id, working }: { id: string; working: boolean }) {
   return (
-    <div className="w-[26rem] max-w-full rounded-xl border border-line bg-surface p-4 text-left text-[12px]">
-      <div className="flex items-center justify-between text-[11px] text-muted"><span>Job #4821</span><span>ETA 1m 20s</span></div>
-      <div className="mt-5 flex items-center justify-between"><div><p className="text-[10px] text-muted">FROM</p><p className="font-medium">Inbox agent</p></div><div className="text-right"><p className="text-[10px] text-muted">TO</p><p className="font-medium">Billing agent</p></div></div>
-      <div className="relative mt-5 h-1.5 rounded-full bg-raised"><span className="absolute inset-y-0 left-0 w-2/3 rounded-full bg-primary" /><span className="absolute top-1/2 left-2/3 grid size-4 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-primary bg-canvas text-[8px]">◆</span></div>
-      <div className="mt-3 flex justify-between text-[10px] text-muted"><span>Started 2m ago</span><span>Handoff at 67%</span></div>
-    </div>
+    <span className="ui-rtrc__mark" aria-hidden="true" data-working={working || undefined}>
+      {pattern(id).map((on, i) => (
+        <i key={i} data-on={on ? "" : undefined} style={{ "--ui-rtrc-delay": `${WAVE[i]}ms` } as CSSProperties} />
+      ))}
+    </span>
+  );
+}
+
+const clamp01 = (n: number) => (Number.isFinite(n) ? Math.min(Math.max(n, 0), 1) : 0);
+
+/** "43s", "1m 20s", "1h 05m" */
+function duration(ms: number) {
+  if (!Number.isFinite(ms) || ms < 0) return "—";
+  const s = Math.round(ms / 1000);
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60);
+  if (m < 60) return `${m}m ${String(s % 60).padStart(2, "0")}s`;
+  const h = Math.floor(m / 60);
+  return h < 24 ? `${h}h ${String(m % 60).padStart(2, "0")}m` : `${Math.floor(h / 24)}d ${h % 24}h`;
+}
+
+export function RunTransit({
+  from = { code: "Postgres", label: "prod-eu-1" },
+  to = { code: "Supabase", label: "eu-central-1" },
+  progress = 0.62,
+  eta = 717_000,
+  took,
+  status = "running",
+  agent = { id: "migrator", name: "Migrator" },
+  title = "Customer migration",
+  icon,
+  actionLabel = "Open",
+  onAction,
+  className,
+}: RunTransitProps) {
+  const value = status === "done" ? 1 : clamp01(progress);
+  const percent = Math.round(value * 100);
+  const working = status === "running";
+  const label = `${agent?.name ?? "An agent"} is moving a job from ${from?.code ?? "one place"} to ${to?.code ?? "another"}, ${percent}% done${
+    status === "running" && Number.isFinite(eta) ? `, ${duration(eta)} left` : ""
+  }`;
+  const pill = status === "done" ? (Number.isFinite(took) ? `Took ${duration(took as number).toUpperCase()}` : "Done") : status === "failed" ? "Failed" : status === "paused" ? "Paused" : `ETA · ${duration(eta).toUpperCase()}`;
+
+  return (
+    <section className={["ui-rtrc", className].filter(Boolean).join(" ")} data-status={status} aria-label={title}>
+      <header className="ui-rtrc__head">
+        <div className="ui-rtrc__heading">
+          <span className="ui-rtrc__icon" aria-hidden="true">
+            {icon ?? (
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="5" cy="15" r="2" /><circle cx="15" cy="5" r="2" />
+                <path d="M7 15h4a4 4 0 0 0 4-4V7" /><path d="m13 4 2 1-2 1" />
+              </svg>
+            )}
+          </span>
+          <h3 className="ui-rtrc__title">{title}</h3>
+        </div>
+        {onAction && <button type="button" className="ui-rtrc__btn" onClick={onAction}>{actionLabel}<span aria-hidden="true">→</span></button>}
+      </header>
+
+      <div className="ui-rtrc__body">
+        <div className="ui-rtrc__places">
+          <div className="ui-rtrc__place ui-rtrc__place--from">
+            <b>{from?.code}</b>
+            {from?.label && <span>{from.label}</span>}
+          </div>
+          <div className="ui-rtrc__center">
+            <span className="ui-rtrc__pill" key={pill} data-tone={status === "failed" ? "bad" : status === "running" ? "time" : undefined}>
+              {pill}
+            </span>
+          </div>
+          <div className="ui-rtrc__place ui-rtrc__place--to">
+            <b>{to?.code}</b>
+            {to?.label && <span>{to.label}</span>}
+          </div>
+        </div>
+
+        <div
+          className="ui-rtrc__bar"
+          role="progressbar"
+          aria-label={label}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent}
+          aria-valuetext={`${percent}%`}
+        >
+          <span className="ui-rtrc__fill" style={{ width: `${percent}%` }} />
+          <span className="ui-rtrc__head-mark" style={{ left: `${percent}%` }}>
+            <Mark id={agent?.id ?? "agent"} working={working} />
+          </span>
+        </div>
+        <p className="ui-rtrc__agent">{agent?.name}{working && <span className="ui-rtrc__sr"> · {duration(eta)} left</span>}</p>
+      </div>
+    </section>
   );
 }

@@ -1,17 +1,16 @@
-// @ts-nocheck
+/* Adapted from Affect UI (components/integration-picker-clean.tsx), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
 "use client";
-// Reconstructed from the public affectUI demo bundle for integration-picker.
-import * as React from "react";
-import * as JSXRuntime from "react/jsx-runtime";
+
+import { IntegrationPicker } from "./index";
 import "./index.css";
 
-import { t } from "./index";
-var n = JSXRuntime;
-function r() {
-  return (0, n.jsx)(`div`, {
-    className: `picker-demo`,
-    children: (0, n.jsx)(t, { onBack: () => {} }),
-  });
+/* Local preview: the real picker at its natural width, with a back button like the source demo. */
+export function IntegrationPickerDemo() {
+  return (
+    <div style={{ width: 660, maxWidth: "100%", margin: "0 auto" }}>
+      <IntegrationPicker onBack={() => {}} />
+    </div>
+  );
 }
-export const IntegrationPickerDemo = r;
+
 export default IntegrationPickerDemo;

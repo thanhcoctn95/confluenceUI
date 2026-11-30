@@ -23,6 +23,15 @@ export type CatalogItem = {
 };
 
 const demoDescriptions: Record<string, string> = {
+  "components/avatar": "A release card with every avatar in one place – pictures and status dots, soft initials, an agent's twinkling pixel mark, a workspace square and a group ending in +N.",
+  "components/checkbox": "A real checkbox with a label and a second line, a some-of-them state for Select all, an error and a card row – the check draws itself.",
+  "components/code-block": "Code to read and copy – a header with the file name or language and a copy button, line numbers, highlighted lines, long lines that scroll inside and a small built-in colorizer.",
+  "components/color-picker": "A swatch button that opens a color card – saturation, brightness, hue and optional opacity, a hex field that also reads rgb(), and named presets.",
+  "components/comment-thread": "One comment with replies – an assistant reports what it did, folds open details and answers @mentions.",
+  "components/context-menu": "The menu a right-click opens, right at the pointer – a long press on touch, Shift F10 from the keyboard, with icons, shortcuts, checks, red items and submenus.",
+  "components/date-picker": "Pick one day in the Text Field's look – a month in a small card, today marked, days outside min and max or ruled out stay visible, full keyboard control and the locale's own week.",
+  "components/dialog": "A modal window on a dimmed backdrop – content that scrolls under a fixed header and footer, focus kept inside, a sheet on phones, and an AlertDialog to confirm with a red button.",
+  "components/decision-inbox": "Open decisions with two quick answers each – answered ones confirm and fold away.",
   "components/agent-checkpoints": "A run shown as rewindable checkpoints, with new attempts branching off earlier steps.",
   "components/agent-crew": "A live tree of agents showing their work, context usage, and handoffs between cards.",
   "components/agent-cursors": "Agents working in a document like teammates in a multiplayer editor – live pointers with names, suggestions typed letter by letter and comments beside the page.",
