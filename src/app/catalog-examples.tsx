@@ -87,10 +87,10 @@ import ContextMenuDemo from "../catalog/code/components/context-menu/demo";
 import DatePickerDemo from "../catalog/code/components/date-picker/demo";
 import DecisionInboxDemo from "../catalog/code/components/decision-inbox/demo";
 import DialogDemo from "../catalog/code/components/dialog/demo";
-import { DropdownMenu } from "../catalog/code/components/dropdown-menu";
+import DropdownMenuDemo from "../catalog/code/components/dropdown-menu/demo";
 import { EmailDraft } from "../catalog/code/components/email-draft";
-import { EmptyState } from "../catalog/code/components/empty-state";
-import { FilterMenu } from "../catalog/code/components/filter-menu";
+import EmptyStateDemo from "../catalog/code/components/empty-state/demo";
+import FilterMenuDemo from "../catalog/code/components/filter-menu/demo";
 import { FormField } from "../catalog/code/components/form-field";
 import { HoverCard } from "../catalog/code/components/hover-card";
 import { IconButton } from "../catalog/code/components/icon-button";
@@ -191,7 +191,6 @@ import WritingAssistantDemo from "../catalog/code/components/writing-assistant";
 import { Icon } from "./icons";
 
 const options = [{ value: "overview", label: "Overview" }, { value: "activity", label: "Activity" }, { value: "tasks", label: "Tasks" }];
-const menu = [{ label: "Open project" }, { label: "Duplicate" }, { label: "Archive", danger: true }];
 const avatar = "/catalog/demo-avatar.svg";
 const panel = "w-72 max-w-full";
 
@@ -295,10 +294,10 @@ const examples: Record<string, ReactNode> = {
   "components/date-picker": <DatePickerDemo />,
   "components/decision-inbox": <DecisionInboxDemo />,
   "components/dialog": <DialogDemo />,
-  "components/dropdown-menu": <DropdownMenu items={menu} trigger={({ triggerProps }) => <Button variant="secondary" {...triggerProps}>Actions</Button>} />,
+  "components/dropdown-menu": <DropdownMenuDemo />,
   "components/email-draft": <EmailDraft reference="INV-1024" account="Orbit Studio" amount="$180" />,
-  "components/empty-state": <EmptyState title="No runs yet" text="Start an agent run to see its progress here." action={<Button>Start a run</Button>} />,
-  "components/filter-menu": <FilterMenu groups={[{ id: "status", label: "Status", options: options.map(({ value, label }) => ({ id: value, value, label })) }]} />,
+  "components/empty-state": <EmptyStateDemo />,
+  "components/filter-menu": <FilterMenuDemo />,
   "components/form-field": <FormField label="Agent name" hint="A name your team will recognize.">{(props) => <input {...props} placeholder="Example agent" className="rounded-lg border border-line bg-canvas px-3 py-2 text-sm" />}</FormField>,
   "components/hover-card": <HoverCard content={<span className="p-2 text-sm">Confluence workspace</span>}><Button variant="secondary">Hover me</Button></HoverCard>,
   "components/icon-button": <IconButton icon={<Icon name="copy" />} label="Copy" variant="secondary" />,

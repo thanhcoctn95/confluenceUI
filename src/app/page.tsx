@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { catalog, freeCount } from "./catalog";
 import { ThemeSwitch } from "./catalog-theme";
 import { HomeShowcase, ScreenShowcase } from "./home-showcase";
+import { CompareSection, GitHubStars, HomeHero, McpSection, Testimonials, TrustStrip } from "./home-sections";
 import { Icon } from "./icons";
 
 export const metadata: Metadata = {
-  title: "Confluence UI — React UI for AI products",
-  description: "268 ready-to-copy React components, screens, blocks, illustrations and motion effects for AI products.",
+  title: "Confluence UI — Free React UI for AI products",
+  description: "Free React components, screens and blocks for AI products. One file each, no dependencies — copy them or let your agent add them.",
 };
 
+const sponsorUrl = "https://github.com/sponsors/cavaldos";
 const button = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-4 text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-accent";
 const sectionTitle = "mx-auto max-w-2xl text-center text-[28px] leading-[1.2] font-medium tracking-[-.035em] sm:text-[38px]";
 const sectionText = "mx-auto mt-4 max-w-xl text-center text-sm leading-6 text-muted sm:text-[15px]";
 
 const faqs = [
   ["What is Confluence UI?", "A catalog of hand-designed React components, screens, blocks, illustrations and motion effects for AI products. Every piece is a file you copy into your project and own from then on."],
-  ["Do I need Tailwind or another UI library?", "The local pieces use Tailwind CSS and CSS variables. There is no animation library and no extra component dependency."],
+  ["Do I need Tailwind or another UI library?", "The local pieces use React and CSS variables. There is no animation library and no extra component dependency."],
   ["How do I add a component?", "Open any item in the library, switch to the Code tab and copy the React and stylesheet files into the same folder of your app."],
   ["Are the previews real React?", "Yes. Every ready preview is the actual local component running in the catalog, not a screenshot."],
-  ["Does it work in light and dark mode?", "Yes. Use the theme switch above; every piece follows the same color tokens in both themes."],
-  ["What is free?", `${freeCount} items are marked Free in the library and can be copied without a license. The rest link to their original upstream source.`],
+  ["Does it work in light and dark mode?", "Yes. Use the theme switch above; every piece follows the same color tokens in both themes, and motion respects reduced-motion settings."],
+  ["How can I support the project?", "Every item is free to copy and keep. If Confluence UI helps you, sponsor it on GitHub or Ko-fi — no subscription needed."],
+  ["Can I use it in client projects?", "Yes. Everything is free for unlimited projects, for you and your clients."],
 ];
 
 export default function HomePage() {
@@ -29,53 +31,28 @@ export default function HomePage() {
       <header className="sticky top-0 z-40 border-b border-line/70 bg-shell/85 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-3 px-4 sm:gap-6 sm:px-5">
           <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-accent"><Icon name="logo" className="size-4" /><span className="hidden sm:inline">Confluence UI</span><span className="sm:hidden">Confluence</span></Link>
-          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-            {[["Library", "/components"], ["Docs", "/docs"], ["Design system", "/design-system"]].map(([name, href]) => (
-              <Link key={href} href={href} className="rounded-full px-3 py-1.5 text-[13px] text-muted hover:bg-raised hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">{name}</Link>
-            ))}
-          </nav>
+          <details className="relative hidden md:block">
+            <summary className="flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-1.5 text-[13px] text-muted hover:text-ink [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-accent">Library <Icon name="down" className="size-3 motion-safe:transition-transform group-open:rotate-180" /></summary>
+            <div className="absolute top-full left-0 mt-1 w-44 rounded-xl border border-line bg-surface p-1 shadow-xl">
+              {[["Components", "/components"], ["Screens", "/components"], ["Blocks", "/components"], ["Illustrations", "/components"], ["Motion", "/components"]].map(([name, href]) => (
+                <Link key={name} href={href} className="block rounded-lg px-3 py-2 text-[13px] text-muted hover:bg-raised hover:text-ink">{name}</Link>
+              ))}
+            </div>
+          </details>
+          <Link href="/docs" className="hidden rounded-full px-3 py-1.5 text-[13px] text-muted hover:text-ink md:block focus-visible:outline-2 focus-visible:outline-accent">Docs</Link>
+          <a href={sponsorUrl} className="hidden rounded-full px-3 py-1.5 text-[13px] text-muted hover:text-ink md:block focus-visible:outline-2 focus-visible:outline-accent">Sponsor</a>
           <div className="ml-auto flex items-center gap-2">
             <ThemeSwitch />
-            <a href="https://github.com/cavaldos/confluenceUI" className={`${button} hidden border border-line bg-raised hover:bg-line sm:inline-flex`}><Icon name="github" className="size-3.5" /> GitHub</a>
+            <GitHubStars />
+            <Link href="/login" className="hidden rounded-full bg-raised px-3 py-1.5 text-[13px] hover:bg-line sm:block focus-visible:outline-2 focus-visible:outline-accent">Log In</Link>
             <Link href="/components" className={`${button} shrink-0 whitespace-nowrap bg-ink px-3 text-shell hover:opacity-90 sm:px-4`}><span className="sm:hidden">Library</span><span className="hidden sm:inline">Browse library</span></Link>
           </div>
         </div>
       </header>
 
-      <main>
-        <section className="relative isolate overflow-hidden px-5 pt-20 pb-24 text-center sm:pt-28 sm:pb-32">
-          <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-10 -z-10 size-96 rounded-full bg-[radial-gradient(circle,var(--primary),transparent_70%)] opacity-10 blur-3xl" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-24 -z-10 size-96 rounded-full bg-[radial-gradient(circle,var(--accent),transparent_70%)] opacity-10 blur-3xl" />
-          <div aria-hidden="true" className="pointer-events-none absolute top-44 -left-16 hidden w-64 -rotate-3 rounded-xl border border-line bg-canvas p-4 text-left opacity-20 shadow-2xl lg:block">
-            <div className="flex items-center justify-between text-[11px] text-muted"><span>Request approval</span><span>Auto ▾</span></div>
-            <div className="mt-4 space-y-2"><div className="h-2 w-3/4 rounded bg-line" /><div className="h-2 w-1/2 rounded bg-line" /></div>
-            <div className="mt-6 flex gap-2 text-[10px] text-muted"><span className="rounded-full bg-raised px-2 py-1">Work in a folder</span><span className="rounded-full bg-raised px-2 py-1">Connect apps</span></div>
-          </div>
-          <div aria-hidden="true" className="pointer-events-none absolute top-40 -right-16 hidden w-72 rotate-3 rounded-xl border border-line bg-canvas p-4 text-left opacity-20 shadow-2xl lg:block">
-            <div className="flex items-center justify-between text-[11px]"><span className="font-medium">Coder</span><span className="rounded-full bg-primary/20 px-2 py-0.5 text-[10px] text-primary">Running</span></div>
-            <p className="mt-3 text-[11px] text-muted">Build the page and wire up checkout</p>
-            <div className="mt-4 h-1.5 rounded-full bg-line"><div className="h-1.5 w-2/3 rounded-full bg-primary" /></div>
-            <p className="mt-3 text-[10px] text-muted">$0.42 · 1m 30s</p>
-          </div>
-          <Link href="/components" className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs text-accent hover:bg-accent/20 focus-visible:outline-2 focus-visible:outline-accent">
-            {catalog.length} pieces · {freeCount} free <Icon name="arrow" className="size-3.5" />
-          </Link>
-          <h1 className="mx-auto mt-7 max-w-3xl text-[44px] leading-[1.05] font-medium tracking-[-.05em] sm:text-[68px]">UI for AI agents</h1>
-          <p className="mx-auto mt-6 max-w-xl text-[15px] leading-7 text-muted sm:text-base">React components for agent runs, tool calls, approvals and chat. Copy one file, keep the code, ship your product.</p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/components" className={`${button} bg-ink px-5 text-shell hover:opacity-90`}>Browse library <Icon name="arrow" className="size-4" /></Link>
-            <Link href="/docs" className={`${button} border border-line bg-surface hover:bg-raised`}>Get started</Link>
-          </div>
-        </section>
-
-        <section className="border-y border-line/60 px-5 py-10">
-          <div className="mx-auto max-w-5xl text-center">
-            <p className="text-xs text-muted">Built for the stack you already ship</p>
-            <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 text-[15px] font-medium tracking-tight text-muted opacity-70 sm:gap-x-14">
-              {["React", "Next.js", "Tailwind CSS", "TypeScript", "shadcn CLI", "React 19"].map((name) => <li key={name}>{name}</li>)}
-            </ul>
-          </div>
-        </section>
+      <main id="content">
+        <HomeHero />
+        <TrustStrip />
 
         <section className="px-5 py-24 sm:py-32">
           <div className="mx-auto max-w-[1240px]">
@@ -85,6 +62,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <Testimonials />
+
         <section className="border-y border-line/60 bg-canvas px-5 py-24 sm:py-32">
           <div className="mx-auto max-w-[1240px]">
             <h2 className={sectionTitle}>Complete screens,<br />not just parts</h2>
@@ -93,48 +72,55 @@ export default function HomePage() {
           </div>
         </section>
 
+        <McpSection />
+
         <section className="px-5 py-24 sm:py-32">
           <div className="mx-auto max-w-[1240px]">
             <h2 className={sectionTitle}>One file per piece,<br />code you own</h2>
             <p className={sectionText}>No black box. Copy the source, change a color, keep the rest.</p>
-            <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-              {[
-                { icon: "terminal", title: "One command, one file", text: "Install with the shadcn CLI or copy from the Code tab. Each piece lands as one TSX file, styles included.", code: "npx shadcn@latest add ..." },
-                { icon: "code", title: "Yours to change", text: "Plain React and CSS variables. Change a radius or a color, keep everything else.", code: "--radius: 12px;" },
-                { icon: "palette", title: "Light and dark, built in", text: "Every piece follows your theme, and motion respects reduced-motion settings.", code: "className=\"dark\"" },
-              ].map(({ icon, title, text, code }) => (
-                <article key={title} className="rounded-[14px] border border-line bg-surface p-4">
-                  <div className="grid h-40 place-items-center rounded-[10px] border border-line bg-stage">
-                    <code className="rounded-md bg-canvas px-3 py-2 font-mono text-[11px] text-muted">{code}</code>
+            <div className="mt-12 grid gap-4 md:grid-cols-3">
+              <article className="rounded-[14px] border border-line bg-surface p-4">
+                <div className="grid h-40 place-items-center rounded-[10px] border border-line bg-stage p-4">
+                  <div className="w-full max-w-[240px] rounded-lg border border-line bg-surface p-3 text-[11px] shadow-sm">
+                    <p className="text-muted">› zsh</p>
+                    <p className="mt-2"><span className="text-muted">$</span> npx shadcn@latest add thinking-loader</p>
+                    <p className="mt-2 text-accent">✓ Created 1 file</p>
+                    <div className="mt-3 rounded-md border border-line bg-canvas px-2 py-1.5 text-muted">TSX &nbsp; thinking-loader.tsx <span className="float-right text-accent">New</span></div>
                   </div>
-                  <div className="mt-4 flex items-center gap-2"><Icon name={icon as "terminal" | "code" | "palette"} className="size-4 text-accent" /><h3 className="text-[14px] font-medium">{title}</h3></div>
-                  <p className="mt-2 text-[13px] leading-6 text-muted">{text}</p>
-                </article>
-              ))}
+                </div>
+                <h3 className="mt-4 text-[14px] font-medium">One command, one file</h3>
+                <p className="mt-2 text-[13px] leading-6 text-muted">Install with the shadcn CLI or copy from the Code tab. Each piece lands as one TSX file, styles included.</p>
+              </article>
+              <article className="rounded-[14px] border border-line bg-surface p-4">
+                <div className="grid h-40 place-items-center rounded-[10px] border border-line bg-stage p-4">
+                  <div className="flex w-full max-w-[240px] items-center gap-3 rounded-lg border border-line bg-surface p-3 text-[11px]">
+                    <span className="grid size-12 place-items-center rounded-full bg-raised text-[10px] text-muted">Preview</span>
+                    <div className="flex-1 space-y-2">
+                      <div className="flex items-center gap-1.5"><span className="size-3 rounded-full bg-accent" /><span className="size-3 rounded-full bg-primary" /><span className="size-3 rounded-full bg-line" /></div>
+                      <div className="h-1.5 rounded-full bg-line" />
+                      <div className="h-5 rounded-md bg-primary/80" />
+                    </div>
+                  </div>
+                </div>
+                <h3 className="mt-4 text-[14px] font-medium">Yours to change</h3>
+                <p className="mt-2 text-[13px] leading-6 text-muted">Plain React and CSS variables. Change a radius or a color, keep everything else.</p>
+              </article>
+              <article className="rounded-[14px] border border-line bg-surface p-4">
+                <div className="grid h-40 place-items-center rounded-[10px] border border-line bg-stage p-4">
+                  <div className="grid w-full max-w-[240px] grid-cols-2 gap-2 rounded-lg border border-line bg-surface p-3 text-[10px]">
+                    <div className="rounded-md bg-canvas p-3 text-center text-muted">☀ Light</div>
+                    <div className="rounded-md bg-ink p-3 text-center text-shell">☾ Dark</div>
+                    <div className="col-span-2 rounded-md bg-raised p-2 text-center text-muted">motion-safe: reduced motion</div>
+                  </div>
+                </div>
+                <h3 className="mt-4 text-[14px] font-medium">Light and dark, built in</h3>
+                <p className="mt-2 text-[13px] leading-6 text-muted">Every piece follows your theme, and motion respects reduced-motion settings.</p>
+              </article>
             </div>
           </div>
         </section>
 
-        <section className="border-y border-line/60 bg-canvas px-5 py-24 sm:py-32">
-          <div className="mx-auto max-w-5xl">
-            <h2 className={sectionTitle}>The details are done,<br />not just the happy path</h2>
-            <p className={sectionText}>Loading, empty, error, approval and undo states are part of the work — not an afterthought.</p>
-            <div className="mt-12 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-[14px] border border-line bg-surface p-4 opacity-70">
-                <span className="text-[11px] text-muted">Generic chat widget</span>
-                <div className="mt-4 space-y-2">{["Sending…", "Thinking…", "Done"].map((state) => <div key={state} className="flex items-center justify-between rounded-lg border border-line bg-canvas px-3 py-2.5 text-[12px] text-muted"><span>{state}</span><span className="size-2 rounded-full bg-line" /></div>)}</div>
-              </div>
-              <div className="rounded-[14px] border border-accent/25 bg-surface p-4">
-                <span className="text-[11px] text-accent">With Confluence UI</span>
-                <div className="mt-4 space-y-2">{[
-                  ["Agent Inbox", "3 waiting"],
-                  ["Approval gate", "Needs you"],
-                  ["Run recap", "Done"],
-                ].map(([title, state]) => <div key={title} className="flex items-center justify-between rounded-lg border border-line bg-canvas px-3 py-2.5 text-[12px]"><span>{title}</span><span className="rounded-full bg-raised px-2 py-0.5 text-[10px] text-muted">{state}</span></div>)}</div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <CompareSection />
 
         <section className="px-5 py-24 sm:py-32">
           <div className="mx-auto max-w-2xl">
@@ -153,9 +139,12 @@ export default function HomePage() {
         </section>
 
         <section className="px-5 pb-24 text-center sm:pb-32">
-          <h2 className={sectionTitle}>Start with the free library</h2>
-          <p className={sectionText}>{freeCount} pieces you can copy today, with the code in plain sight.</p>
-          <Link href="/components" className={`${button} mt-8 bg-ink px-5 text-shell hover:opacity-90`}>Browse library <Icon name="arrow" className="size-4" /></Link>
+          <h2 className={sectionTitle}>Free to use, easy to support</h2>
+          <p className={sectionText}>Every piece is yours to copy. If Confluence UI saves you time, sponsor the work.</p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/components" className={`${button} bg-ink px-5 text-shell hover:opacity-90`}>Browse library <Icon name="arrow" className="size-4" /></Link>
+            <a href={sponsorUrl} className={`${button} border border-line bg-surface hover:bg-raised`}><Icon name="heart" className="size-4 text-accent" /> Sponsor</a>
+          </div>
         </section>
       </main>
 
@@ -163,21 +152,23 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-[1240px] gap-10 sm:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" className="flex items-center gap-2 font-medium"><Icon name="logo" className="size-4" /> Confluence UI</Link>
-            <p className="mt-3 max-w-xs text-[13px] leading-6 text-muted">Agent-ready React UI for AI products — one file each, code you own.</p>
+            <p className="mt-3 max-w-xs text-[13px] leading-6 text-muted">Agent-ready React UI for AI products — one file each, no dependencies.</p>
+            <a href={sponsorUrl} className="mt-4 inline-flex items-center gap-1.5 text-muted hover:text-accent"><Icon name="heart" className="size-3.5" /> Sponsor</a>
           </div>
           {[
-            ["Site", [["Home", "/"], ["Library", "/components"], ["Docs", "/docs"], ["Design system", "/design-system"]]],
-            ["Explore", [["Components", "/components"], ["Blocks", "/components"], ["Illustrations", "/components"], ["Motion", "/components"]]],
-            ["More", [["GitHub", "https://github.com/cavaldos/confluenceUI"], ["MIT license", "/catalog/AFFECTUI-LICENSE.txt"]]],
+            ["Site", [["Home", "/"], ["Components", "/components"], ["Screens", "/components"], ["Blocks", "/components"], ["Illustrations", "/components"], ["Motion", "/components"], ["Sponsor", sponsorUrl], ["Changelog", "/docs"]]],
+            ["Docs", [["Introduction", "/docs"], ["Installation", "/docs"], ["Design System", "/design-system"], ["Accessibility", "/docs"], ["Guides", "/docs"], ["Compare", "/docs"]]],
+            ["Legal & Account", [["Account", "/login"], ["License", "/catalog/AFFECTUI-LICENSE.txt"], ["Terms", "/docs"], ["Privacy", "/docs"], ["Refund", "/docs"], ["Imprint", "/docs"], ["Contact", "/docs"]]],
           ].map(([title, links]) => (
             <nav key={title as string} aria-label={title as string}>
               <h2 className="font-medium">{title}</h2>
               <ul className="mt-3 space-y-2 text-muted">
-                {(links as [string, string][]).map(([name, href]) => <li key={name}><Link href={href} className="rounded hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">{name}</Link></li>)}
+                {(links as [string, string][]).map(([name, href]) => <li key={name}>{href.startsWith("http") ? <a href={href} className="rounded hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">{name}</a> : <Link href={href} className="rounded hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">{name}</Link>}</li>)}
               </ul>
             </nav>
           ))}
         </div>
+        <p className="mx-auto mt-12 max-w-[1240px] text-xs text-muted">Created by Confluence UI</p>
       </footer>
     </div>
   );

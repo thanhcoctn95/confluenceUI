@@ -188,7 +188,9 @@
     "description": "Actions and choices behind any trigger",
     "sourceFiles": [
       "/catalog/code/components/dropdown-menu/index.tsx",
-      "/catalog/code/components/dropdown-menu/index.css"
+      "/catalog/code/components/dropdown-menu/index.css",
+      "/catalog/code/components/dropdown-menu/demo.tsx",
+      "/catalog/code/components/dropdown-menu/demo.css"
     ]
   },
   {
@@ -1774,7 +1776,9 @@
     "description": "Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control",
     "sourceFiles": [
       "/catalog/code/components/filter-menu/index.tsx",
-      "/catalog/code/components/filter-menu/index.css"
+      "/catalog/code/components/filter-menu/index.css",
+      "/catalog/code/components/filter-menu/demo.tsx",
+      "/catalog/code/components/filter-menu/demo.css"
     ]
   },
   {
@@ -2172,7 +2176,9 @@
     "description": "What a list, table or panel shows while it has nothing yet",
     "sourceFiles": [
       "/catalog/code/components/empty-state/index.tsx",
-      "/catalog/code/components/empty-state/index.css"
+      "/catalog/code/components/empty-state/index.css",
+      "/catalog/code/components/empty-state/demo.tsx",
+      "/catalog/code/components/empty-state/demo.css"
     ]
   },
   {
