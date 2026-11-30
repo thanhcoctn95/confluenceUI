@@ -3,23 +3,14 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { itemKey, sections, type CatalogItem, type ItemStatus } from "../catalog";
-import { CatalogStatus, setLocalStatus, useStatusOverrides } from "../catalog-status";
+import { statusOrder, statusStyle, useCatalogWorkflow, workflowStatus } from "../catalog-status";
 import { focus, nav } from "../catalog-shell";
 import { Icon } from "../icons";
+import { statusButtonStyle } from "../catalog-status-control";
 
-const statusLabels: Record<ItemStatus, string> = { waiting: "Waiting", pending: "Pending", ready: "Ready", done: "Free" };
-const statusOrder: ItemStatus[] = ["waiting", "pending", "ready", "done"];
-const statusButton: Record<ItemStatus, string> = {
-  waiting: "border-line text-muted aria-pressed:bg-raised aria-pressed:text-ink",
-  pending: "border-amber-500/25 text-amber-700 aria-pressed:bg-amber-500/10 dark:text-amber-300",
-  ready: "border-emerald-500/25 text-emerald-700 aria-pressed:bg-emerald-500/10 dark:text-emerald-300",
-  done: "border-accent/25 text-accent aria-pressed:bg-accent/10",
-};
-
-export function ManagerUI({ items, dev }: { items: CatalogItem[]; dev: boolean }) {
-  const [current, setCurrent] = useState(items);
-  const overrides = useStatusOverrides();
-  const effective = useMemo(() => current.map((item) => ({ ...item, status: overrides.get(itemKey(item)) ?? item.status })), [current, overrides]);
+export function ManagerUI({ items }: { items: CatalogItem[] }) {
+  const { statuses, setLocalStatus } = useCatalogWorkflow();
+  const effective = useMemo(() => items.map((item) => ({ ...item, status: workflowStatus(item, statuses) })), [items, statuses]);
   const [query, setQuery] = useState("");
   const [section, setSection] = useState("all");
   const [status, setStatus] = useState("all");
@@ -49,7 +40,7 @@ export function ManagerUI({ items, dev }: { items: CatalogItem[]; dev: boolean }
 
   async function setItemStatus(item: CatalogItem, next: ItemStatus) {
     const key = itemKey(item);
-    if (!dev || pending || (item.status ?? "waiting") === next) return;
+    if (pending || (item.status ?? "waiting") === next) return;
     setPending(key);
     setNotice(null);
     try {
@@ -60,8 +51,7 @@ export function ManagerUI({ items, dev }: { items: CatalogItem[]; dev: boolean }
       });
       const data = await response.json() as { error?: string };
       if (!response.ok) throw new Error(data.error ?? "Could not save status.");
-      setCurrent((list) => list.map((entry) => (itemKey(entry) === key ? { ...entry, status: next } : entry)));
-      setNotice({ text: `${item.name} → ${statusLabels[next]}` });
+      setNotice({ text: `${item.name} → ${statusStyle[next].label}` });
       setLocalStatus(item, next);
     } catch (error) {
       setNotice({ text: error instanceof Error ? error.message : "Could not save status.", error: true });
@@ -76,25 +66,27 @@ export function ManagerUI({ items, dev }: { items: CatalogItem[]; dev: boolean }
         <div>
           <h1 className="text-[22px] leading-[1.25] font-medium tracking-[-.025em] sm:text-2xl">Component manager</h1>
           <p className="mt-2 max-w-2xl text-[13px] leading-6 text-muted">
-            Waiting stays the default. Move a piece through <span className="text-ink">Pending</span> and <span className="text-ink">Ready</span>, then to <span className="text-ink">Free</span> once checked — the badge is replaced across the catalog.
+            Track implementation and review. Changing workflow status does not change a component’s Free or Pro access.
           </p>
         </div>
         <Link href="/components" className={`${nav} w-auto shrink-0 bg-surface`}><Icon name="back" className="size-4 text-muted" /> Library</Link>
       </div>
 
-      <div className={`mt-6 flex flex-wrap items-center gap-2 rounded-[12px] border px-3 py-2.5 text-[12px] ${dev ? "border-accent/25 bg-accent/8 text-accent" : "border-line bg-surface text-muted"}`}>
-        <Icon name={dev ? "bolt" : "eye"} className="size-4" />
-        <span>{dev ? "Dev mode — changes are saved in .status-overrides.json and apply across the catalog instantly." : "Production — status edits are disabled. Changes only apply while running the dev server."}</span>
+      <div className="mt-6 flex flex-wrap items-center gap-2 rounded-[12px] border border-accent/25 bg-accent/8 px-3 py-2.5 text-[12px] text-accent">
+        <Icon name="bolt" className="size-4" />
+        <span>Dev mode — changes are saved in .status-overrides.json and apply across the catalog instantly.</span>
       </div>
 
       <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-5">
-        {[
-          { label: "Pieces", value: effective.length, tone: "text-ink" },
-          ...statusOrder.map((key) => ({ label: statusLabels[key], value: counts[key], tone: key === "pending" ? "text-amber-600 dark:text-amber-300" : key === "ready" ? "text-emerald-600 dark:text-emerald-300" : key === "done" ? "text-accent" : "text-muted" })),
-        ].map(({ label, value, tone }) => (
-          <div key={label} className="rounded-[12px] border border-line bg-surface px-4 py-3">
-            <p className="text-xs text-muted">{label}</p>
-            <p className={`mt-1 text-xl font-medium tabular-nums ${tone}`}>{value}</p>
+        <div className="rounded-[12px] border border-line bg-surface px-4 py-3">
+          <p className="text-xs text-muted">Pieces</p>
+          <p className="mt-1 text-xl font-medium tabular-nums">{effective.length}</p>
+        </div>
+        {statusOrder.map((key) => (
+          <div key={key} className="rounded-[12px] border border-line bg-surface px-4 py-3">
+            <p className="text-xs text-muted">{statusStyle[key].label}</p>
+            <p className="mt-1 text-xl font-medium tabular-nums">{counts[key]}</p>
+            <p className="mt-1 text-xs text-muted">{statusStyle[key].description}</p>
           </div>
         ))}
       </div>
@@ -116,7 +108,7 @@ export function ManagerUI({ items, dev }: { items: CatalogItem[]; dev: boolean }
           <span className="text-muted">Status</span>
           <select aria-label="Status" value={status} onChange={(event) => setStatus(event.target.value)} className={`field-sizing-content cursor-pointer appearance-none rounded bg-transparent py-1 pr-2 text-ink outline-none ${focus}`}>
             <option value="all" className="bg-surface">All</option>
-            {statusOrder.map((key) => <option key={key} value={key} className="bg-surface">{statusLabels[key]}</option>)}
+            {statusOrder.map((key) => <option key={key} value={key} className="bg-surface">{statusStyle[key].label}</option>)}
           </select>
         </label>
         <span role="status" className="px-2.5 text-[13px] text-muted tabular-nums">{total} {total === 1 ? "item" : "items"}</span>
@@ -138,18 +130,18 @@ export function ManagerUI({ items, dev }: { items: CatalogItem[]; dev: boolean }
                     <Link prefetch={false} href={`/${key}`} className={`truncate text-[13px] font-medium hover:text-accent ${focus}`}>{item.name}</Link>
                     <p className="truncate text-[12px] text-muted">{item.access === "free" ? "Free" : "Pro"} · {key}</p>
                   </div>
-                  <CatalogStatus item={item} />
-                  <div className="flex shrink-0 items-center gap-1" aria-label={`Status for ${item.name}`}>
+                  <div role="group" className="flex flex-wrap items-center gap-1" aria-label={`Status for ${item.name}`}>
                     {statusOrder.map((option) => (
                       <button
                         key={option}
                         type="button"
                         aria-pressed={currentStatus === option}
-                        disabled={!dev || pending === key}
+                        title={statusStyle[option].description}
+                        disabled={pending === key}
                         onClick={() => setItemStatus(item, option)}
-                        className={`min-h-7 rounded-full border px-2.5 text-[11px] font-medium motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${statusButton[option]}`}
+                        className={`min-h-7 rounded-full border px-2.5 text-[11px] font-medium motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${statusButtonStyle[option]} ${focus}`}
                       >
-                        {statusLabels[option]}
+                        {statusStyle[option].label}
                       </button>
                     ))}
                   </div>

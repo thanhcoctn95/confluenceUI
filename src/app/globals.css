@@ -69,6 +69,10 @@
   --primary: #6234ac;
 }
 
+body:has(#catalog-sidebar[aria-modal="true"]) {
+  overflow: hidden;
+}
+
 .catalog-code {
   --syntax-string: #a6d9b0;
   --syntax-type: #f2ce8c;

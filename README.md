@@ -30,49 +30,61 @@
 
 ## Showcase
 
-A few pieces built in this repository, linked to their live React previews. They are local demos, not screenshots and not the upstream Pro source — open a card to try one in light or dark mode.
+Short recordings of the React demos in this repository, not the upstream Pro source. Select a preview to try it on the website.
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://confluence-ui.vercel.app/components/agent-fleet"><b>Agent Fleet</b></a> <sup><a href="https://github.com/cavaldos/confluenceUI/blob/main/src/catalog/code/components/agent-fleet/index.tsx">Local demo</a></sup><br>
-<sub>Several agents side by side – each card sums up its sub-agents, and a click opens its tree to the right while the last one folds back into its card.</sub><br>
-<br>
-<a href="https://confluence-ui.vercel.app/components/agent-fleet"><small>Open live preview →</small></a>
+<a href="https://confluence-ui.vercel.app/components/agent-fleet"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/showcase/agent-fleet-dark.webp">
+<img alt="Agent Fleet live demo" src="./.github/assets/showcase/agent-fleet-light.webp" width="100%">
+</picture></a><br>
+<a href="https://confluence-ui.vercel.app/components/agent-fleet"><b>Agent Fleet</b></a> · <a href="./src/catalog/code/components/agent-fleet/">Source</a><br>
+<sub>Inspect agents and their sub-agents side by side.</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://confluence-ui.vercel.app/components/agent-metro-map"><b>Agent Metro Map</b></a> <sup><a href="https://github.com/cavaldos/confluenceUI/blob/main/src/catalog/code/components/agent-metro-map/index.tsx">Local demo</a></sup><br>
-<sub>A multi-agent run drawn as a metro map – every agent a line, every step a station, and a train riding each one.</sub><br>
-<br>
-<a href="https://confluence-ui.vercel.app/components/agent-metro-map"><small>Open live preview →</small></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://confluence-ui.vercel.app/components/context-window"><b>Context Window</b></a> <sup><a href="https://github.com/cavaldos/confluenceUI/blob/main/src/catalog/code/components/context-window/index.tsx">Local demo</a></sup><br>
-<sub>What fills the model's context, as a field of cells – hover a part to light it up, remove files, and compact the conversation.</sub><br>
-<br>
-<a href="https://confluence-ui.vercel.app/components/context-window"><small>Open live preview →</small></a>
-</td>
-<td width="50%" valign="top">
-<a href="https://confluence-ui.vercel.app/components/agent-cursors"><b>Agent Cursors</b></a> <sup><a href="https://github.com/cavaldos/confluenceUI/blob/main/src/catalog/code/components/agent-cursors/index.tsx">Local demo</a></sup><br>
-<sub>Agents working in a document like teammates in a multiplayer editor – live pointers, suggestions typed letter by letter, and comments.</sub><br>
-<br>
-<a href="https://confluence-ui.vercel.app/components/agent-cursors"><small>Open live preview →</small></a>
+<a href="https://confluence-ui.vercel.app/components/agent-metro-map"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/showcase/agent-metro-map-dark.webp">
+<img alt="Agent Metro Map live demo" src="./.github/assets/showcase/agent-metro-map-light.webp" width="100%">
+</picture></a><br>
+<a href="https://confluence-ui.vercel.app/components/agent-metro-map"><b>Agent Metro Map</b></a> · <a href="./src/catalog/code/components/agent-metro-map/">Source</a><br>
+<sub>Follow a run: each agent is a line, each step a station.</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://confluence-ui.vercel.app/components/data-table"><b>Data Table</b></a> <sup><a href="https://github.com/cavaldos/confluenceUI/blob/main/src/catalog/code/components/data-table/index.tsx">Local demo</a></sup><br>
-<sub>Spreadsheet-style table: select cells and ranges, edit in place, copy and paste, undo and sort.</sub><br>
-<br>
-<a href="https://confluence-ui.vercel.app/components/data-table"><small>Open live preview →</small></a>
+<a href="https://confluence-ui.vercel.app/components/context-window"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/showcase/context-window-dark.webp">
+<img alt="Context Window live demo" src="./.github/assets/showcase/context-window-light.webp" width="100%">
+</picture></a><br>
+<a href="https://confluence-ui.vercel.app/components/context-window"><b>Context Window</b></a> · <a href="./src/catalog/code/components/context-window/">Source</a><br>
+<sub>See what fills the context window and free up tokens.</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://confluence-ui.vercel.app/components/diff-timeline"><b>Diff Timeline</b></a> <sup><a href="https://github.com/cavaldos/confluenceUI/blob/main/src/catalog/code/components/diff-timeline/index.tsx">Local demo</a></sup><br>
-<sub>What an agent changed in a pull request, edit by edit – added and removed lines, a diff bar per file, and every edit on hover.</sub><br>
-<br>
-<a href="https://confluence-ui.vercel.app/components/diff-timeline"><small>Open live preview →</small></a>
+<a href="https://confluence-ui.vercel.app/components/agent-cursors"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/showcase/agent-cursors-dark.webp">
+<img alt="Agent Cursors live demo" src="./.github/assets/showcase/agent-cursors-light.webp" width="100%">
+</picture></a><br>
+<a href="https://confluence-ui.vercel.app/components/agent-cursors"><b>Agent Cursors</b></a> · <a href="./src/catalog/code/components/agent-cursors/">Source</a><br>
+<sub>Follow agent cursors, suggestions, and comments in a shared doc.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://confluence-ui.vercel.app/components/data-table"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/showcase/data-table-dark.webp">
+<img alt="Data Table live demo" src="./.github/assets/showcase/data-table-light.webp" width="100%">
+</picture></a><br>
+<a href="https://confluence-ui.vercel.app/components/data-table"><b>Data Table</b></a> · <a href="./src/catalog/code/components/data-table/">Source</a><br>
+<sub>Select, edit, and sort cells like a spreadsheet.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://confluence-ui.vercel.app/components/diff-timeline"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/showcase/diff-timeline-dark.webp">
+<img alt="Diff Timeline live demo" src="./.github/assets/showcase/diff-timeline-light.webp" width="100%">
+</picture></a><br>
+<a href="https://confluence-ui.vercel.app/components/diff-timeline"><b>Diff Timeline</b></a> · <a href="./src/catalog/code/components/diff-timeline/">Source</a><br>
+<sub>See what an agent changed in a pull request, edit by edit.</sub>
 </td>
 </tr>
 </table>
@@ -159,6 +171,8 @@ npm run dev
 ```
 
 Open `http://localhost:3000`. On the same Wi-Fi or LAN, use `http://<dev-machine-ip>:3000`; the dev server automatically allows the machine's IPv4 addresses for hot reload. For custom LAN hostnames, add `NEXT_ALLOWED_DEV_ORIGINS=confluence.local,ui.lan` to `.env.local` and restart — hostnames only, without a scheme or port. Keep the server on trusted networks and don't forward its port to the internet.
+
+Sidebar badges show the workflow statuses from [`.status-overrides.json`](.status-overrides.json) in both dev and production. New items without an entry show **Waiting**. To enable `/manager` and the status editing controls locally, copy [`.env.example`](.env.example) to `.env`, set `NEXT_PUBLIC_CATALOG_MODE=dev`, and restart `npm run dev`. Leaving the variable blank or setting it to `prod` keeps the badges read-only, as does every production build. Dev edits are saved directly to the JSON file; commit its diff to share those changes.
 
 Tailwind is wired through the Turbopack loader in [`next.config.ts`](next.config.ts) and the import in [`src/app/globals.css`](src/app/globals.css). [`public/catalog/components.json`](public/catalog/components.json) maps entries to their source files; live examples are wired in [`src/app/catalog-examples.tsx`](src/app/catalog-examples.tsx). Anything under `public/` is downloadable, so don't put secrets there.
 
@@ -347,7 +361,7 @@ These 53 Pro-labeled entries have previews and source built in this repository. 
 
 ## Contributing
 
-Found a broken preview, a missing item or a bad install? [Open an issue](https://github.com/cavaldos/confluenceUI/issues/new/choose). With the dev server running and `agent-browser` installed, run `bash scripts/smoke-ui.sh` to check the manifest and catalog; `node scripts/smoke-registry.mjs` checks every installable Free item.
+Found a broken preview, a missing item or a bad install? [Open an issue](https://github.com/cavaldos/confluenceUI/issues/new/choose). See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the meaning of each status badge. With the dev server running and `agent-browser` installed, run `bash scripts/smoke-ui.sh` to check the manifest and catalog; `node scripts/smoke-registry.mjs` checks every installable Free item.
 
 ## License
 

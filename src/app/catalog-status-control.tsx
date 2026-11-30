@@ -2,16 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { itemKey, type CatalogItem, type ItemStatus } from "./catalog";
-import { CatalogStatus, setLocalStatus, statusStyle, useCatalogStatus } from "./catalog-status";
+import { catalogDev } from "./catalog-mode";
+import { statusOrder, statusStyle, useCatalogWorkflow, workflowStatus } from "./catalog-status";
 import { Icon } from "./icons";
 
-const options: { value: ItemStatus; label: string }[] = [
-  { value: "waiting", label: "Waiting" },
-  { value: "pending", label: "Pending" },
-  { value: "ready", label: "Ready" },
-  { value: "done", label: "Free" },
-];
-const buttonStyle: Record<ItemStatus, string> = {
+export const statusButtonStyle: Record<ItemStatus, string> = {
   waiting: "border-line text-muted aria-pressed:bg-raised aria-pressed:text-ink",
   pending: "border-amber-500/25 text-amber-700 aria-pressed:bg-amber-500/10 dark:text-amber-300",
   ready: "border-emerald-500/25 text-emerald-700 aria-pressed:bg-emerald-500/10 dark:text-emerald-300",
@@ -20,11 +15,12 @@ const buttonStyle: Record<ItemStatus, string> = {
 const focus = "focus-visible:outline-2 focus-visible:outline-accent";
 
 export function CatalogStatusControl({ item, variant = "menu" }: { item: CatalogItem; variant?: "menu" | "buttons" }) {
-  return process.env.NODE_ENV === "production" ? <CatalogStatus item={item} /> : <EditableStatus item={item} variant={variant} />;
+  return catalogDev ? <EditableStatus item={item} variant={variant} /> : null;
 }
 
 function EditableStatus({ item, variant }: { item: CatalogItem; variant: "menu" | "buttons" }) {
-  const status = useCatalogStatus(item);
+  const { statuses, setLocalStatus } = useCatalogWorkflow();
+  const status = workflowStatus(item, statuses);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -69,17 +65,18 @@ function EditableStatus({ item, variant }: { item: CatalogItem; variant: "menu" 
 
   if (variant === "buttons") {
     return (
-      <div className="flex flex-wrap items-center gap-1" aria-label={`Status for ${item.name}`}>
-        {options.map((option) => (
+      <div role="group" className="flex flex-wrap items-center gap-1" aria-label={`Status for ${item.name}`}>
+        {statusOrder.map((option) => (
           <button
-            key={option.value}
+            key={option}
             type="button"
-            aria-pressed={status === option.value}
+            aria-pressed={status === option}
+            title={statusStyle[option].description}
             disabled={busy}
-            onClick={() => change(option.value)}
-            className={`min-h-7 cursor-pointer rounded-full border px-2.5 text-[11px] font-medium motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${buttonStyle[option.value]} ${focus}`}
+            onClick={() => change(option)}
+            className={`min-h-7 cursor-pointer rounded-full border px-2.5 text-[11px] font-medium motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${statusButtonStyle[option]} ${focus}`}
           >
-            {option.label}
+            {statusStyle[option].label}
           </button>
         ))}
         {error && <span role="status" className="text-[10px] text-red-500">{error}</span>}
@@ -87,7 +84,7 @@ function EditableStatus({ item, variant }: { item: CatalogItem; variant: "menu" 
     );
   }
 
-  const label = options.find((option) => option.value === status)?.label;
+  const label = statusStyle[status].label;
   return (
     <div ref={root} className="pointer-events-auto relative z-10">
       <button
@@ -105,17 +102,18 @@ function EditableStatus({ item, variant }: { item: CatalogItem; variant: "menu" 
         <Icon name="down" className="size-2.5 opacity-60" />
       </button>
       {open && <div role="menu" aria-label="Component status" className="absolute top-[calc(100%+6px)] right-0 z-30 w-36 rounded-[10px] border border-line bg-surface p-1 shadow-xl">
-        {options.map((option) => (
+        {statusOrder.map((option) => (
           <button
-            key={option.value}
+            key={option}
             type="button"
             role="menuitemradio"
-            aria-checked={status === option.value}
+            aria-checked={status === option}
+            title={statusStyle[option].description}
             disabled={busy}
-            onClick={() => change(option.value)}
-            className={`flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-[12px] hover:bg-raised disabled:opacity-50 ${focus} ${status === option.value ? "text-ink" : "text-muted"}`}
+            onClick={() => change(option)}
+            className={`flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-[12px] hover:bg-raised disabled:opacity-50 ${focus} ${status === option ? "text-ink" : "text-muted"}`}
           >
-            {option.label}{status === option.value && <Icon name="check" className="size-3 text-accent" />}
+            {statusStyle[option].label}{status === option && <Icon name="check" className="size-3 text-accent" />}
           </button>
         ))}
         {error && <p className="px-2 pt-1 text-[10px] text-red-500">{error}</p>}
