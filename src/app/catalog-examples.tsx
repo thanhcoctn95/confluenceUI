@@ -48,8 +48,8 @@ import HandoffRelayDemo from "../catalog/code/components/handoff-relay";
 import HandoffSwimlanesDemo from "../catalog/code/components/handoff-swimlanes/demo";
 import InlineDiffDemo from "../catalog/code/components/inline-diff/demo";
 import IntegrationPickerDemo from "../catalog/code/components/integration-picker/demo";
-import IntegrationSettingsDemo from "../catalog/code/components/integration-settings";
-import JudgeBracketDemo from "../catalog/code/components/judge-bracket";
+import IntegrationSettingsDemo from "../catalog/code/components/integration-settings/demo";
+import JudgeBracketDemo from "../catalog/code/components/judge-bracket/demo";
 import AutonomyDialDemo from "../catalog/code/components/autonomy-dial";
 import AwaySummaryDemo from "../catalog/code/components/away-summary";
 import CitedAnswerDemo from "../catalog/code/components/cited-answer";
@@ -91,17 +91,18 @@ import DropdownMenuDemo from "../catalog/code/components/dropdown-menu/demo";
 import { EmailDraft } from "../catalog/code/components/email-draft";
 import EmptyStateDemo from "../catalog/code/components/empty-state/demo";
 import FilterMenuDemo from "../catalog/code/components/filter-menu/demo";
-import { FormField } from "../catalog/code/components/form-field";
-import { HoverCard } from "../catalog/code/components/hover-card";
+import FormFieldDemo from "../catalog/code/components/form-field/demo";
+import HoverCardDemo from "../catalog/code/components/hover-card/demo";
+import IconButtonDemo from "../catalog/code/components/icon-button/demo";
 import { IconButton } from "../catalog/code/components/icon-button";
-import { Kbd } from "../catalog/code/components/kbd";
-import { MessageActions } from "../catalog/code/components/message-actions";
-import { NotificationStack } from "../catalog/code/components/notification-stack";
-import { NumberInput } from "../catalog/code/components/number-input";
-import { OtpInput } from "../catalog/code/components/otp-input";
-import { Pagination } from "../catalog/code/components/pagination";
-import { Popover } from "../catalog/code/components/popover";
-import { ProfileMenu } from "../catalog/code/components/profile-menu";
+import KbdDemo from "../catalog/code/components/kbd/demo";
+import MessageActionsDemo from "../catalog/code/components/message-actions/demo";
+import NotificationStackDemo from "../catalog/code/components/notification-stack/demo";
+import NumberInputDemo from "../catalog/code/components/number-input/demo";
+import OtpInputDemo from "../catalog/code/components/otp-input/demo";
+import PaginationDemo from "../catalog/code/components/pagination/demo";
+import PopoverDemo from "../catalog/code/components/popover/demo";
+import ProfileMenuDemo from "../catalog/code/components/profile-menu/demo";
 import { ProgressTracker } from "../catalog/code/components/progress-tracker";
 import { Rating } from "../catalog/code/components/rating";
 import { ReactionBar } from "../catalog/code/components/reaction-bar";
@@ -125,17 +126,17 @@ import { ToolCallCard } from "../catalog/code/components/tool-call-card";
 import { Tooltip } from "../catalog/code/components/tooltip";
 import { TreeView } from "../catalog/code/components/tree-view";
 import { KpiChart } from "../catalog/code/components/kpi-chart";
-import { LatencyRange } from "../catalog/code/components/latency-range";
-import { MemoryGraph } from "../catalog/code/components/memory-graph";
-import { MemoryPanel } from "../catalog/code/components/memory-panel";
-import { MeteringChart } from "../catalog/code/components/metering-chart";
-import { ModelPicker } from "../catalog/code/components/model-picker";
-import { ModelRouter } from "../catalog/code/components/model-router";
+import LatencyRangeDemo from "../catalog/code/components/latency-range/demo";
+import MemoryGraphDemo from "../catalog/code/components/memory-graph/demo";
+import MemoryPanelDemo from "../catalog/code/components/memory-panel/demo";
+import MeteringChartDemo from "../catalog/code/components/metering-chart/demo";
+import ModelPickerDemo from "../catalog/code/components/model-picker/demo";
+import ModelRouterDemo from "../catalog/code/components/model-router/demo";
 import { ModelUsage } from "../catalog/code/components/model-usage";
-import { ParallelAttempts } from "../catalog/code/components/parallel-attempts";
-import { PermissionRequest } from "../catalog/code/components/permission-request";
-import { PetriNet } from "../catalog/code/components/petri-net";
-import { PlanVsActual } from "../catalog/code/components/plan-vs-actual";
+import ParallelAttemptsDemo from "../catalog/code/components/parallel-attempts/demo";
+import PermissionRequestDemo from "../catalog/code/components/permission-request/demo";
+import PetriNetDemo from "../catalog/code/components/petri-net/demo";
+import PlanVsActualDemo from "../catalog/code/components/plan-vs-actual/demo";
 import { ProjectCard } from "../catalog/code/components/project-card";
 import { PromptLibrary } from "../catalog/code/components/prompt-library";
 import { RateLimitPlanner } from "../catalog/code/components/rate-limit-planner";
@@ -193,17 +194,6 @@ import { Icon } from "./icons";
 const options = [{ value: "overview", label: "Overview" }, { value: "activity", label: "Activity" }, { value: "tasks", label: "Tasks" }];
 const avatar = "/catalog/demo-avatar.svg";
 const panel = "w-72 max-w-full";
-
-function PaginationExample() {
-  const [page, setPage] = useState(2);
-  return <Pagination compact page={page} pageCount={7} onPageChange={setPage} />;
-}
-
-function PopoverExample() {
-  const [open, setOpen] = useState(false);
-  const anchor = useRef<HTMLButtonElement>(null);
-  return <><Button ref={anchor} onClick={() => setOpen(!open)}>Project settings</Button><Popover anchor={anchor} open={open} onClose={() => setOpen(false)} title="Settings">Review project preferences.</Popover></>;
-}
 
 const examples: Record<string, ReactNode> = {
   "components/agent-checkpoints": <AgentCheckpoints />,
@@ -298,18 +288,18 @@ const examples: Record<string, ReactNode> = {
   "components/email-draft": <EmailDraft reference="INV-1024" account="Orbit Studio" amount="$180" />,
   "components/empty-state": <EmptyStateDemo />,
   "components/filter-menu": <FilterMenuDemo />,
-  "components/form-field": <FormField label="Agent name" hint="A name your team will recognize.">{(props) => <input {...props} placeholder="Example agent" className="rounded-lg border border-line bg-canvas px-3 py-2 text-sm" />}</FormField>,
-  "components/hover-card": <HoverCard content={<span className="p-2 text-sm">Confluence workspace</span>}><Button variant="secondary">Hover me</Button></HoverCard>,
-  "components/icon-button": <IconButton icon={<Icon name="copy" />} label="Copy" variant="secondary" />,
-  "components/kbd": <Kbd keys={["Ctrl", "K"]} />,
-  "components/message-actions": <MessageActions text="Here’s your weekly report." versions={3} />,
-  "components/notification-stack": <NotificationStack notices={[{ id: "1", title: "Run complete", text: "Your report is ready." }, { id: "2", title: "New comment", text: "Jamie left a note." }]} />,
-  "components/number-input": <NumberInput label="Daily limit" defaultValue={120} min={0} max={500} />,
-  "components/otp-input": <OtpInput label="Verification code" defaultValue="42" separator />,
-  "components/pagination": <PaginationExample />,
-  "components/popover": <PopoverExample />,
-  "components/profile-menu": <ProfileMenu name="Jamie Park" email="jamie@example.com" />,
-  "components/progress-tracker": <ProgressTracker title="Preparing report" steps={[{ id: "1", label: "Read sources", done: true }, { id: "2", label: "Summarize results" }]} />,
+  "components/form-field": <FormFieldDemo />,
+  "components/hover-card": <HoverCardDemo />,
+  "components/icon-button": <IconButtonDemo />,
+  "components/kbd": <KbdDemo />,
+  "components/message-actions": <MessageActionsDemo />,
+  "components/notification-stack": <NotificationStackDemo />,
+  "components/number-input": <NumberInputDemo />,
+  "components/otp-input": <OtpInputDemo />,
+  "components/pagination": <PaginationDemo />,
+  "components/popover": <PopoverDemo />,
+  "components/profile-menu": <ProfileMenuDemo />,
+  "components/progress-tracker": <ProgressTracker steps={[{ id: "tools", label: "Connect your tools" }, { id: "notify", label: "Turn on notifications" }, { id: "updates", label: "Catch up on blockers" }, { id: "priorities", label: "Summarize priorities" }, { id: "project", label: "Create a project", done: true }]} autoPlay />,
   "components/rating": <Rating defaultValue={4} />,
   "components/reaction-bar": <ReactionBar />,
   "components/resizable": <ResizablePanelGroup className="h-24 w-72 rounded-lg border border-line"><ResizablePanel className="grid place-items-center">Sources</ResizablePanel><ResizableHandle /><ResizablePanel className="grid place-items-center">Result</ResizablePanel></ResizablePanelGroup>,
@@ -332,17 +322,17 @@ const examples: Record<string, ReactNode> = {
   "components/tooltip": <Tooltip content="Copy to clipboard" shortcut="Ctrl+C"><IconButton icon={<Icon name="copy" />} label="Copy" /></Tooltip>,
   "components/tree-view": <TreeView defaultExpanded={["docs"]} items={[{ id: "docs", label: "Documents", children: [{ id: "notes", label: "notes.md" }, { id: "report", label: "report.md" }] }]} aria-label="Files" />,
   "components/kpi-chart": <KpiChart />,
-  "components/latency-range": <LatencyRange />,
-  "components/memory-graph": <MemoryGraph />,
-  "components/memory-panel": <MemoryPanel />,
-  "components/metering-chart": <MeteringChart />,
-  "components/model-picker": <ModelPicker />,
-  "components/model-router": <ModelRouter />,
+  "components/latency-range": <LatencyRangeDemo />,
+  "components/memory-graph": <MemoryGraphDemo />,
+  "components/memory-panel": <MemoryPanelDemo />,
+  "components/metering-chart": <MeteringChartDemo />,
+  "components/model-picker": <ModelPickerDemo />,
+  "components/model-router": <ModelRouterDemo />,
   "components/model-usage": <ModelUsage />,
-  "components/parallel-attempts": <ParallelAttempts />,
-  "components/permission-request": <PermissionRequest />,
-  "components/petri-net": <PetriNet />,
-  "components/plan-vs-actual": <PlanVsActual />,
+  "components/parallel-attempts": <ParallelAttemptsDemo />,
+  "components/permission-request": <PermissionRequestDemo />,
+  "components/petri-net": <PetriNetDemo />,
+  "components/plan-vs-actual": <PlanVsActualDemo />,
   "components/project-card": <ProjectCard />,
   "components/prompt-library": <PromptLibrary />,
   "components/rate-limit-planner": <RateLimitPlanner />,

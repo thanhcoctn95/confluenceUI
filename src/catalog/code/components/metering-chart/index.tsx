@@ -169,7 +169,7 @@ export function MeteringChart({
   const shownIndex = active ?? 0;
   const current = days[shownIndex] ?? null;
   const hasLogos = (current?.breakdown ?? []).some((p) => p.logo);
-  const parts = current?.breakdown ?? [];
+  const parts = [...(current?.breakdown ?? [])].sort((a, b) => b.value - a.value);
   const shownParts = parts.slice(0, breakdownLimit);
   const folded = parts.slice(breakdownLimit).reduce((n, p) => n + p.value, 0);
   const partSum = parts.reduce((n, p) => n + p.value, 0) || 1;

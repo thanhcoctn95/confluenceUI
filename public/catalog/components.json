@@ -204,7 +204,9 @@
     "description": "Pages of a long list",
     "sourceFiles": [
       "/catalog/code/components/pagination/index.tsx",
-      "/catalog/code/components/pagination/index.css"
+      "/catalog/code/components/pagination/index.css",
+      "/catalog/code/components/pagination/demo.tsx",
+      "/catalog/code/components/pagination/demo.css"
     ]
   },
   {
@@ -215,10 +217,12 @@
     "access": "free",
     "status": "ready",
     "stylePath": "/catalog/code/components/popover/index.css",
-    "description": "A small floating card attached to its trigger",
+    "description": "A small floating card attached to its trigger – a title and quiet line, any content, flips to stay on screen, closes on a press outside or Escape and hands the focus back",
     "sourceFiles": [
       "/catalog/code/components/popover/index.tsx",
-      "/catalog/code/components/popover/index.css"
+      "/catalog/code/components/popover/index.css",
+      "/catalog/code/components/popover/demo.tsx",
+      "/catalog/code/components/popover/demo.css"
     ]
   },
   {
@@ -399,7 +403,8 @@
     "description": "A preview of what a link or name points to",
     "sourceFiles": [
       "/catalog/code/components/hover-card/index.tsx",
-      "/catalog/code/components/hover-card/index.css"
+      "/catalog/code/components/hover-card/demo.tsx",
+      "/catalog/code/components/hover-card/demo.css"
     ]
   },
   {
@@ -413,7 +418,9 @@
     "description": "The verification code field done right",
     "sourceFiles": [
       "/catalog/code/components/otp-input/index.tsx",
-      "/catalog/code/components/otp-input/index.css"
+      "/catalog/code/components/otp-input/index.css",
+      "/catalog/code/components/otp-input/demo.tsx",
+      "/catalog/code/components/otp-input/demo.css"
     ]
   },
   {
@@ -1169,7 +1176,8 @@
     "description": "The frame around any control",
     "sourceFiles": [
       "/catalog/code/components/form-field/index.tsx",
-      "/catalog/code/components/form-field/index.css"
+      "/catalog/code/components/form-field/demo.tsx",
+      "/catalog/code/components/form-field/demo.css"
     ]
   },
   {
@@ -1222,8 +1230,10 @@
     "stylePath": "/catalog/code/components/integration-picker/index.css",
     "description": "Integrations page of a command menu – search, a list of services and the picked one with its connection on two tiles",
     "sourceFiles": [
+      "/catalog/code/components/integration-picker/index.tsx",
+      "/catalog/code/components/integration-picker/index.css",
       "/catalog/code/components/integration-picker/demo.tsx",
-      "/catalog/code/components/integration-picker/index.css"
+      "/catalog/code/components/integration-picker/demo.css"
     ]
   },
   {
@@ -1236,7 +1246,10 @@
     "stylePath": "/catalog/code/components/integration-settings/index.css",
     "description": "Settings card for a connected service – on/off switch, API key, validated site address, time zone and a save bar",
     "sourceFiles": [
-      "/catalog/code/components/integration-settings/index.css"
+      "/catalog/code/components/integration-settings/index.tsx",
+      "/catalog/code/components/integration-settings/index.css",
+      "/catalog/code/components/integration-settings/demo.tsx",
+      "/catalog/code/components/integration-settings/demo.css"
     ]
   },
   {
@@ -1249,7 +1262,10 @@
     "stylePath": "/catalog/code/components/judge-bracket/index.css",
     "description": "How an LLM judge picks the best of several attempts, as a tournament – two answers at a time, the preferred one moves on, and every match opens both side by side with why",
     "sourceFiles": [
-      "/catalog/code/components/judge-bracket/index.css"
+      "/catalog/code/components/judge-bracket/index.tsx",
+      "/catalog/code/components/judge-bracket/index.css",
+      "/catalog/code/components/judge-bracket/demo.tsx",
+      "/catalog/code/components/judge-bracket/demo.css"
     ]
   },
   {
@@ -1271,9 +1287,13 @@
     "codePath": "/catalog/code/components/latency-range/index.tsx",
     "access": "pro",
     "status": "ready",
+    "stylePath": "/catalog/code/components/latency-range/index.css",
     "description": "How fast an agent answers, hour by hour, like a blood-pressure chart – every hour as a bar from p50 to p95, pink above the target, the latest large and in blue",
     "sourceFiles": [
-      "/catalog/code/components/latency-range/index.tsx"
+      "/catalog/code/components/latency-range/index.tsx",
+      "/catalog/code/components/latency-range/index.css",
+      "/catalog/code/components/latency-range/demo.tsx",
+      "/catalog/code/components/latency-range/demo.css"
     ]
   },
   {
@@ -1282,10 +1302,14 @@
     "section": "components",
     "codePath": "/catalog/code/components/memory-graph/index.tsx",
     "access": "pro",
-    "status": "ready",
+    "status": "pending",
+    "stylePath": "/catalog/code/components/memory-graph/index.css",
     "description": "An agent in the middle with what it remembers and the tools it can reach in a ring around it – every memory a card with its source, a light running to each tool it uses",
     "sourceFiles": [
-      "/catalog/code/components/memory-graph/index.tsx"
+      "/catalog/code/components/memory-graph/index.tsx",
+      "/catalog/code/components/memory-graph/index.css",
+      "/catalog/code/components/memory-graph/demo.tsx",
+      "/catalog/code/components/memory-graph/demo.css"
     ]
   },
   {
@@ -1297,7 +1321,10 @@
     "status": "ready",
     "description": "What the assistant remembers about you, grouped and editable – a master switch, category filters, and on every memory edit in place, pause or forget with Undo on the tray",
     "sourceFiles": [
-      "/catalog/code/components/memory-panel/index.tsx"
+      "/catalog/code/components/memory-panel/index.tsx",
+      "/catalog/code/components/memory-panel/index.css",
+      "/catalog/code/components/memory-panel/demo.tsx",
+      "/catalog/code/components/memory-panel/demo.css"
     ]
   },
   {
@@ -1311,7 +1338,9 @@
     "description": "The quiet bar under an AI message",
     "sourceFiles": [
       "/catalog/code/components/message-actions/index.tsx",
-      "/catalog/code/components/message-actions/index.css"
+      "/catalog/code/components/message-actions/index.css",
+      "/catalog/code/components/message-actions/demo.tsx",
+      "/catalog/code/components/message-actions/demo.css"
     ]
   },
   {
@@ -1321,9 +1350,13 @@
     "codePath": "/catalog/code/components/metering-chart/index.tsx",
     "access": "pro",
     "status": "ready",
+    "stylePath": "/catalog/code/components/metering-chart/index.css",
     "description": "Usage per day as soft gradient bars drifting from blue to lilac, with a live bar for today that keeps growing, a Real-time badge and rolling totals",
     "sourceFiles": [
-      "/catalog/code/components/metering-chart/index.tsx"
+      "/catalog/code/components/metering-chart/index.tsx",
+      "/catalog/code/components/metering-chart/index.css",
+      "/catalog/code/components/metering-chart/demo.tsx",
+      "/catalog/code/components/metering-chart/demo.css"
     ]
   },
   {
@@ -1333,9 +1366,13 @@
     "codePath": "/catalog/code/components/model-picker/index.tsx",
     "access": "pro",
     "status": "ready",
+    "stylePath": "/catalog/code/components/model-picker/index.css",
     "description": "The model menu of an AI chat – point at a model and its speed, quality and cost bars fill, switch on extended thinking and its effort unfolds, with first-token time and price",
     "sourceFiles": [
-      "/catalog/code/components/model-picker/index.tsx"
+      "/catalog/code/components/model-picker/index.tsx",
+      "/catalog/code/components/model-picker/index.css",
+      "/catalog/code/components/model-picker/demo.tsx",
+      "/catalog/code/components/model-picker/demo.css"
     ]
   },
   {
@@ -1345,9 +1382,13 @@
     "codePath": "/catalog/code/components/model-router/index.tsx",
     "access": "pro",
     "status": "ready",
+    "stylePath": "/catalog/code/components/model-router/index.css",
     "description": "How a gateway splits its traffic across AI models – streaks of light into each model's line, as wide as its share; pick Cost, Balanced or Quality and the split and price change",
     "sourceFiles": [
-      "/catalog/code/components/model-router/index.tsx"
+      "/catalog/code/components/model-router/index.tsx",
+      "/catalog/code/components/model-router/index.css",
+      "/catalog/code/components/model-router/demo.tsx",
+      "/catalog/code/components/model-router/demo.css"
     ]
   },
   {
@@ -1373,7 +1414,9 @@
     "description": "A field for one number",
     "sourceFiles": [
       "/catalog/code/components/number-input/index.tsx",
-      "/catalog/code/components/number-input/index.css"
+      "/catalog/code/components/number-input/index.css",
+      "/catalog/code/components/number-input/demo.tsx",
+      "/catalog/code/components/number-input/demo.css"
     ]
   },
   {
@@ -1383,9 +1426,13 @@
     "codePath": "/catalog/code/components/parallel-attempts/index.tsx",
     "access": "pro",
     "status": "ready",
+    "stylePath": "/catalog/code/components/parallel-attempts/index.css",
     "description": "An agent tries the same task several ways at once and the best one wins – every attempt races as a row with its model and live bar, gets a score, and the best is picked",
     "sourceFiles": [
-      "/catalog/code/components/parallel-attempts/index.tsx"
+      "/catalog/code/components/parallel-attempts/index.tsx",
+      "/catalog/code/components/parallel-attempts/index.css",
+      "/catalog/code/components/parallel-attempts/demo.tsx",
+      "/catalog/code/components/parallel-attempts/demo.css"
     ]
   },
   {
@@ -1395,9 +1442,13 @@
     "codePath": "/catalog/code/components/permission-request/index.tsx",
     "access": "pro",
     "status": "ready",
+    "stylePath": "/catalog/code/components/permission-request/index.css",
     "description": "An agent asks for one specific right – who, why and exactly what will happen – and you allow it once, for an hour or always; then it folds into one line with Revoke",
     "sourceFiles": [
-      "/catalog/code/components/permission-request/index.tsx"
+      "/catalog/code/components/permission-request/index.tsx",
+      "/catalog/code/components/permission-request/index.css",
+      "/catalog/code/components/permission-request/demo.tsx",
+      "/catalog/code/components/permission-request/demo.css"
     ]
   },
   {
@@ -1407,9 +1458,13 @@
     "codePath": "/catalog/code/components/petri-net/index.tsx",
     "access": "pro",
     "status": "ready",
+    "stylePath": "/catalog/code/components/petri-net/index.css",
     "description": "Agents working in parallel and waiting on each other, as a Petri net – tokens in places, steps that fire only when every input is ready, a person's step waiting for approval",
     "sourceFiles": [
-      "/catalog/code/components/petri-net/index.tsx"
+      "/catalog/code/components/petri-net/index.tsx",
+      "/catalog/code/components/petri-net/index.css",
+      "/catalog/code/components/petri-net/demo.tsx",
+      "/catalog/code/components/petri-net/demo.css"
     ]
   },
   {
@@ -1419,9 +1474,13 @@
     "codePath": "/catalog/code/components/plan-vs-actual/index.tsx",
     "access": "pro",
     "status": "ready",
+    "stylePath": "/catalog/code/components/plan-vs-actual/index.css",
     "description": "An agent's plan against what really happens – every step's bar grows over its dashed planned ghost, overruns turn amber, and the expected finish moves away from the planned one",
     "sourceFiles": [
-      "/catalog/code/components/plan-vs-actual/index.tsx"
+      "/catalog/code/components/plan-vs-actual/index.tsx",
+      "/catalog/code/components/plan-vs-actual/index.css",
+      "/catalog/code/components/plan-vs-actual/demo.tsx",
+      "/catalog/code/components/plan-vs-actual/demo.css"
     ]
   },
   {
@@ -1435,7 +1494,8 @@
     "description": "Account card with the signed-in user, menu actions and profile setup progress",
     "sourceFiles": [
       "/catalog/code/components/profile-menu/index.tsx",
-      "/catalog/code/components/profile-menu/index.css"
+      "/catalog/code/components/profile-menu/index.css",
+      "/catalog/code/components/profile-menu/demo.tsx"
     ]
   },
   {
@@ -1967,7 +2027,8 @@
     "description": "A square button that is only an icon",
     "sourceFiles": [
       "/catalog/code/components/icon-button/index.tsx",
-      "/catalog/code/components/icon-button/index.css"
+      "/catalog/code/components/icon-button/demo.tsx",
+      "/catalog/code/components/icon-button/demo.css"
     ]
   },
   {
@@ -1976,7 +2037,7 @@
     "section": "components",
     "codePath": "/catalog/code/components/progress-tracker/index.tsx",
     "access": "free",
-    "status": "ready",
+    "status": "pending",
     "stylePath": "/catalog/code/components/progress-tracker/index.css",
     "description": "Onboarding checklist with an animated progress bar, ticks that draw themselves and auto play",
     "sourceFiles": [
@@ -2095,7 +2156,9 @@
     "description": "A key chip for shortcuts",
     "sourceFiles": [
       "/catalog/code/components/kbd/index.tsx",
-      "/catalog/code/components/kbd/index.css"
+      "/catalog/code/components/kbd/index.css",
+      "/catalog/code/components/kbd/demo.tsx",
+      "/catalog/code/components/kbd/demo.css"
     ]
   },
   {
@@ -2136,7 +2199,9 @@
     "description": "Notice cards stacked behind each other",
     "sourceFiles": [
       "/catalog/code/components/notification-stack/index.tsx",
-      "/catalog/code/components/notification-stack/index.css"
+      "/catalog/code/components/notification-stack/index.css",
+      "/catalog/code/components/notification-stack/demo.tsx",
+      "/catalog/code/components/notification-stack/demo.css"
     ]
   },
   {
