@@ -163,28 +163,45 @@ import { TraceWaterfall } from "../catalog/code/components/trace-waterfall";
 import { TrendChart } from "../catalog/code/components/trend-chart";
 import { UsageMeter } from "../catalog/code/components/usage-meter";
 import { VoiceSession } from "../catalog/code/components/voice-session";
-import { AgentTeam } from "../catalog/code/illustrations/agent-team";
-import { CoverFlow } from "../catalog/code/illustrations/cover-flow";
+import { AgentMode } from "../catalog/code/illustrations/agent-mode";
+import AgentTeamDemo from "../catalog/code/illustrations/agent-team/demo";
+import CoverFlowDemo from "../catalog/code/illustrations/cover-flow/demo";
 import { EmptyCalendar } from "../catalog/code/illustrations/empty-calendar";
 import { EnrichmentOrbit } from "../catalog/code/illustrations/enrichment-orbit";
-import { FrostCloud } from "../catalog/code/illustrations/frost-cloud";
+import { GlassFolder } from "../catalog/code/illustrations/glass-folder";
+import FrostCloudDemo from "../catalog/code/illustrations/frost-cloud/demo";
 import { GhostedChat } from "../catalog/code/illustrations/ghosted-chat";
-import { GlowCloud } from "../catalog/code/illustrations/glow-cloud";
+import GlowCloudDemo from "../catalog/code/illustrations/glow-cloud/demo";
 import { IntegrationBeam } from "../catalog/code/illustrations/integration-beam";
+import IntegrationFlowDemo from "../catalog/code/illustrations/integration-flow/demo";
 import { IntegrationGrid } from "../catalog/code/illustrations/integration-grid";
 import { LayerStack } from "../catalog/code/illustrations/layer-stack";
 import { LeadSourcing } from "../catalog/code/illustrations/lead-sourcing";
 import { LogoCluster } from "../catalog/code/illustrations/logo-cluster";
+import { ModelMenu } from "../catalog/code/illustrations/model-menu";
 import { ModelOrbit } from "../catalog/code/illustrations/model-orbit";
 import { ModelWheel } from "../catalog/code/illustrations/model-wheel";
+import { OutreachBranches } from "../catalog/code/illustrations/outreach-branches";
+import { ProjectFlow } from "../catalog/code/illustrations/project-flow";
+import { ProgressPill } from "../catalog/code/illustrations/progress-pill";
 import { RegionDach } from "../catalog/code/illustrations/region-dach";
 import { SideFolder } from "../catalog/code/illustrations/side-folder";
 import { TabOverload } from "../catalog/code/illustrations/tab-overload";
 import { TeamInvite } from "../catalog/code/illustrations/team-invite";
-import { GridBackground } from "../catalog/code/motion/grid-background";
-import { NumberTicker } from "../catalog/code/motion/number-ticker";
-import { ShimmerText } from "../catalog/code/motion/shimmer-loader";
-import { TextReveal } from "../catalog/code/motion/text-reveal";
+import { VoiceCapture } from "../catalog/code/illustrations/voice-capture";
+import { VoiceOrb } from "../catalog/code/illustrations/voice-orb";
+import { WorldMapContinental } from "../catalog/code/illustrations/world-map";
+import GlowKeyboardDemo from "../catalog/code/illustrations/glow-keyboard/demo";
+import InspectAgentCardDemo from "../catalog/code/illustrations/inspect-agent-card/demo";
+import { InspectComposer } from "../catalog/code/illustrations/inspect-composer";
+import { GridBackgroundDemo } from "../catalog/code/motion/grid-background/demo";
+import { NumberTickerDemo } from "../catalog/code/motion/number-ticker/demo";
+import { ShimmerLoaderDemo } from "../catalog/code/motion/shimmer-loader/demo";
+import { TextRevealDemo } from "../catalog/code/motion/text-reveal/demo";
+import BlurCrossfadeDemo from "../catalog/code/motion/blur-crossfade/demo";
+import GradientFloorDemo from "../catalog/code/motion/gradient-floor/demo";
+import GradientTextDemo from "../catalog/code/motion/gradient-text/demo";
+import TiltCardDemo from "../catalog/code/motion/tilt-card/demo";
 import AiAnswerDemo from "../catalog/code/components/ai-answer";
 import ChatComposerDemo from "../catalog/code/components/chat-composer";
 import ThinkingStateDemo from "../catalog/code/components/thinking-state/demo";
@@ -359,28 +376,45 @@ const examples: Record<string, ReactNode> = {
   "components/trend-chart": <TrendChart />,
   "components/usage-meter": <UsageMeter />,
   "components/voice-session": <VoiceSession />,
-  "illustrations/agent-team": <AgentTeam members={[{ role: "Research", avatar }, { role: "Review", avatar }, { role: "Plan", avatar }]} />,
-  "illustrations/cover-flow": <CoverFlow itemWidth={128} itemHeight={150} items={options.map(({ value, label }) => ({ id: value, title: label, cover: <div className="grid size-full place-items-center bg-accent/20 font-medium">{label}</div> }))} />,
+  "illustrations/agent-mode": <AgentMode />,
+  "illustrations/agent-team": <AgentTeamDemo />,
+  "illustrations/cover-flow": <CoverFlowDemo />,
   "illustrations/empty-calendar": <EmptyCalendar />,
-  "illustrations/enrichment-orbit": <EnrichmentOrbit />,
-  "illustrations/frost-cloud": <FrostCloud followPointer={false} />,
-  "illustrations/ghosted-chat": <GhostedChat />,
-  "illustrations/glow-cloud": <GlowCloud followPointer={false} />,
+  "illustrations/enrichment-orbit": <div className="w-full max-w-[560px]"><EnrichmentOrbit /></div>,
+  "illustrations/frost-cloud": <FrostCloudDemo />,
+  "illustrations/ghosted-chat": <div className="w-full max-w-[560px]"><GhostedChat /></div>,
+  "illustrations/glow-cloud": <GlowCloudDemo />,
   "illustrations/integration-beam": <IntegrationBeam />,
+  "illustrations/integration-flow": <IntegrationFlowDemo />,
   "illustrations/integration-grid": <IntegrationGrid />,
-  "illustrations/layer-stack": <LayerStack />,
+  "illustrations/layer-stack": <div className="w-full max-w-[560px]"><LayerStack /></div>,
   "illustrations/lead-sourcing": <LeadSourcing />,
   "illustrations/logo-cluster": <LogoCluster />,
+  "illustrations/model-menu": <ModelMenu />,
   "illustrations/model-orbit": <ModelOrbit />,
   "illustrations/model-wheel": <ModelWheel />,
-  "illustrations/region-dach": <RegionDach />,
+  "illustrations/outreach-branches": <div className="w-full max-w-[560px]"><OutreachBranches /></div>,
+  "illustrations/region-dach": <div className="w-full max-w-[560px]"><RegionDach /></div>,
+  "illustrations/glass-folder": <div className="w-full max-w-[560px]"><GlassFolder /></div>,
+  "illustrations/glow-keyboard": <GlowKeyboardDemo />,
+  "illustrations/inspect-agent-card": <InspectAgentCardDemo />,
+  "illustrations/inspect-composer": <InspectComposer />,
   "illustrations/side-folder": <SideFolder />,
-  "illustrations/tab-overload": <TabOverload />,
-  "illustrations/team-invite": <TeamInvite avatars={[{ src: avatar, name: "Taylor" }, { src: avatar, name: "Jamie" }, { src: avatar, name: "Alex" }]} />,
-  "motion/grid-background": <div className="relative isolate grid h-40 w-64 place-items-center overflow-hidden rounded-xl"><GridBackground><span className="font-medium">Agent workspace</span></GridBackground></div>,
-  "motion/number-ticker": <span className="text-4xl tabular-nums"><NumberTicker value={2348} /></span>,
-  "motion/shimmer-loader": <ShimmerText>Reading sources…</ShimmerText>,
-  "motion/text-reveal": <TextReveal text="Your report is ready." className="text-lg font-medium" />,
+  "illustrations/tab-overload": <div style={{ width: "min(100%, 560px)" }}><TabOverload /></div>,
+  "illustrations/project-flow": <ProjectFlow />,
+  "illustrations/progress-pill": <ProgressPill />,
+  "illustrations/team-invite": <div style={{ width: "min(100%, 560px)" }}><TeamInvite avatars={[{ src: avatar, name: "Taylor" }, { src: avatar, name: "Jamie" }, { src: avatar, name: "Alex" }]} /></div>,
+  "illustrations/voice-capture": <VoiceCapture />,
+  "illustrations/voice-orb": <VoiceOrb />,
+  "illustrations/world-map": <WorldMapContinental />,
+  "motion/blur-crossfade": <BlurCrossfadeDemo />,
+  "motion/gradient-floor": <GradientFloorDemo />,
+  "motion/gradient-text": <GradientTextDemo />,
+  "motion/grid-background": <GridBackgroundDemo />,
+  "motion/number-ticker": <NumberTickerDemo />,
+  "motion/shimmer-loader": <ShimmerLoaderDemo />,
+  "motion/text-reveal": <TextRevealDemo />,
+  "motion/tilt-card": <TiltCardDemo />,
 };
 
 export default function CatalogExample({ item, thumbnail }: { item: string; thumbnail?: boolean }) {

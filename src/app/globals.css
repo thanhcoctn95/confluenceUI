@@ -124,35 +124,21 @@ body:has(#catalog-sidebar[aria-modal="true"]) {
   animation: home-drift 18s ease-in-out infinite reverse;
 }
 
+/* Live inspect illustrations flank the hero copy, as on affectUI. The components
+   carry their own tilt and edge masks, so these wrappers only place them. */
 .home-sidePreview {
   position: absolute;
   z-index: -1;
+  top: -9.375rem;
   pointer-events: none;
-  opacity: 1;
-  background-repeat: no-repeat;
-  background-size: contain;
 }
 
 .home-sideLeft {
-  top: 4rem;
-  left: -4rem;
-  width: 21rem;
-  aspect-ratio: 330 / 270;
-  background-position: left center;
-  transform: rotate(-3deg);
-  mask-image: linear-gradient(90deg, transparent, #000 55%);
-  animation: home-floatLeft 10s ease-in-out infinite;
+  right: calc(100% + 3.5rem);
 }
 
 .home-sideRight {
-  top: 3rem;
-  right: -4rem;
-  width: 20rem;
-  aspect-ratio: 310 / 280;
-  background-position: right center;
-  transform: rotate(3deg);
-  mask-image: linear-gradient(270deg, transparent, #000 55%);
-  animation: home-floatRight 12s ease-in-out infinite;
+  left: calc(100% + 3.5rem);
 }
 
 .home-marquee {

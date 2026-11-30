@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { InspectAgentCard } from "../catalog/code/illustrations/inspect-agent-card";
+import { InspectComposer } from "../catalog/code/illustrations/inspect-composer";
+import { copyText } from "./clipboard";
 import { Icon } from "./icons";
 
 const button = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-4 text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-accent";
@@ -31,10 +34,14 @@ export function HomeHero() {
     <section className={`home-hero px-5 pt-20 pb-28 text-center sm:pt-28 sm:pb-36`}>
       <div aria-hidden="true" className={`home-glow home-glowLeft`} />
       <div aria-hidden="true" className={`home-glow home-glowRight`} />
-      <div aria-hidden="true" className={`home-sidePreview home-sideLeft hidden lg:block`} style={{ backgroundImage: "url('/home/hero-left.jpg')" }} />
-      <div aria-hidden="true" className={`home-sidePreview home-sideRight hidden lg:block`} style={{ backgroundImage: "url('/home/hero-right.jpg')" }} />
 
-      <div className="relative">
+      <div className="relative mx-auto flex w-fit max-w-[620px] flex-col items-center">
+        <div aria-hidden="true" className="home-sidePreview home-sideLeft hidden xl:block">
+          <InspectComposer />
+        </div>
+        <div aria-hidden="true" className="home-sidePreview home-sideRight hidden xl:block">
+          <InspectAgentCard />
+        </div>
         <a href={sponsorUrl} className={`home-rise inline-flex items-center gap-0 rounded-full border border-line bg-surface p-0.5 text-xs hover:border-accent/40 focus-visible:outline-2 focus-visible:outline-accent`}>
           <span className="flex items-center gap-1 rounded-full bg-accent/20 px-3 py-1 text-accent"><Icon name="heart" className="size-3" /> Sponsor</span>
           <span className="flex items-center gap-1.5 px-3 py-1 text-muted">Support Confluence UI <Icon name="arrow" className="size-3" /></span>
@@ -105,7 +112,7 @@ export function McpSection() {
           <div className="rounded-[14px] border border-line bg-surface p-5">
             <p className="text-[13px] font-medium">Connect in one line</p>
             <div className="mt-4 rounded-lg border border-line bg-canvas p-3 font-mono text-[11px] leading-5 break-all text-muted sm:text-[12px]">{command}</div>
-            <button type="button" onClick={async () => { try { await navigator.clipboard?.writeText(command); } catch { /* clipboard unavailable */ } setCopied(true); window.setTimeout(() => setCopied(false), 1600); }} className="mt-3 inline-flex min-h-8 items-center gap-2 rounded-full border border-line bg-raised px-3 text-xs hover:bg-line focus-visible:outline-2 focus-visible:outline-accent">
+            <button type="button" onClick={async () => { if (!await copyText(command)) return; setCopied(true); window.setTimeout(() => setCopied(false), 1600); }} className="mt-3 inline-flex min-h-8 items-center gap-2 rounded-full border border-line bg-raised px-3 text-xs hover:bg-line focus-visible:outline-2 focus-visible:outline-accent">
               <Icon name={copied ? "check" : "copy"} className="size-3.5" /> {copied ? "Copied" : "Copy to clipboard"}
             </button>
             <p className="mt-4 text-[12px] leading-6 text-muted">Works with every MCP client. Everything is free to browse and copy. Prefer plain text? <Link href="/llms.txt" className="underline underline-offset-2 hover:text-ink">llms.txt</Link></p>

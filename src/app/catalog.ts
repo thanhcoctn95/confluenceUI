@@ -98,6 +98,18 @@ const demoDescriptions: Record<string, string> = {
   "components/run-controls": "Every control a running agent needs, in one composer – stop it, resume from the word it stopped at, retry, steer it mid-answer or queue what’s next, with Chat or Act.",
   "components/setup-guide": "Onboarding panel with a progress bar and collapsible task groups that strike through when done.",
   "components/rate-limit-planner": "Plan when your agents run so they stay under the API’s rate limit – the day’s load as a line chart, one row per run to drag; Spread out lowers the peak, overflow hatched red.",
+  "illustrations/voice-capture": "A dictation panel while someone speaks – the voice in a quiet well as thin bars rising and falling with the loudness, the time ticking, a soft color glow beneath it.",
+  "illustrations/model-menu": "A model picker – DeepSeek, GPT, Claude, Gemini and more with their marks, a pink band gliding to the picked one, its right edge and foot fading into the page.",
+  "illustrations/outreach-branches": "Lines branching out to Gmail, Slack and Notion with colored pulses flowing down.",
+  "illustrations/glow-keyboard": "An AI chat input that types itself over a glass keyboard – every key press sends a wave up the shifting gradient floor, and typing yourself takes over.",
+  "illustrations/inspect-agent-card": "An agent card seen like a selection in a design tool – tilted back, with a blue frame, spacing numbers and a red guide walking through its rows.",
+  "motion/blur-crossfade": "A release card whose button and notes blur out and in as they change – the box morphs between their sizes, with a soft spring and no layout jump.",
+  "motion/gradient-floor": "A blurred colour gradient that glows up from the bottom edge – two layers drift and morph against each other while on screen, still under reduced motion.",
+  "motion/gradient-text": "Letters cut from a liquid, ever-flowing gradient – the colour sweeps across the word the first time it is seen, on real selectable text.",
+  "motion/tilt-card": "A membership card that tilts in 3D towards the pointer, with a soft glare that follows it and a smooth spring back when the pointer leaves.",
+  "motion/grid-background": "A fine line grid that drifts slowly behind your content and fades out towards the edges",
+  "motion/number-ticker": "Odometer-style numbers",
+  "motion/shimmer-loader": "Skeleton blocks that share one soft light sweep, plus shimmering text for “Thinking…” states",
 };
 
 export const itemKey = (item: CatalogItem) => `${item.section}/${item.id}`;

@@ -9,7 +9,7 @@ import { toggleSaved, useBookmarks } from "./catalog-bookmarks";
 import { ThemeSwitch } from "./catalog-theme";
 import { catalogDev } from "./catalog-mode";
 import { CatalogWorkflowBadge } from "./catalog-status";
-import { guides } from "./docs/guides";
+import { guides } from "./(catalog)/docs/guides";
 import { Icon } from "./icons";
 
 export const focus = "focus-visible:outline-2 focus-visible:outline-accent";
@@ -51,7 +51,6 @@ export function CatalogShell({ children }: { children: ReactNode }) {
   const matches = term ? sortedCatalog.filter((item) => item.name.toLowerCase().includes(term)) : [];
 
   useEffect(() => {
-    if (pathname === "/") return;
     const wide = window.matchMedia("(min-width: 64rem)");
     function onResize() {
       if (wide.matches) setMobile(false);
@@ -82,8 +81,6 @@ export function CatalogShell({ children }: { children: ReactNode }) {
     closeMenu();
     if (inLibrary) window.scrollTo(0, 0);
   }
-
-  if (pathname === "/") return children;
 
   return (
     <CatalogUI.Provider value={{ view, setView, query, setQuery, saved, toggleSaved }}>

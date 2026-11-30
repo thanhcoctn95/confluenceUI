@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CatalogShell } from "./catalog-shell";
 import { CatalogTheme } from "./catalog-theme";
 import { CatalogStatusProvider } from "./catalog-status";
 import { readCatalogStatuses } from "./status-overrides";
@@ -20,7 +19,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className="bg-shell antialiased" suppressHydrationWarning>
       <body className="dark scheme-dark min-h-dvh bg-shell font-sans text-ink" suppressHydrationWarning>
         <CatalogTheme>
-          <CatalogStatusProvider initialStatuses={statuses}><CatalogShell>{children}</CatalogShell></CatalogStatusProvider>
+          <CatalogStatusProvider initialStatuses={statuses}>{children}</CatalogStatusProvider>
         </CatalogTheme>
       </body>
     </html>
