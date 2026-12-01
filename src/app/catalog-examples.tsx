@@ -9,6 +9,8 @@ import { AppDirectory } from "../catalog/code/blocks/app-directory";
 import { ClientContext } from "../catalog/code/blocks/client-context";
 import InvoiceCreditDemo from "../catalog/code/blocks/invoice-credit";
 import KpiBoardDemo from "../catalog/code/blocks/kpi-board";
+import LiveSessionDemo from "../catalog/code/blocks/live-session/demo";
+import MetricsDashboardDemo from "../catalog/code/blocks/metrics-dashboard/demo";
 import { AgentCheckpoints } from "../catalog/code/components/agent-checkpoints";
 import { AgentCrew } from "../catalog/code/components/agent-crew";
 import AgentCursorsDemo from "../catalog/code/components/agent-cursors/demo";
@@ -292,6 +294,8 @@ const examples: Record<string, ReactNode> = {
   "components/writing-assistant": <WritingAssistantDemo />,
   "blocks/invoice-credit": <InvoiceCreditDemo />,
   "blocks/kpi-board": <KpiBoardDemo />,
+  "blocks/live-session": <LiveSessionDemo />,
+  "blocks/metrics-dashboard": <MetricsDashboardDemo />,
   "blocks/app-directory": <AppDirectoryDemo />,
   "blocks/client-context": <ClientContextDemo />,
   "blocks/logo-marquee": <LogoMarqueeDemo />,

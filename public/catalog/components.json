@@ -2556,7 +2556,18 @@
     "section": "blocks",
     "codePath": "/catalog/code/blocks/metrics-dashboard/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "pending",
+    "stylePath": "/catalog/code/blocks/metrics-dashboard/index.css",
+    "description": "Sales overview – KPI cards pick the metric, one Trend Chart switches between area and bars, with top products and channels – built from Stat Card and Trend Chart.",
+    "sourceFiles": [
+      "/catalog/code/blocks/metrics-dashboard/index.css",
+      "/catalog/code/blocks/metrics-dashboard/demo.tsx",
+      "/catalog/code/blocks/metrics-dashboard/demo.css",
+      "/catalog/code/blocks/metrics-dashboard/stat-card.tsx",
+      "/catalog/code/blocks/metrics-dashboard/stat-card.css",
+      "/catalog/code/blocks/metrics-dashboard/trend-chart.tsx",
+      "/catalog/code/blocks/metrics-dashboard/trend-chart.css"
+    ]
   },
   {
     "id": "pricing-plans",
@@ -2666,7 +2677,14 @@
     "section": "blocks",
     "codePath": "/catalog/code/blocks/live-session/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "pending",
+    "stylePath": "/catalog/code/blocks/live-session/index.css",
+    "description": "Work with a team of agents while they work – their conversation in the middle, the team's plan ticking off beside it and the shared context under it.",
+    "sourceFiles": [
+      "/catalog/code/blocks/live-session/index.css",
+      "/catalog/code/blocks/live-session/demo.tsx",
+      "/catalog/code/blocks/live-session/demo.css"
+    ]
   },
   {
     "id": "cover-flow",
