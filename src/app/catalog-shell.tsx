@@ -11,6 +11,7 @@ import { catalogDev } from "./catalog-mode";
 import { CatalogWorkflowBadge } from "./catalog-status";
 import { guides } from "./(catalog)/docs/guides";
 import { Icon } from "./icons";
+import { FundingPrompt } from "./funding-prompt";
 
 export const focus = "focus-visible:outline-2 focus-visible:outline-accent";
 export const nav = `flex min-h-[30px] min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2.5 text-left text-[13px] motion-safe:transition-colors hover:bg-raised aria-[current=page]:bg-raised ${focus}`;
@@ -47,6 +48,7 @@ export function CatalogShell({ children }: { children: ReactNode }) {
   const menuButton = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const showSidebar = useRef<HTMLButtonElement>(null);
+  const fundingDialog = useRef<HTMLDialogElement>(null);
   const term = query.trim().toLowerCase();
   const matches = term ? sortedCatalog.filter((item) => item.name.toLowerCase().includes(term)) : [];
 
@@ -93,7 +95,7 @@ export function CatalogShell({ children }: { children: ReactNode }) {
           else if (mobile) closeMenu();
         }} className={`fixed inset-y-0 left-0 z-50 h-dvh w-64 max-w-[calc(100%-3rem)] min-w-0 flex-col overflow-hidden border-r border-line bg-shell pt-2 shadow-xl after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-8 after:bg-linear-to-t after:from-shell lg:sticky lg:top-0 lg:z-auto lg:w-auto lg:max-w-none lg:self-start lg:border-0 lg:shadow-none ${mobile ? "flex" : "hidden"} ${desktop ? "lg:flex" : "lg:hidden"}`}>
           <div className="flex h-[38px] shrink-0 items-center justify-between gap-2 px-2.5 pl-[18px]">
-            <Link href="/components" onClick={() => goToView(defaultView)} className={`flex items-center gap-1.5 rounded text-[13px] font-medium ${focus}`}>
+            <Link href="/" onClick={closeMenu} className={`flex items-center gap-1.5 rounded text-[13px] font-medium ${focus}`}>
               <Icon name="logo" className="size-[15px]" /> Confluence UI
             </Link>
             <button ref={closeButton} type="button" onClick={closeMenu} aria-label="Close menu" className={`grid size-7 cursor-pointer place-items-center rounded-lg text-muted hover:bg-raised hover:text-ink lg:hidden ${focus}`}><Icon name="close" className="size-3.5" /></button>
@@ -159,6 +161,7 @@ export function CatalogShell({ children }: { children: ReactNode }) {
             <button ref={menuButton} type="button" aria-label="Open menu" aria-controls="catalog-sidebar" aria-expanded={mobile} onClick={() => { flushSync(() => setMobile(true)); closeButton.current?.focus(); }} className={`${round} mr-auto lg:hidden`}><Icon name="sidebar" className="size-3.5" /></button>
             {!desktop && <button ref={showSidebar} type="button" onClick={() => { flushSync(() => setDesktop(true)); search.current?.focus(); }} aria-label="Show sidebar" className={`${round} mr-auto hidden lg:grid`}><Icon name="sidebar" className="size-3.5" /></button>}
             <ThemeSwitch />
+            <button type="button" onClick={() => fundingDialog.current?.showModal()} className={`inline-flex min-h-7 cursor-pointer items-center gap-1.5 rounded-full bg-raised px-2.5 text-[13px] hover:bg-line ${focus}`}><Icon name="heart" className="size-3.5 text-accent" /> Sponsor</button>
             <a href="https://github.com/cavaldos/confluenceUI" className={`inline-flex min-h-7 items-center gap-1.5 rounded-full bg-raised px-2.5 text-[13px] hover:bg-line ${focus}`}><Icon name="github" className="size-3.5" /> <span className="hidden sm:inline">GitHub</span><span className="sr-only sm:hidden">Confluence UI on GitHub</span></a>
             <Link href="/components" onClick={() => goToView({ ...defaultView, free: true })} className={`inline-flex min-h-7 items-center gap-1 rounded-full border border-accent/25 bg-accent/12 px-2.5 text-xs text-accent hover:bg-accent/20 ${focus}`}><Icon name="bolt" className="size-3 fill-current" /> Free library</Link>
             <a href="/catalog/AFFECTUI-LICENSE.txt" className={`inline-flex min-h-7 items-center rounded-full bg-raised px-2.5 text-xs hover:bg-line ${focus}`}>MIT<span className="hidden sm:inline">&nbsp;license</span></a>
@@ -166,6 +169,7 @@ export function CatalogShell({ children }: { children: ReactNode }) {
           {children}
         </main>
       </div>
+      <FundingPrompt dialog={fundingDialog} />
     </CatalogUI.Provider>
   );
 }

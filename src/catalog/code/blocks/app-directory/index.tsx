@@ -3,11 +3,12 @@
 "use client";
 
 import React from "react";
+import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 
-/* Affect UI ships these as a React 19 JSX-runtime bundle; keep the exact runtime
-   semantics while staying on this project's React import. */
+/* Affect UI ships these as a React 19 JSX-runtime bundle; the third argument is a
+   key, so it must be the real jsx/jsxs, not React.createElement. */
 const e = () => React;
-const t = () => ({ jsx: React.createElement, jsxs: React.createElement, Fragment: React.Fragment });
+const t = () => ({ jsx, jsxs, Fragment });
 
 /* empty css             */ var n = e(),
   r = t(),
@@ -25,8 +26,8 @@ function s({
   subtitle: t = `Connect the tools your team already works in.`,
   apps: a = C,
   categories: s = x,
-  onToggle: l,
-  className: y,
+  onToggle: l = undefined as any,
+  className: y = undefined as string | undefined,
 }) {
   let [b, S] = (0, n.useState)(
       () => new Set(a.filter((e) => e.connected).map((e) => e.id)),
@@ -975,7 +976,6 @@ function w(e) {
     t
   );
 }
-  E = 1040;
 export { s as AppDirectory };
 export { C as defaultApps, x as defaultCategories };
 export default s;

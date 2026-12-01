@@ -9,12 +9,13 @@ import { Icon } from "./icons";
 
 const button = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-4 text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-accent";
 const sponsorUrl = "https://github.com/sponsors/cavaldos";
+const githubRepo = "cavaldos/confluenceUI";
 
 export function GitHubStars() {
   const [stars, setStars] = useState<string | null>(null);
   useEffect(() => {
     const controller = new AbortController();
-    fetch("https://api.github.com/repos/cavaldos/confluenceUI", { signal: controller.signal })
+    fetch(`https://api.github.com/repos/${githubRepo}`, { signal: controller.signal })
       .then((response) => response.ok ? response.json() : Promise.reject())
       .then((data: { stargazers_count?: number }) => {
         if (typeof data.stargazers_count === "number") setStars(data.stargazers_count.toLocaleString("en-US"));
@@ -23,8 +24,8 @@ export function GitHubStars() {
     return () => controller.abort();
   }, []);
   return (
-    <a href="https://github.com/cavaldos/confluenceUI" aria-label="Confluence UI on GitHub" className="hidden items-center gap-1 rounded-full bg-raised px-2.5 py-1 text-xs text-muted hover:text-ink sm:inline-flex">
-      <Icon name="github" className="size-3.5" /> {stars ?? "1k"}
+    <a href={`https://github.com/${githubRepo}`} aria-label={stars === null ? "Confluence UI on GitHub" : `Confluence UI on GitHub, ${stars} stars`} className="hidden items-center gap-1 rounded-full bg-raised px-2.5 py-1 text-xs text-muted hover:text-ink sm:inline-flex">
+      <Icon name="github" className="size-3.5" /> {stars ?? "GitHub"}
     </a>
   );
 }

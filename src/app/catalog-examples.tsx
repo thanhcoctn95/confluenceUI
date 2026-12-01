@@ -1,10 +1,12 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
-import { LogoMarquee } from "../catalog/code/blocks/logo-marquee";
+import { type ReactNode } from "react";
+import { LogoMarqueeDemo } from "../catalog/code/blocks/logo-marquee/demo";
 import { TestimonialWall } from "../catalog/code/blocks/testimonial-wall";
 import { AgentGallery } from "../catalog/code/blocks/agent-gallery";
 import AgentOverviewDemo from "../catalog/code/blocks/agent-overview";
+import { AppDirectory } from "../catalog/code/blocks/app-directory";
+import { ClientContext } from "../catalog/code/blocks/client-context";
 import InvoiceCreditDemo from "../catalog/code/blocks/invoice-credit";
 import KpiBoardDemo from "../catalog/code/blocks/kpi-board";
 import { AgentCheckpoints } from "../catalog/code/components/agent-checkpoints";
@@ -79,7 +81,6 @@ import AgentSequenceDemo from "../catalog/code/components/agent-sequence/demo";
 import AvatarDemo from "../catalog/code/components/avatar/demo";
 import BadgeDemo from "../catalog/code/components/badge/demo";
 import BreadcrumbDemo from "../catalog/code/components/breadcrumb/demo";
-import { Button } from "../catalog/code/components/button";
 import ButtonDemo from "../catalog/code/components/button/demo";
 import CardDemo from "../catalog/code/components/card/demo";
 import ChangeSummaryDemo from "../catalog/code/components/change-summary/demo";
@@ -291,7 +292,9 @@ const examples: Record<string, ReactNode> = {
   "components/writing-assistant": <WritingAssistantDemo />,
   "blocks/invoice-credit": <InvoiceCreditDemo />,
   "blocks/kpi-board": <KpiBoardDemo />,
-  "blocks/logo-marquee": <LogoMarquee logos={[{ name: "Confluence", svg: <Icon name="logo" /> }, { name: "Studio", svg: <Icon name="grid" /> }, { name: "Orbit", svg: <Icon name="sun" /> }]} labels="beside" />,
+  "blocks/app-directory": <AppDirectoryDemo />,
+  "blocks/client-context": <ClientContextDemo />,
+  "blocks/logo-marquee": <LogoMarqueeDemo />,
   "blocks/testimonial-wall": <TestimonialWall columns={1} items={[{ name: "Jamie Park", role: "Designer", quote: "We found what we needed in minutes." }, { name: "Alex Lane", role: "Engineer", quote: "It fits right into our workflow." }]} />,
   "components/avatar": <AvatarDemo />,
   "components/badge": <BadgeDemo />,
@@ -431,6 +434,16 @@ function AgentGalleryDemo({ thumbnail }: { thumbnail?: boolean }) {
       <AgentGallery />
     </div>
   );
+}
+
+/** Both blocks switch layout at container widths; keep the 900px frame the
+ *  Affect UI preview uses and zoom it to fit the catalog stage. */
+function AppDirectoryDemo() {
+  return <div style={{ width: 900, zoom: 0.85 }}><AppDirectory /></div>;
+}
+
+function ClientContextDemo() {
+  return <div style={{ width: 900, zoom: 0.85 }}><ClientContext /></div>;
 }
 
 export default function CatalogExample({ item, thumbnail }: { item: string; thumbnail?: boolean }) {

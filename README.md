@@ -1,3 +1,6 @@
+
+![Confluence UI homepage](./docs/confluence-ui-homepage.png)
+
 <p align="center">
   <a href="https://confluence-ui.vercel.app">
     <img alt="Confluence UI — React UI for AI agents" src="https://img.shields.io/badge/Confluence%20UI-React%20UI%20for%20AI%20agents-111111?style=for-the-badge">
@@ -27,6 +30,7 @@
 </p>
 
 **UI for AI agents — and the rest of your app.** Confluence UI is a catalog of hand-designed React components, screens, blocks, illustrations and motion effects for AI products. Every Free item is **one TSX file with its Tailwind CSS file beside it**: copy it or install it with the shadcn CLI, and the code is yours. Pro entries link to their upstream pages on [Affect UI](https://www.affectui.com); their source is not distributed here. The catalog currently holds **268 pieces**: 162 components, 51 screens, 16 blocks, 31 illustrations and 8 motion effects.
+
 
 ## Showcase
 
@@ -102,8 +106,10 @@ See the [local demos](#local-demos) table for the full set of source files.
 - [Blocks, illustrations and motion](#blocks-illustrations-and-motion)
 - [Local demos](#local-demos)
 - [Pro items](#pro-items)
+- [Documentation](#documentation)
 - [Contributing](#contributing)
 - [License](#license)
+- [Star History](#star-history)
 
 ## Why Confluence UI
 
@@ -359,6 +365,10 @@ These 53 Pro-labeled entries have previews and source built in this repository. 
 
 193 entries are marked Pro. Their catalog pages link to the original component on [Affect UI](https://www.affectui.com); their source is not in this repository and they are not installable from the Confluence registry.
 
+## Documentation
+
+Project documentation lives in the [`docs/`](docs/) folder, including the [contributing guide](docs/CONTRIBUTING.md).
+
 ## Contributing
 
 Found a broken preview, a missing item or a bad install? [Open an issue](https://github.com/cavaldos/confluenceUI/issues/new/choose). See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the meaning of each status badge. With the dev server running and `agent-browser` installed, run `bash scripts/smoke-ui.sh` to check the manifest and catalog; `node scripts/smoke-registry.mjs` checks every installable Free item.
@@ -366,6 +376,10 @@ Found a broken preview, a missing item or a bad install? [Open an issue](https:/
 ## License
 
 Free items are adapted from Affect UI's public [MIT-licensed registry](https://github.com/flohoeller/affectui/blob/main/LICENSE); keep the [MIT notice](public/catalog/AFFECTUI-LICENSE.txt) when you copy them. Local demos carry the source headers used in their files. Logos shown in previews belong to their owners and are sample content only.
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=cavaldos/confluenceUI&type=Date)](https://star-history.com/#cavaldos/confluenceUI&Date)
 
 ---
 

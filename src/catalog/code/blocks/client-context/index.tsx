@@ -3,9 +3,11 @@
 "use client";
 
 import React from "react";
+import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 
+/* The third argument of jsx/jsxs is a key, so use the real runtime here. */
 const e = () => React;
-const t = () => ({ jsx: React.createElement, jsxs: React.createElement, Fragment: React.Fragment });
+const t = () => ({ jsx, jsxs, Fragment });
 
 /* empty css             */ var n = e(),
   r = t(),
@@ -284,9 +286,9 @@ const t = () => ({ jsx: React.createElement, jsxs: React.createElement, Fragment
 function ne({
   clients: e = a,
   me: t = { name: `Sofia Lind`, avatar: `/avatars/sofia.jpg` },
-  onAddContext: i,
-  onCreateClient: ne,
-  className: f,
+  onAddContext: i = undefined as any,
+  onCreateClient: ne = undefined as any,
+  className: f = undefined as string | undefined,
 }) {
   let p = `ui-cxc` + (0, n.useId)().replace(/[^a-zA-Z0-9_-]/g, ``),
     [m, g] = (0, n.useState)(e),
