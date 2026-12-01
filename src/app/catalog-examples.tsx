@@ -3,6 +3,10 @@
 import { useRef, useState, type ReactNode } from "react";
 import { LogoMarquee } from "../catalog/code/blocks/logo-marquee";
 import { TestimonialWall } from "../catalog/code/blocks/testimonial-wall";
+import { AgentGallery } from "../catalog/code/blocks/agent-gallery";
+import AgentOverviewDemo from "../catalog/code/blocks/agent-overview";
+import InvoiceCreditDemo from "../catalog/code/blocks/invoice-credit";
+import KpiBoardDemo from "../catalog/code/blocks/kpi-board";
 import { AgentCheckpoints } from "../catalog/code/components/agent-checkpoints";
 import { AgentCrew } from "../catalog/code/components/agent-crew";
 import AgentCursorsDemo from "../catalog/code/components/agent-cursors/demo";
@@ -285,6 +289,8 @@ const examples: Record<string, ReactNode> = {
   "components/chat-composer": <ChatComposerDemo />,
   "components/thinking-state": <ThinkingStateDemo />,
   "components/writing-assistant": <WritingAssistantDemo />,
+  "blocks/invoice-credit": <InvoiceCreditDemo />,
+  "blocks/kpi-board": <KpiBoardDemo />,
   "blocks/logo-marquee": <LogoMarquee logos={[{ name: "Confluence", svg: <Icon name="logo" /> }, { name: "Studio", svg: <Icon name="grid" /> }, { name: "Orbit", svg: <Icon name="sun" /> }]} labels="beside" />,
   "blocks/testimonial-wall": <TestimonialWall columns={1} items={[{ name: "Jamie Park", role: "Designer", quote: "We found what we needed in minutes." }, { name: "Alex Lane", role: "Engineer", quote: "It fits right into our workflow." }]} />,
   "components/avatar": <AvatarDemo />,
@@ -417,6 +423,16 @@ const examples: Record<string, ReactNode> = {
   "motion/tilt-card": <TiltCardDemo />,
 };
 
+/** The gallery sizes its container queries from its own width, so the demo needs
+ *  the same 1200px frame that the Affect UI preview uses; zoomed to fit the stage. */
+function AgentGalleryDemo({ thumbnail }: { thumbnail?: boolean }) {
+  return (
+    <div style={{ width: 1200, zoom: thumbnail ? 0.22 : 0.69 }}>
+      <AgentGallery />
+    </div>
+  );
+}
+
 export default function CatalogExample({ item, thumbnail }: { item: string; thumbnail?: boolean }) {
-  return <div data-example={item} className="grid w-full min-w-0 max-w-full grid-cols-1 place-items-center">{item === "components/agent-crew" ? <AgentCrew thumbnail={thumbnail} /> : examples[item] ?? "Preview unavailable."}</div>;
+  return <div data-example={item} className="grid w-full min-w-0 max-w-full grid-cols-1 place-items-center">{item === "components/agent-crew" ? <AgentCrew thumbnail={thumbnail} /> : item === "blocks/agent-gallery" ? <AgentGalleryDemo thumbnail={thumbnail} /> : item === "blocks/agent-overview" ? <AgentOverviewDemo thumbnail={thumbnail} /> : item === "blocks/invoice-credit" ? <InvoiceCreditDemo thumbnail={thumbnail} /> : item === "blocks/kpi-board" ? <KpiBoardDemo thumbnail={thumbnail} /> : examples[item] ?? "Preview unavailable."}</div>;
 }

@@ -2584,7 +2584,10 @@
     "section": "blocks",
     "codePath": "/catalog/code/blocks/agent-overview/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "pending",
+    "stylePath": "/catalog/code/blocks/agent-overview/index.css",
+    "description": "One agent's dashboard from the six agent chart cards – what it did, what it costs, how fast it is, what it's doing now and when it runs next.",
+    "sourceFiles": ["/catalog/code/blocks/agent-overview/index.css"]
   },
   {
     "id": "app-directory",
@@ -2624,7 +2627,10 @@
     "section": "blocks",
     "codePath": "/catalog/code/blocks/agent-gallery/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "pending",
+    "stylePath": "/catalog/code/blocks/agent-gallery/index.css",
+    "description": "Slim gradient panels with one open product screen in the middle – pick a panel and it glides open.",
+    "sourceFiles": ["/catalog/code/blocks/agent-gallery/index.css"]
   },
   {
     "id": "mission-control",

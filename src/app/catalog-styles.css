@@ -50,6 +50,8 @@
 @import "../catalog/code/components/empty-state/index.css";
 @import "../catalog/code/blocks/logo-marquee/index.css";
 @import "../catalog/code/blocks/testimonial-wall/index.css";
+@import "../catalog/code/blocks/agent-gallery/index.css";
+@import "../catalog/code/blocks/agent-overview/index.css";
 @import "../catalog/code/illustrations/cover-flow/index.css";
 @import "../catalog/code/illustrations/frost-cloud/index.css";
 @import "../catalog/code/illustrations/glow-cloud/index.css";

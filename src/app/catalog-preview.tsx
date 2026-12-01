@@ -24,7 +24,7 @@ export function CatalogPreview({ item, thumbnail = false, theme }: { item: Catal
   }, [thumbnail, available]);
 
   return (
-    <div ref={ref} data-checkpoint-stage={key === "components/agent-checkpoints" ? stageTheme : undefined} data-crew-stage={key === "components/agent-crew" ? stageTheme : undefined} data-fleet-stage={key === "components/agent-fleet" ? stageTheme : undefined} data-graph-stage={key === "components/agent-graph" ? stageTheme : undefined} data-sequence-stage={key === "components/agent-sequence" ? stageTheme : undefined} data-handoff-stage={key === "components/agent-handoff" ? stageTheme : undefined} inert={thumbnail ? true : undefined} aria-hidden={thumbnail ? true : undefined} className={thumbnail
+    <div ref={ref} data-catalog-stage="" data-checkpoint-stage={key === "components/agent-checkpoints" ? stageTheme : undefined} data-crew-stage={key === "components/agent-crew" ? stageTheme : undefined} data-fleet-stage={key === "components/agent-fleet" ? stageTheme : undefined} data-graph-stage={key === "components/agent-graph" ? stageTheme : undefined} data-sequence-stage={key === "components/agent-sequence" ? stageTheme : undefined} data-handoff-stage={key === "components/agent-handoff" ? stageTheme : undefined} inert={thumbnail ? true : undefined} aria-hidden={thumbnail ? true : undefined} className={thumbnail
       ? `grid aspect-[16/10] min-h-48 w-full grid-cols-1 place-items-center overflow-hidden rounded-lg border border-line bg-stage px-2 pb-2 xl:min-h-[230px] ${demo ? "items-start pt-11" : "pt-8"}`
       : "grid min-h-72 grid-cols-1 place-items-center overflow-x-auto rounded-[18px] border border-line bg-stage px-4 py-10 sm:min-h-96 sm:px-8"}>
       {available && (!thumbnail || near) && (
