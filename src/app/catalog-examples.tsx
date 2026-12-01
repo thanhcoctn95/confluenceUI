@@ -2,7 +2,10 @@
 
 import { type ReactNode } from "react";
 import { LogoMarqueeDemo } from "../catalog/code/blocks/logo-marquee/demo";
-import { TestimonialWall } from "../catalog/code/blocks/testimonial-wall";
+import TestimonialWallDemo from "../catalog/code/blocks/testimonial-wall/demo";
+import PricingPlansDemo from "../catalog/code/blocks/pricing-plans/demo";
+import TaskBoardDemo from "../catalog/code/blocks/task-board/demo";
+import RunInspectorDemo from "../catalog/code/blocks/run-inspector/demo";
 import { AgentGallery } from "../catalog/code/blocks/agent-gallery";
 import AgentOverviewDemo from "../catalog/code/blocks/agent-overview";
 import { AppDirectory } from "../catalog/code/blocks/app-directory";
@@ -11,6 +14,9 @@ import InvoiceCreditDemo from "../catalog/code/blocks/invoice-credit";
 import KpiBoardDemo from "../catalog/code/blocks/kpi-board";
 import LiveSessionDemo from "../catalog/code/blocks/live-session/demo";
 import MetricsDashboardDemo from "../catalog/code/blocks/metrics-dashboard/demo";
+import MissionControlDemo from "../catalog/code/blocks/mission-control/demo";
+import RevenueChatDemo from "../catalog/code/blocks/revenue-chat/demo";
+import MissionTimelineDemo from "../catalog/code/blocks/mission-timeline/demo";
 import { AgentCheckpoints } from "../catalog/code/components/agent-checkpoints";
 import { AgentCrew } from "../catalog/code/components/agent-crew";
 import AgentCursorsDemo from "../catalog/code/components/agent-cursors/demo";
@@ -220,6 +226,8 @@ const avatar = "/catalog/demo-avatar.svg";
 const panel = "w-72 max-w-full";
 
 const examples: Record<string, ReactNode> = {
+  "blocks/mission-control": <MissionControlDemo />,
+  "blocks/mission-timeline": <MissionTimelineDemo />,
   "components/agent-checkpoints": <AgentCheckpoints />,
   "components/agent-cursors": <AgentCursorsDemo />,
   "components/agent-finder": <AgentFinderDemo />,
@@ -296,10 +304,14 @@ const examples: Record<string, ReactNode> = {
   "blocks/kpi-board": <KpiBoardDemo />,
   "blocks/live-session": <LiveSessionDemo />,
   "blocks/metrics-dashboard": <MetricsDashboardDemo />,
+  "blocks/revenue-chat": <RevenueChatDemo />,
   "blocks/app-directory": <AppDirectoryDemo />,
   "blocks/client-context": <ClientContextDemo />,
   "blocks/logo-marquee": <LogoMarqueeDemo />,
-  "blocks/testimonial-wall": <TestimonialWall columns={1} items={[{ name: "Jamie Park", role: "Designer", quote: "We found what we needed in minutes." }, { name: "Alex Lane", role: "Engineer", quote: "It fits right into our workflow." }]} />,
+  "blocks/testimonial-wall": <TestimonialWallDemo />,
+  "blocks/pricing-plans": <PricingPlansDemo />,
+  "blocks/task-board": <TaskBoardDemo />,
+  "blocks/run-inspector": <RunInspectorDemo />,
   "components/avatar": <AvatarDemo />,
   "components/badge": <BadgeDemo />,
   "components/breadcrumb": <BreadcrumbDemo />,

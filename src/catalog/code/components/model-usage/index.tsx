@@ -50,6 +50,10 @@ export type ModelUsageProps = {
   title?: string;
   /** Names, colors and icons for the task kinds */
   kinds?: Record<string, UsageKind>;
+  /** Override how numbers are shown, e.g. compact revenue values */
+  format?: (value: number, metric: UsageMetric) => string;
+  /** Override the top of the value axis */
+  axisMax?: number;
   className?: string;
 };
 
@@ -162,6 +166,8 @@ export function ModelUsage({
   defaultMetric = "tokens",
   title = "This week",
   kinds = KINDS,
+  format = formatValue,
+  axisMax,
   className,
 }: ModelUsageProps) {
   const [metric, setMetric] = useState<UsageMetric>(defaultMetric);
@@ -179,7 +185,7 @@ export function ModelUsage({
   const totals = list.map((c) => c.models.reduce((n, m) => n + valueOf(m.usage), 0));
   const total = totals.reduce((a, b) => a + b, 0);
   const max = Math.max(...totals, 1);
-  const axisTop = niceMax(max);
+  const axisTop = axisMax ?? niceMax(max);
   const shownRoll = useRoll(total);
   const previousTotal = previous ? valueOf(previous) : 0;
   const change = previousTotal > 0 ? Math.round(((total - previousTotal) / previousTotal) * 100) : 0;
@@ -266,7 +272,7 @@ export function ModelUsage({
         <div className="ui-muc__sum">
           <p className="ui-muc__title">{title}</p>
           <p className="ui-muc__total">
-            <b><span className="ui-muc__roll"><span>{formatValue(shownRoll, metric)}</span></span></b>
+            <b><span className="ui-muc__roll"><span>{format(shownRoll, metric)}</span></span></b>
             {previousTotal > 0 && (
               <span className="ui-muc__change" data-down={change < 0 ? true : undefined}>
                 {change >= 0 ? "+" : "−"}<span className="ui-muc__roll"><span>{Math.abs(change)}%</span></span> {since}
@@ -294,7 +300,7 @@ export function ModelUsage({
       <div className="ui-muc__chart">
         <div className="ui-muc__grid" aria-hidden="true">
           {[1, 0.5, 0].map((share) => (
-            <span key={share} style={{ bottom: `${share * 100}%` }}><i><span className="ui-muc__roll"><span>{formatValue(axisTop * share, metric)}</span></span></i></span>
+            <span key={share} style={{ bottom: `${share * 100}%` }}><i><span className="ui-muc__roll"><span>{format(axisTop * share, metric)}</span></span></i></span>
           ))}
         </div>
         <div
@@ -315,7 +321,7 @@ export function ModelUsage({
                 type="button"
                 className="ui-muc__col"
                 tabIndex={i === barAt ? 0 : -1}
-                aria-label={`${company.name}: ${formatValue(totals[i], metric)}`}
+                aria-label={`${company.name}: ${format(totals[i], metric)}`}
                 data-on={active === i ? true : undefined}
                 data-dim={active !== null && active !== i ? true : undefined}
                 style={{ "--ui-muc-c": color, "--ui-muc-h": `${four((totals[i] / axisTop) * 100)}%`, animationDelay: `${i * 60}ms` } as CSSProperties}
@@ -325,7 +331,7 @@ export function ModelUsage({
                 onBlur={() => setFocus(null)}
                 onClick={() => setClosed(false)}
               >
-                <span className="ui-muc__value"><span className="ui-muc__roll"><span>{formatValue(totals[i], metric)}</span></span></span>
+                <span className="ui-muc__value"><span className="ui-muc__roll"><span>{format(totals[i], metric)}</span></span></span>
                 <span className="ui-muc__stack">
                   {segments.map((v, k) => (
                     <i
@@ -351,7 +357,7 @@ export function ModelUsage({
             <>
               <p className="ui-muc__tip-head">
                 {picked.logo && <span className="ui-muc__tip-logo">{picked.logo}</span>}
-                {picked.name} <b>{formatValue(pickedTotal, metric)}</b>
+                {picked.name} <b>{format(pickedTotal, metric)}</b>
               </p>
               <ul>
                 {picked.models.map((m, k) => {
@@ -361,12 +367,12 @@ export function ModelUsage({
                       <i style={{ "--ui-muc-c": picked.color ?? PALETTE[(active ?? 0) % PALETTE.length], "--ui-muc-s": SHADES[k] ?? 0.12 } as CSSProperties} />
                       <span>{m.name}</span>
                       <em>{four(pickedTotal ? (v / pickedTotal) * 100 : 0)}%</em>
-                      <b>{formatValue(v, metric)}</b>
+                      <b>{format(v, metric)}</b>
                     </li>
                   );
                 })}
               </ul>
-              <p className="ui-muc__tip-total"><span>Total</span><b>{formatValue(pickedTotal, metric)}</b></p>
+              <p className="ui-muc__tip-total"><span>Total</span><b>{format(pickedTotal, metric)}</b></p>
             </>
           )}
         </div>
@@ -392,7 +398,7 @@ export function ModelUsage({
                 <li
                   key={kind}
                   className="ui-muc__task"
-                  title={`${info.label}: ${formatValue(value, metric)}`}
+                  title={`${info.label}: ${format(value, metric)}`}
                   data-none={pct === 0 ? true : undefined}
                   style={{ "--ui-muc-k": info.color } as CSSProperties}
                 >
@@ -400,7 +406,7 @@ export function ModelUsage({
                   <span className="ui-muc__task-name">{info.label}</span>
                   <span className="ui-muc__task-bar" aria-hidden="true"><i style={{ width: `${four(pct)}%` }} /></span>
                   <span className="ui-muc__task-pct"><span className="ui-muc__roll"><span>{Math.round(pct)}%</span></span></span>
-                  <span className="ui-muc__sr">{formatValue(value, metric)}</span>
+                  <span className="ui-muc__sr">{format(value, metric)}</span>
                 </li>
               );
             })}

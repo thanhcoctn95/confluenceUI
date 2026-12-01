@@ -23,6 +23,11 @@ export type CatalogItem = {
 };
 
 const demoDescriptions: Record<string, string> = {
+  "blocks/run-inspector": "Inspect a live agent run, its costs, timings, calls and errors.",
+  "blocks/task-board": "A Kanban board with search, labels, drag and drop, and editable task details.",
+  "blocks/pricing-plans": "Compare plans, switch billing periods and expand the details for each tier.",
+  "blocks/mission-control": "A shared view of agent activity, hierarchy and work that needs your attention.",
+  "blocks/mission-timeline": "A live timeline of agent activity, recent events and work that needs your attention.",
   "components/avatar": "A release card with every avatar in one place – pictures and status dots, soft initials, an agent's twinkling pixel mark, a workspace square and a group ending in +N.",
   "components/checkbox": "A real checkbox with a label and a second line, a some-of-them state for Select all, an error and a card row – the check draws itself.",
   "components/code-block": "Code to read and copy – a header with the file name or language and a copy button, line numbers, highlighted lines, long lines that scroll inside and a small built-in colorizer.",

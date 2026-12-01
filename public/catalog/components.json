@@ -2575,7 +2575,12 @@
     "section": "blocks",
     "codePath": "/catalog/code/blocks/pricing-plans/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "sourceFiles": [
+      "/catalog/code/blocks/pricing-plans/index.css",
+      "/catalog/code/blocks/pricing-plans/demo.tsx",
+      "/catalog/code/blocks/pricing-plans/demo.css"
+    ]
   },
   {
     "id": "task-board",
@@ -2583,7 +2588,13 @@
     "section": "blocks",
     "codePath": "/catalog/code/blocks/task-board/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "sourceFiles": [
+      "/catalog/code/blocks/task-board/index.css",
+      "/catalog/code/blocks/task-board/dialog.css",
+      "/catalog/code/blocks/task-board/demo.tsx",
+      "/catalog/code/blocks/task-board/demo.css"
+    ]
   },
   {
     "id": "testimonial-wall",
@@ -2634,7 +2645,13 @@
     "section": "blocks",
     "codePath": "/catalog/code/blocks/run-inspector/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "sourceFiles": [
+      "/catalog/code/blocks/run-inspector/index.css",
+      "/catalog/code/blocks/run-inspector/demo.tsx",
+      "/catalog/code/components/agent-tree/index.tsx",
+      "/catalog/code/components/agent-tree/index.css"
+    ]
   },
   {
     "id": "revenue-chat",
@@ -2642,7 +2659,14 @@
     "section": "blocks",
     "codePath": "/catalog/code/blocks/revenue-chat/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "pending",
+    "stylePath": "/catalog/code/blocks/revenue-chat/index.css",
+    "description": "A chat that answers with charts, on its own – KPI cards, a trend against last year, a split by region or a forecast; drag across a line or click a bar to ask about just that part",
+    "sourceFiles": [
+      "/catalog/code/blocks/revenue-chat/index.css",
+      "/catalog/code/blocks/revenue-chat/demo.tsx",
+      "/catalog/code/blocks/revenue-chat/demo.css"
+    ]
   },
   {
     "id": "agent-gallery",
@@ -2661,7 +2685,12 @@
     "section": "blocks",
     "codePath": "/catalog/code/blocks/mission-control/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "sourceFiles": [
+      "/catalog/code/blocks/mission-control/index.css",
+      "/catalog/code/blocks/mission-control/demo.tsx",
+      "/catalog/code/blocks/mission-control/demo.css"
+    ]
   },
   {
     "id": "mission-timeline",
@@ -2669,7 +2698,12 @@
     "section": "blocks",
     "codePath": "/catalog/code/blocks/mission-timeline/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "sourceFiles": [
+      "/catalog/code/blocks/mission-timeline/index.css",
+      "/catalog/code/blocks/mission-timeline/demo.tsx",
+      "/catalog/code/blocks/mission-timeline/demo.css"
+    ]
   },
   {
     "id": "live-session",

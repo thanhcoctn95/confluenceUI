@@ -71,6 +71,22 @@ export function CatalogShell({ children }: { children: ReactNode }) {
     };
   }, [pathname]);
 
+  useEffect(() => {
+    const container = scroll.current;
+    const active = container?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!container || !active || term) return;
+
+    const group = active.closest("details");
+    if (group) group.open = true;
+    if (!container.getClientRects().length) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    if (activeRect.top < containerRect.top || activeRect.bottom > containerRect.bottom) {
+      container.scrollTop += activeRect.top - containerRect.top - (container.clientHeight - activeRect.height) / 2;
+    }
+  }, [pathname, term, mobile, desktop, view]);
+
   function closeMenu() {
     if (!mobile) return;
     flushSync(() => setMobile(false));
