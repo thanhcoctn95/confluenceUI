@@ -127,6 +127,9 @@ export function ReasoningSummary({
   const starts = useRef(new Map<string, number>());
   const counting = steps.filter((s) => s.running && typeof s.ms !== "number").map((s) => s.id).join("\n");
   useEffect(() => {
+    // Forget steps that stopped counting, so an id that runs again starts from 0.
+    const live = new Set(counting ? counting.split("\n") : []);
+    for (const id of starts.current.keys()) if (!live.has(id)) starts.current.delete(id);
     if (!counting) return;
     let frame = 0;
     const tick = () => {
@@ -318,7 +321,7 @@ export function ReasoningSummary({
                   {m.role && <span className="ui-rsc__role" dir="auto" title={m.role}><span className={busy ? "ui-rsc__live" : undefined}>{m.role}</span></span>}
                   <b className="ui-rsc__mtime">{time}</b>
                 </button>
-                <div className="ui-rsc__more" id={`${uid}-${m.id}`} data-open={flag(isOpen)}>
+                <div className="ui-rsc__more" id={`${uid}-${m.id}`} data-open={flag(isOpen)} inert={!isOpen}>
                   <div className="ui-rsc__more-in">
                     {isOpen && (
                       <div className="ui-rsc__md">
@@ -358,7 +361,7 @@ export function ReasoningSummary({
         </button>
       </div>
 
-      <div className="ui-rsc__more" id={stepsId} data-open={flag(panel === "steps")}>
+      <div className="ui-rsc__more" id={stepsId} data-open={flag(panel === "steps")} inert={panel !== "steps"}>
         <div className="ui-rsc__more-in">
           <ol className="ui-rsc__steps" aria-label="Steps">
             {steps.map((s) => {
@@ -378,7 +381,7 @@ export function ReasoningSummary({
         </div>
       </div>
 
-      <div className="ui-rsc__more" id={sourcesId} data-open={flag(panel === "sources")}>
+      <div className="ui-rsc__more" id={sourcesId} data-open={flag(panel === "sources")} inert={panel !== "sources"}>
         <div className="ui-rsc__more-in">
           <ul className="ui-rsc__steps" aria-label="Sources">
             {sources.map((s) => (

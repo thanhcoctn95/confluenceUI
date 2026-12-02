@@ -124,7 +124,13 @@ function blocksOf(text: string, start: number) {
 
 /** How many of the newest words come in with the blur. */
 const FRESH = 48;
-const duration = (ms: number) => (ms >= 60000 ? `${Math.floor(ms / 60000)}m ${Math.round((ms % 60000) / 1000)}s` : `${(ms / 1000).toFixed(+(ms < 10000))}s`);
+const duration = (ms: number) => {
+  // Round once, then split, so 119.6 s reads "2m 0s" and never "1m 60s".
+  const tenths = Math.round(ms / 100) / 10;
+  if (tenths < 10) return `${tenths.toFixed(1)}s`;
+  const total = Math.round(ms / 1000);
+  return total < 60 ? `${total}s` : `${Math.floor(total / 60)}m ${total % 60}s`;
+};
 const tokens = (count: number) =>
   `${new Intl.NumberFormat("en-US", { notation: count >= 10000 ? "compact" : "standard", maximumFractionDigits: 1 }).format(count)} tokens`;
 
@@ -219,11 +225,13 @@ export function ResponseStream({
   }, [status]);
 
   const [copied, setCopied] = useState(false);
-  const copy = () => {
+  const copy = async () => {
+    // Only report a copy that happened: no clipboard API (plain http) or a denied permission shows nothing.
+    if (!navigator.clipboard) return;
     try {
-      void navigator.clipboard?.writeText(shown);
+      await navigator.clipboard.writeText(shown);
     } catch {
-      /* clipboard unavailable */
+      return;
     }
     onCopy?.(shown);
     setCopied(true);
@@ -374,7 +382,7 @@ export function ResponseStream({
               aria-label={copied ? "Copied" : "Copy answer"}
               title={copied ? "Copied" : "Copy"}
               data-done={copied || undefined}
-              onClick={copy}>
+              onClick={() => void copy()}>
               <Icon d={copied ? P.check : P.copy} />
             </button>
             {onRegenerate && (

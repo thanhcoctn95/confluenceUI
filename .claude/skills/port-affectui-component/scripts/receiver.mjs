@@ -4,20 +4,31 @@
 //                          skill's scripts/<file>.js. So instead of pasting a long script into evaluate, run
 //                          async () => (0, eval)(await (await fetch("http://127.0.0.1:3999/rating-measure.js")).text())()
 // Run it in the background: `node .claude/skills/port-affectui-component/scripts/receiver.mjs`
-// It sends CORS and Private Network Access headers so an https page (affectui.com) may talk to it.
+// Only the upstream site and the local catalog may talk to it (CORS + Private Network Access for those origins
+// only), and its folder is private to the current user, so other pages or users can't plant results or scripts.
 import { createServer } from "node:http";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const dir = "/tmp/affect-compare";
 const scripts = dirname(fileURLToPath(import.meta.url));
-mkdirSync(dir, { recursive: true });
+mkdirSync(dir, { recursive: true, mode: 0o700 });
+const owner = statSync(dir);
+if (owner.uid !== process.getuid()) throw new Error(`${dir} belongs to another user; remove it and retry`);
+chmodSync(dir, 0o700);
+const allowed = (origin) =>
+  !origin || /^https:\/\/(www\.)?affectui\.com$/.test(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
 
 createServer((req, res) => {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Headers", "content-type");
-  res.setHeader("Access-Control-Allow-Private-Network", "true");
+  const origin = req.headers.origin;
+  if (!allowed(origin)) { res.statusCode = 403; return res.end("origin not allowed"); }
+  if (origin) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Headers", "content-type");
+    res.setHeader("Access-Control-Allow-Private-Network", "true");
+  }
   if (req.method === "OPTIONS") return res.end();
   const url = new URL(req.url, "http://x");
   if (req.method === "GET") {
@@ -32,7 +43,7 @@ createServer((req, res) => {
   req.on("data", (chunk) => (body += chunk));
   req.on("end", () => {
     const name = (url.searchParams.get("name") ?? "out").replace(/[^a-z0-9-]/gi, "");
-    writeFileSync(`${dir}/${name}.json`, body);
+    writeFileSync(`${dir}/${name}.json`, body, { mode: 0o600 });
     console.log(`saved ${dir}/${name}.json (${body.length} bytes)`);
     res.end("ok");
   });

@@ -66,8 +66,9 @@ Run each script on a **fresh load** of both the upstream and the local page with
 2. **Behave** — `scripts/behavior.js` (edit `ROOT`, `TOGGLE`, `INNER`, `POPOVER`, `FOCUS_PARTS`, `observe`): touch vs mouse, Escape order and where focus lands, focus vs `:focus-visible`, outside mouse/touch, touch inside, and every element's box at a narrow width. Compare with `node scripts/compare.mjs behavior <TAG>`.
 3. **Play** — `scripts/watch.js` again on both, compare with `node scripts/compare.mjs watch <TAG>`: same rhythm, same reaction to being touched. It warns when a real pointer contaminated the run.
 4. Fix, reload, re-run until every check matches or each remaining line is explained (DPR drift ≤ 0.15px, a phase offset because one tab was opened earlier).
-5. **Screenshot** both in one state and look at them yourself.
-6. **Clean up**: kill the receiver if you started it, delete your `<TAG>-*.json` files, close the tabs you opened (leave the user's tabs alone), leave the dev server running.
+5. **Review the code** for the bug classes listed at the end of `references/gotchas.md` (or run a code review): measuring proves the demo states match, not that untouched paths work.
+6. **Screenshot** both in one state and look at them yourself (background tabs may not paint; say so if you couldn't).
+7. **Clean up**: kill the receiver if you started it, delete your `<TAG>-*.json` files, close the tabs you opened (leave the user's tabs alone), leave the dev server running.
 
 ## Reporting back
 

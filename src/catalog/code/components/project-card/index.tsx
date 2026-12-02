@@ -117,13 +117,14 @@ export function ProjectCard({
   const hotTask = list.find((t) => t.id === hot);
   const paths = segments(list.length);
 
-  // Leave and enter can arrive in one batch (pointer moving between parts); compare against the latest
-  // requested value, not the value this render saw.
-  const latestOpen = useRef(isOpen);
-  useEffect(() => { latestOpen.current = isOpen; }, [isOpen]);
+  // Leave and enter can arrive in one batch (pointer moving between parts), so within a task compare against
+  // the value just requested, not the one this render saw. The request expires after the task: if a controlled
+  // parent refused it, `open` never changed and the next request must go through again.
+  const pendingOpen = useRef<boolean | null>(null);
   const setOpen = (next: boolean) => {
-    if (next === latestOpen.current) return;
-    latestOpen.current = next;
+    if (next === (pendingOpen.current ?? isOpen)) return;
+    pendingOpen.current = next;
+    window.setTimeout(() => { pendingOpen.current = null; }, 0);
     if (open === undefined) setOwnOpen(next);
     if (!next) { setPicking(false); setHot(null); setHoverMember(null); }
     onOpenChange?.(next);

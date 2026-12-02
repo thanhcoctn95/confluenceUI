@@ -78,3 +78,15 @@ These were all found by measuring, not by looking:
 ## Catalog wiring
 - `scripts/smoke-ui.sh` asserts: free items have `stylePath` = `index.css` containing `@apply`, and a preview entry in `catalog-examples.tsx`; pro items with no `sourceFiles` must have empty source.
 - `CatalogDetail` only shows the light/dark preview switch for a hard-coded list of items; that's page chrome, not part of the port.
+
+## Bugs that measuring can't see (found by code review after ten "1:1" ports)
+Measurements only cover the states the demo reaches. A review of the ported code still found these — check for the same classes before calling a port done; fix them even if upstream has them, as long as the demo states stay identical, and say so:
+- Time formatting that floors minutes but rounds seconds separately ("1m 60s"). Round once, then split.
+- Index `- 1` on an empty/zero position producing `NaN` that flows into SVG paths (nothing renders).
+- Controlled number inputs that coerce `""` to the minimum on every keystroke, so a field can't be cleared and retyped. Keep a string draft; commit valid values.
+- Clamping with `min > max` silently returning `max` (a run moved into the past).
+- "Copied" shown and `onCopy` fired when the clipboard write failed or `navigator.clipboard` is missing; un-awaited promises inside try/catch.
+- Normalising one side of a comparison only (file paths vs agent paths).
+- Dedupe refs that never resync when a controlled parent refuses a change.
+- Collapsed panels clipped with `0fr` + `overflow: hidden` but still focusable — add `inert`.
+- Ref maps keyed by id never pruned, so a reused id resumes an old timer.

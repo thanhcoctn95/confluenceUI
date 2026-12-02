@@ -156,9 +156,10 @@ export function RepoMap({ files, agents, title = "Repository", branch, depth = 2
     });
   }
 
-  const crew = (Array.isArray(agents) ? agents : []).filter(
-    (agent, i, all) => agent && typeof agent.id === "string" && agent.id && all.findIndex((a) => a?.id === agent.id) === i,
-  );
+  const crew = (Array.isArray(agents) ? agents : [])
+    .filter((agent, i, all) => agent && typeof agent.id === "string" && agent.id && all.findIndex((a) => a?.id === agent.id) === i)
+    // Same normalisation as file paths, so "/src/app.ts" finds the tile stored as "src/app.ts".
+    .map((agent) => (typeof agent.file === "string" ? { ...agent, file: segments(agent.file).join("/") || agent.file.trim() } : agent));
   const colors = new Map(crew.map((agent, i) => [agent.id, agent.color ?? (crew.length === 1 ? SOLO : PALETTE[i % PALETTE.length])]));
   const nameOf = (id: string) => {
     const agent = crew.find((a) => a.id === id);

@@ -153,6 +153,29 @@ const markBits = (id: string) => {
   return [1, 0, 1, 0, 1, 0, 1, 0, 1];
 };
 
+/**
+ * A number input that can be cleared and retyped: the text lives in a draft while editing and only valid
+ * values (≥ min) are committed, so emptying "40" to type "60" doesn't snap to the minimum on the way.
+ */
+function NumberField({ value, min, step, onCommit }: { value: number; min: number; step: number; onCommit: (value: number) => void }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <input
+      type="number"
+      min={min}
+      step={step}
+      value={draft ?? value}
+      onChange={(event) => {
+        const text = event.target.value;
+        setDraft(text);
+        const n = Number(text);
+        if (text.trim() !== "" && Number.isFinite(n) && n >= min) onCommit(n);
+      }}
+      onBlur={() => setDraft(null)}
+    />
+  );
+}
+
 function Mark({ id }: { id: string }) {
   return (
     <span className="ui-rlpc__mark" aria-hidden="true">
@@ -487,7 +510,8 @@ export function RateLimitPlanner({
   const drawn = shown.total.length === samples ? shown : zeros(samples);
   const points = (values: Float32Array, last = samples - 1) => Array.from(values.subarray(0, last + 1), (v, i): [number, number] => [xOf(i), yOf(v)]);
   const nowSample = nowAt === null ? -1 : sampleOf(nowAt);
-  const actualNow = measured && nowAt !== null && measured.length ? measured[Math.min(nowAt, measured.length) - 1] / cap : null;
+  // No measured minute yet when now sits exactly at the start of the window.
+  const actualNow = measured && nowAt !== null && nowAt > 0 && measured.length ? measured[Math.min(nowAt, measured.length) - 1] / cap : null;
   // Ahead of now the plan starts from the measured value and blends back into the model.
   const planned = (() => {
     if (actualNow === null || nowSample < 0) return drawn.total;
@@ -532,7 +556,10 @@ export function RateLimitPlanner({
     return r ? ((clientX - r.left) / r.width) * DAY : 0;
   };
   const moveTo = (id: string, m: number) => {
-    const at = (clamp(Math.round(m / STEP) * STEP, nowAt === null ? 0 : Math.ceil(nowAt / STEP) * STEP, 1380) + start) % DAY;
+    const earliest = nowAt === null ? 0 : Math.ceil(nowAt / STEP) * STEP;
+    // Past the last slot of the day there is nowhere left to move to; never put a run in the past.
+    if (earliest > 1380) return;
+    const at = (clamp(Math.round(m / STEP) * STEP, earliest, 1380) + start) % DAY;
     const run = all.find((r) => r.id === id);
     if (run && run.at !== at) commit(all.map((r) => (r.id === id ? { ...r, at } : r)));
   };
@@ -885,39 +912,21 @@ export function RateLimitPlanner({
                       <label className="ui-rlpc__field">
                         <span>Peak</span>
                         <span className="ui-rlpc__input-unit">
-                          <input
-                            type="number"
-                            min={1}
-                            step={1}
-                            value={Math.round(run.peak / 1e3)}
-                            onChange={(event) => patch(run.id, { peak: Math.max(1, Number(event.target.value) || 1) * 1e3 })}
-                          />
+                          <NumberField min={1} step={1} value={Math.round(run.peak / 1e3)} onCommit={(n) => patch(run.id, { peak: n * 1e3 })} />
                           <i>k / min</i>
                         </span>
                       </label>
                       <label className="ui-rlpc__field">
                         <span>Climbs for</span>
                         <span className="ui-rlpc__input-unit">
-                          <input
-                            type="number"
-                            min={1}
-                            step={5}
-                            value={run.rise ?? 30}
-                            onChange={(event) => patch(run.id, { rise: Math.max(1, Number(event.target.value) || 1) })}
-                          />
+                          <NumberField min={1} step={5} value={run.rise ?? 30} onCommit={(n) => patch(run.id, { rise: n })} />
                           <i>min</i>
                         </span>
                       </label>
                       <label className="ui-rlpc__field">
                         <span>Halves every</span>
                         <span className="ui-rlpc__input-unit">
-                          <input
-                            type="number"
-                            min={5}
-                            step={5}
-                            value={run.halfLife ?? 45}
-                            onChange={(event) => patch(run.id, { halfLife: Math.max(5, Number(event.target.value) || 5) })}
-                          />
+                          <NumberField min={5} step={5} value={run.halfLife ?? 45} onCommit={(n) => patch(run.id, { halfLife: n })} />
                           <i>min</i>
                         </span>
                       </label>

@@ -419,10 +419,12 @@ export function PromptLibrary({
     else if (ready) applyPrompt();
   };
   const copy = async () => {
+    // Only report a copy that happened: no clipboard API (plain http) or a denied permission shows nothing.
+    if (!navigator.clipboard) return;
     try {
-      await navigator.clipboard?.writeText(prompt);
+      await navigator.clipboard.writeText(prompt);
     } catch {
-      /* clipboard unavailable */
+      return;
     }
     onCopy?.(prompt);
     setNotice({ id: ++notices.current, kind: "copied" });
@@ -524,7 +526,7 @@ export function PromptLibrary({
           <span className="ui-plic__caption">
             <Swap id={captionId} tone={captionTone}>{caption}</Swap>
           </span>
-          <button type="button" className="ui-plic__copy" onClick={copy} aria-label="Copy prompt" disabled={!template}>
+          <button type="button" className="ui-plic__copy" onClick={() => void copy()} aria-label="Copy prompt" disabled={!template}>
             <span key={notice?.kind === "copied" ? "done" : "copy"} className="ui-plic__copy-icon" data-done={flag(notice?.kind === "copied")}>
               {notice?.kind === "copied" ? <CheckIcon /> : <CopyIcon />}
             </span>
