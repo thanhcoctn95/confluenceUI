@@ -1,16 +1,25 @@
+import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
-import { readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
-import { sections, type ItemStatus } from "../../../catalog";
+import { catalog, sections, type ItemStatus } from "../../../catalog";
+import { catalogDev } from "../../../catalog-mode";
+import { catalogStatusTag, readStatusOverrides, writeStatusOverride } from "../../../status-overrides";
 
-const manifestPath = path.join(process.cwd(), "public", "catalog", "components.json");
-const statuses: ItemStatus[] = ["ready", "done", "waiting"];
+const statuses: ItemStatus[] = ["waiting", "pending", "ready", "done"];
 const sectionIds = new Set<string>(sections.map((section) => section.id));
 
-type ManifestEntry = { section: string; id: string; name: string; status?: ItemStatus };
+export async function GET() {
+  if (!catalogDev) {
+    return NextResponse.json({ error: "Not found." }, { status: 404 });
+  }
+  try {
+    return NextResponse.json({ overrides: await readStatusOverrides() });
+  } catch {
+    return NextResponse.json({ error: "Could not read status overrides." }, { status: 500 });
+  }
+}
 
 export async function POST(request: Request) {
-  if (process.env.NODE_ENV === "production") {
+  if (!catalogDev) {
     return NextResponse.json({ error: "Status edits are only available in development." }, { status: 403 });
   }
 
@@ -23,32 +32,25 @@ export async function POST(request: Request) {
 
   const { key, status } = (body ?? {}) as { key?: unknown; status?: unknown };
   if (typeof key !== "string" || typeof status !== "string" || !statuses.includes(status as ItemStatus)) {
-    return NextResponse.json({ error: "Expected a key and one of ready, done, waiting." }, { status: 400 });
+    return NextResponse.json({ error: "Expected a key and one of waiting, pending, ready, done." }, { status: 400 });
   }
 
-  const [section, id] = key.split("/");
-  if (!sectionIds.has(section) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id ?? "")) {
+  const [section, id, extra] = key.split("/");
+  if (extra !== undefined || !sectionIds.has(section) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id ?? "")) {
     return NextResponse.json({ error: "Invalid item key." }, { status: 400 });
   }
 
-  let entries: ManifestEntry[];
-  try {
-    entries = JSON.parse(await readFile(manifestPath, "utf8")) as ManifestEntry[];
-  } catch {
-    return NextResponse.json({ error: "Could not read components.json." }, { status: 500 });
-  }
-
-  const entry = entries.find((item) => item.section === section && item.id === id);
-  if (!entry) {
+  const item = catalog.find((entry) => entry.section === section && entry.id === id);
+  if (!item) {
     return NextResponse.json({ error: "Item not found." }, { status: 404 });
   }
 
-  entry.status = status as ItemStatus;
   try {
-    await writeFile(manifestPath, `${JSON.stringify(entries, null, 2)}\n`, "utf8");
+    await writeStatusOverride(key, status as ItemStatus);
   } catch {
-    return NextResponse.json({ error: "Could not write components.json." }, { status: 500 });
+    return NextResponse.json({ error: "Could not write status overrides." }, { status: 500 });
   }
 
-  return NextResponse.json({ ok: true, key, status, name: entry.name });
+  revalidateTag(catalogStatusTag, { expire: 0 });
+  return NextResponse.json({ ok: true, key, status, name: item.name });
 }

@@ -15,19 +15,19 @@ function itemsFor(section: CatalogSection) {
 
 function ItemCard({ item }: { item: CatalogItem }) {
   return (
-    <Link href={`/${itemKey(item)}`} className="group block rounded-[14px] border border-line bg-surface p-2.5 motion-safe:transition-colors hover:border-muted focus-visible:outline-2 focus-visible:outline-accent">
+    <div className="group block rounded-[14px] border border-line bg-surface p-2.5 motion-safe:transition-colors hover:border-muted">
       <div className="relative">
         <CatalogPreview item={item} thumbnail />
         <span className={`absolute top-2 right-2 rounded-full px-2 py-0.5 text-[10px] font-medium ${item.access === "free" ? "bg-surface text-muted" : "bg-accent/15 text-accent"}`}>
-          {item.access === "free" ? "Free" : "Pro"}
+          {item.access === "free" ? "Free" : "Sponsor"}
         </span>
       </div>
       <div className="flex items-center justify-between gap-2 px-1 pt-3">
-        <h3 className="truncate text-[13px] font-medium">{item.name}</h3>
+        <h3 className="truncate text-[13px] font-medium"><Link href={`/${itemKey(item)}`} className="rounded hover:text-accent focus-visible:outline-2 focus-visible:outline-accent">{item.name}</Link></h3>
         <Icon name="diagonal" className="size-3.5 shrink-0 text-muted motion-safe:transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </div>
       <p className="line-clamp-2 px-1 pb-1 pt-0.5 text-xs leading-5 text-muted">{item.description ?? "A ready-to-copy piece for your AI product."}</p>
-    </Link>
+    </div>
   );
 }
 
@@ -48,7 +48,7 @@ export function HomeShowcase() {
       </div>
       <div className="mt-10 text-center">
         <Link href="/components" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-raised px-4 text-[13px] font-medium hover:bg-line focus-visible:outline-2 focus-visible:outline-accent">
-          Explore all {catalog.length} components <Icon name="arrow" className="size-4" />
+          Explore all components <Icon name="arrow" className="size-4" />
         </Link>
       </div>
     </>

@@ -1,0 +1,95 @@
+/* Affect UI styling, MIT. Import after Tailwind CSS v4. See /catalog/AFFECTUI-LICENSE.txt. */
+.ui-vsnc {
+  --ui-vsnc-card: var(--aui-surface, #ffffff);
+  --ui-vsnc-ink: var(--aui-ink, rgba(0, 0, 0, 0.88));
+  --ui-vsnc-text: var(--aui-muted, rgba(0, 0, 0, 0.61));
+  --ui-vsnc-muted: var(--aui-muted, rgba(0, 0, 0, 0.45));
+  --ui-vsnc-line: var(--aui-border, rgba(0, 0, 0, 0.08));
+  --ui-vsnc-fill: var(--aui-subtle, rgba(0, 0, 0, 0.045));
+  --ui-vsnc-blue: var(--aui-blue, #0060e0);
+  --ui-vsnc-green: var(--aui-green, #1e8a4f);
+  --ui-vsnc-red: var(--aui-red, #e5484d);
+  --ui-vsnc-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.07), 0 1px 3px -2px rgba(0, 0, 0, 0.16);
+  --ui-vsnc-focus: var(--aui-focus, rgba(0, 96, 226, 0.7));
+  --ui-vsnc-ease: var(--aui-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --ui-vsnc-font: var(--aui-font, "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  font-family: var(--ui-vsnc-font);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ui-vsnc-text);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.ui-vsnc *, .ui-vsnc *::before, .ui-vsnc *::after { box-sizing: border-box; }
+.ui-vsnc h3, .ui-vsnc p { margin: 0; }
+.ui-vsnc button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.ui-vsnc button:focus-visible { outline: 2px solid var(--ui-vsnc-focus); outline-offset: 2px; }
+.ui-vsnc__card { overflow: hidden; border-radius: 12px; background: var(--ui-vsnc-card); box-shadow: var(--ui-vsnc-shadow); }
+.ui-vsnc__head { display: flex; align-items: center; gap: 6px; padding: 11px 13px; border-bottom: 0.5px solid var(--ui-vsnc-line); }
+.ui-vsnc__mark { display: grid; grid-template-columns: repeat(3, 2.5px); grid-auto-rows: 2.5px; gap: 1px; flex: none; color: var(--ui-vsnc-blue); }
+.ui-vsnc__mark i { border-radius: 0.5px; background: currentColor; opacity: 0; }
+.ui-vsnc__mark i[data-on] { opacity: 1; }
+.ui-vsnc__mark[data-working] i { animation: ui-vsnc-twinkle 1.2s ease-in-out infinite both; animation-delay: var(--ui-vsnc-delay); }
+.ui-vsnc__who { display: grid; min-width: 0; }
+.ui-vsnc__who b { font-size: 12px; font-weight: 500; color: var(--ui-vsnc-ink); }
+.ui-vsnc__who em { font-style: normal; font-size: 9px; color: var(--ui-vsnc-muted); }
+.ui-vsnc__turn { margin-left: auto; font-size: 9px; color: var(--ui-vsnc-muted); }
+.ui-vsnc__status { padding: 1px 7px; border-radius: 999px; background: rgba(30, 138, 79, 0.1); color: var(--ui-vsnc-green); font-size: 9px; text-transform: capitalize; }
+.ui-vsnc__menu-wrap { position: relative; }
+.ui-vsnc__settings { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; color: var(--ui-vsnc-muted); }
+.ui-vsnc__menu { position: absolute; top: calc(100% + 5px); right: 0; z-index: 6; display: grid; gap: 4px; min-width: 150px; padding: 6px; border-radius: 8px; background: var(--aui-overlay, var(--ui-vsnc-card)); box-shadow: var(--ui-vsnc-shadow); animation: ui-vsnc-pop 180ms var(--ui-vsnc-ease) both; }
+.ui-vsnc__menu p { padding: 2px 5px; font-size: 8px; letter-spacing: 0.06em; color: var(--ui-vsnc-muted); }
+.ui-vsnc__menu button { display: flex; align-items: center; gap: 5px; width: 100%; height: 24px; padding: 0 6px; border-radius: 5px; font-size: 10px; text-align: left; color: var(--ui-vsnc-text); }
+.ui-vsnc__menu button:hover, .ui-vsnc__menu button[data-on] { background: var(--ui-vsnc-fill); color: var(--ui-vsnc-ink); }
+.ui-vsnc__menu button span { margin-left: auto; color: var(--ui-vsnc-blue); }
+.ui-vsnc__transcript { display: grid; gap: 5px; padding: 12px 13px 6px; }
+.ui-vsnc__transcript p { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 11px; }
+.ui-vsnc__transcript p[data-faint] { opacity: 0.55; }
+.ui-vsnc__transcript i { display: grid; flex: none; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--ui-vsnc-fill); font-style: normal; font-size: 9px; }
+.ui-vsnc__mini-mark { width: 7px; height: 7px; border-radius: 2px; background: var(--ui-vsnc-blue); }
+.ui-vsnc__transcript b { flex: none; font-weight: 500; color: var(--ui-vsnc-ink); }
+.ui-vsnc__transcript span { min-width: 0; overflow: hidden; color: var(--ui-vsnc-text); white-space: nowrap; text-overflow: ellipsis; }
+.ui-vsnc__lanes { display: grid; gap: 6px; padding: 10px 13px; }
+.ui-vsnc__lane { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: center; gap: 8px; }
+.ui-vsnc__lane > span { overflow: hidden; font-size: 9px; color: var(--ui-vsnc-muted); white-space: nowrap; text-overflow: ellipsis; }
+.ui-vsnc__wave { display: flex; align-items: center; gap: 2px; height: 28px; padding: 0 6px; border-radius: 6px; background: var(--ui-vsnc-fill); overflow: hidden; }
+.ui-vsnc__wave i { flex: 1; height: 20%; min-width: 1px; border-radius: 1px; background: var(--ui-vsnc-muted); opacity: 0.7; }
+.ui-vsnc__wave[data-side="agent"] i { background: var(--ui-vsnc-blue); }
+.ui-vsnc__wave[data-side="agent"] i:nth-child(3n) { opacity: 0.45; }
+.ui-vsnc__latency { display: grid; grid-template-columns: auto auto; align-items: center; gap: 4px 8px; padding: 10px 13px; border-top: 0.5px solid var(--ui-vsnc-line); }
+.ui-vsnc__big { display: flex; align-items: baseline; gap: 4px; }
+.ui-vsnc__big b { font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: -0.025em; color: var(--ui-vsnc-ink); }
+.ui-vsnc__big span { font-size: 11px; color: var(--ui-vsnc-muted); }
+.ui-vsnc__big em { font-style: normal; font-size: 9px; color: var(--ui-vsnc-muted); }
+.ui-vsnc__under { justify-self: end; padding: 2px 7px; border-radius: 999px; background: rgba(30, 138, 79, 0.1); color: var(--ui-vsnc-green); font-size: 10px; }
+.ui-vsnc__under[data-over] { background: rgba(229, 72, 77, 0.1); color: var(--ui-vsnc-red); }
+.ui-vsnc__parts { grid-column: 1 / -1; display: flex; gap: 3px; margin-top: 6px; }
+.ui-vsnc__parts button { position: relative; display: grid; gap: 1px; flex: 1; min-width: 0; padding: 4px 5px; border-radius: 5px; background: var(--ui-vsnc-fill); text-align: left; }
+.ui-vsnc__parts button[data-on] { box-shadow: inset 0 0 0 1px var(--ui-vsnc-blue); }
+.ui-vsnc__parts button > span { height: 2px; border-radius: 999px; background: var(--ui-vsnc-blue); }
+.ui-vsnc__parts b { overflow: hidden; font-size: 9px; font-weight: 500; color: var(--ui-vsnc-text); white-space: nowrap; text-overflow: ellipsis; }
+.ui-vsnc__parts em { font-style: normal; font-size: 8px; color: var(--ui-vsnc-muted); }
+.ui-vsnc__foot { display: flex; align-items: center; gap: 8px; padding: 9px 13px; border-top: 0.5px solid var(--ui-vsnc-line); font-size: 9px; color: var(--ui-vsnc-muted); }
+.ui-vsnc__pause { margin-left: auto; height: 24px; padding: 0 10px; border-radius: 999px; box-shadow: inset 0 0 0 0.5px var(--ui-vsnc-line); color: var(--ui-vsnc-text); font-size: 10px; }
+.ui-vsnc__barge { height: 24px; padding: 0 10px; border-radius: 999px; background: var(--ui-vsnc-ink); color: var(--ui-vsnc-card); font-size: 10px; }
+.ui-vsnc__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes ui-vsnc-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes ui-vsnc-pop { from { opacity: 0; translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .ui-vsnc__mark i, .ui-vsnc__menu { animation: none; } }
+:where(.dark, [data-theme="dark"]) .ui-vsnc {
+  --ui-vsnc-card: var(--aui-surface, #1c1c1e);
+  --ui-vsnc-ink: var(--aui-ink, rgba(255, 255, 255, 0.9));
+  --ui-vsnc-text: var(--aui-muted, rgba(255, 255, 255, 0.62));
+  --ui-vsnc-muted: var(--aui-muted, rgba(255, 255, 255, 0.45));
+  --ui-vsnc-line: var(--aui-border, rgba(255, 255, 255, 0.08));
+  --ui-vsnc-fill: var(--aui-subtle, rgba(255, 255, 255, 0.07));
+  --ui-vsnc-blue: #4fb0fe;
+  --ui-vsnc-green: #5fc88a;
+  --ui-vsnc-red: #ff6369;
+  --ui-vsnc-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}

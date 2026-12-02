@@ -1,37 +1,203 @@
+/* Adapted from Affect UI (components/toaster-clean.tsx), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
 "use client";
-import { useState } from "react";
 
-type Toast = { id: number; title: string; text: string; kind: "success" | "promise" | "info"; pending?: boolean };
+import { useEffect, useSyncExternalStore, useState, type CSSProperties, type ReactNode } from "react";
+import "./index.css";
 
-export function Toaster() {
-  const [toasts, setToasts] = useState<Toast[]>([
-    { id: 0, title: "Run complete", text: "Weekly report is ready.", kind: "success" },
-    { id: 1, title: "Syncing workspace", text: "12 files in progress", kind: "promise", pending: true },
-  ]);
-  const [next, setNext] = useState(2);
-  const add = (kind: Toast["kind"]) => {
-    const id = next;
-    setNext(id + 1);
-    setToasts((list) => [...list, { id, title: kind === "info" ? "Agent needs you" : kind === "success" ? "Saved" : "Working…", text: kind === "info" ? "Approve the tool call to continue." : "The change was applied.", kind, pending: kind === "promise" }]);
-    if (kind === "promise") setTimeout(() => setToasts((list) => list.map((t) => t.id === id ? { ...t, pending: false, title: "Done", text: "Finished in 1.2s" } : t)), 1200);
+/*
+ * Toaster – calm toasts from anywhere. A labelled region holds a stack that fans out on hover, promise
+ * toasts morph from spinner to check, and a timer bar drains along the bottom of each toast.
+ */
+
+export type ToastId = string | number;
+export type ToastOptions = {
+  id?: ToastId;
+  description?: ReactNode;
+  action?: { label: string; onClick: (event: React.MouseEvent) => void };
+  duration?: number;
+  icon?: ReactNode;
+  toaster?: string;
+  onDismiss?: () => void;
+};
+export type ToastItem = {
+  id: ToastId;
+  title: ReactNode;
+  kind: "plain" | "success" | "error" | "info" | "loading";
+  createdAt: number;
+  options: ToastOptions;
+};
+
+export type ToasterProps = {
+  position?: "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";
+  inline?: boolean;
+  id?: string;
+  duration?: number;
+  visibleToasts?: number;
+  expand?: boolean;
+  offset?: number;
+  gap?: number;
+  hotkey?: string | null;
+  hairline?: boolean;
+  closeButton?: boolean;
+  label?: string;
+  className?: string;
+};
+
+const listeners = new Set<() => void>();
+let store: ToastItem[] = [];
+let nextId = 1;
+const emit = () => listeners.forEach((fn) => fn());
+const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
+const getSnapshot = () => store;
+
+const add = (title: ReactNode, kind: ToastItem["kind"], options: ToastOptions = {}) => {
+  const id = options.id ?? nextId++;
+  const item: ToastItem = { id, title, kind, createdAt: Date.now(), options };
+  store = options.id ? store.map((t) => (t.id === id ? item : t)) : [...store, item];
+  emit();
+  return id;
+};
+const dismiss = (id?: ToastId) => {
+  store = id == null ? [] : store.filter((t) => t.id !== id);
+  emit();
+};
+
+type ToastFn = {
+  (title: ReactNode, options?: ToastOptions): ToastId;
+  success: (title: ReactNode, options?: ToastOptions) => ToastId;
+  error: (title: ReactNode, options?: ToastOptions) => ToastId;
+  info: (title: ReactNode, options?: ToastOptions) => ToastId;
+  loading: (title: ReactNode, options?: ToastOptions) => ToastId;
+  dismiss: (id?: ToastId) => void;
+  promise: <T>(promise: Promise<T> | (() => Promise<T>), messages: {
+    loading: ReactNode | { title: ReactNode; description?: ReactNode };
+    success: ReactNode | ((result: T) => ReactNode | { title: ReactNode; description?: ReactNode });
+    error: ReactNode | ((error: unknown) => ReactNode | { title: ReactNode; description?: ReactNode });
+  }, options?: ToastOptions) => Promise<T>;
+};
+
+export const toast = ((title: ReactNode, options?: ToastOptions) => add(title, "plain", options)) as ToastFn;
+toast.success = (title, options) => add(title, "success", options);
+toast.error = (title, options) => add(title, "error", options);
+toast.info = (title, options) => add(title, "info", options);
+toast.loading = (title, options) => add(title, "loading", options);
+toast.dismiss = dismiss;
+toast.promise = async (promise, messages, options) => {
+  const loading = typeof messages.loading === "object" && messages.loading !== null && "title" in messages.loading ? messages.loading : { title: messages.loading };
+  const id = add(loading.title, "loading", { ...options, description: loading.description, duration: Infinity });
+  try {
+    const result = await (typeof promise === "function" ? promise() : promise);
+    const success = typeof messages.success === "function" ? messages.success(result) : messages.success;
+    const data = typeof success === "object" && success !== null && "title" in success ? success : { title: success };
+    add(data.title, "success", { ...options, id, description: data.description });
+    return result;
+  } catch (error) {
+    const failure = typeof messages.error === "function" ? messages.error(error) : messages.error;
+    const data = typeof failure === "object" && failure !== null && "title" in failure ? failure : { title: failure };
+    add(data.title, "error", { ...options, id, description: data.description });
+    throw error;
+  }
+};
+
+const KIND_ICON: Record<ToastItem["kind"], string> = { plain: "•", success: "✓", error: "×", info: "i", loading: "" };
+
+export function Toaster({
+  position = "bottom-right",
+  inline = false,
+  id,
+  duration = 4000,
+  visibleToasts = 3,
+  expand = false,
+  offset,
+  gap = 10,
+  hotkey = "F8",
+  hairline = true,
+  closeButton = true,
+  label = "Notifications",
+  className,
+}: ToasterProps) {
+  const items = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+  const [hover, setHover] = useState(false);
+  const [demo, setDemo] = useState(true);
+  const mine = items.filter((t) => !id || t.options.toaster === id);
+  const shown = mine.slice(-visibleToasts);
+  const fan = expand || hover;
+  const base = offset ?? (inline ? 20 : 24);
+
+  const style = {
+    "--ui-tsc-offset": `${base}px`,
+    "--ui-tsc-gap": `${gap}px`,
+    position: inline ? "absolute" : "fixed",
+    [position.startsWith("top") ? "top" : "bottom"]: base,
+    [position.includes("left") ? "left" : position.includes("center") ? "left" : "right"]: position.includes("center") ? "50%" : base,
+  } as CSSProperties;
+
+  // The preview opens with a couple of calm toasts, like the component page does.
+  useEffect(() => {
+    if (!demo) return;
+    const frame = requestAnimationFrame(() => {
+      toast("File moved to trash", { description: "Budget-2027.xlsx", duration: Infinity, action: { label: "Undo", onClick: () => toast.success("File restored") } });
+      toast.success("Draft saved", { description: "Q3 Board Report · all changes kept", duration: Infinity });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [demo]);
+
+  const fireDemo = (kind: ToastItem["kind"]) => {
+    setDemo(false);
+    if (kind === "success") toast.success("Draft saved", { description: "Q3 Board Report · all changes kept" });
+    else if (kind === "error") toast.error("Sync failed", { description: "Try again in a moment" });
+    else if (kind === "loading") toast.promise(new Promise((r) => setTimeout(r, 1400)), { loading: "Syncing…", success: "Sync complete", error: "Sync failed" });
+    else toast("File moved to trash", { description: "Budget-2027.xlsx", action: { label: "Undo", onClick: () => toast.success("File restored") } });
   };
+
   return (
-    <div className="w-[24rem] max-w-full text-left text-[12px]">
-      <div className="mb-3 flex gap-2">
-        <button type="button" onClick={() => add("success")} className="rounded-full border border-line bg-raised px-2.5 py-1 text-muted hover:text-ink">Success</button>
-        <button type="button" onClick={() => add("promise")} className="rounded-full border border-line bg-raised px-2.5 py-1 text-muted hover:text-ink">Promise</button>
-        <button type="button" onClick={() => add("info")} className="rounded-full border border-line bg-raised px-2.5 py-1 text-muted hover:text-ink">Info</button>
-      </div>
-      <div className="group/stack space-y-2">
-        {toasts.map((toast, i) => (
-          <div key={toast.id} style={{ transform: "translateY(" + i * 3 + "px)" }} className="flex items-start gap-2.5 rounded-xl border border-line bg-surface p-3 shadow-lg transition-transform hover:translate-y-0! motion-safe:hover:-translate-x-1">
-            <span className={"mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[10px] " + (toast.pending && toast.kind === "promise" ? "animate-spin border-2 border-primary border-t-transparent" : toast.kind === "info" ? "bg-amber-400/15 text-amber-300" : "bg-emerald-400/15 text-emerald-300")}>{toast.pending && toast.kind === "promise" ? "" : toast.kind === "info" ? "!" : "✓"}</span>
-            <div className="min-w-0 flex-1"><p className="font-medium">{toast.title}</p><p className="mt-0.5 text-muted">{toast.text}</p></div>
-            <button type="button" aria-label={"Dismiss " + toast.title} onClick={() => setToasts((list) => list.filter((t) => t.id !== toast.id))} className="text-muted hover:text-ink">×</button>
+    <>
+      {demo && (
+        <div className="ui-tsc-demo">
+          <div className="ui-tsc-demo-card">
+            <p><b>Q3 Board Report</b><span>Finance · edited 2 min ago</span></p>
+            <div><button type="button" onClick={() => fireDemo("success")}>Save draft</button><button type="button" onClick={() => fireDemo("plain")}>Delete file</button></div>
+            <div><button type="button" onClick={() => fireDemo("loading")}>Upload report</button><button type="button" onClick={() => fireDemo("loading")}>Sync</button></div>
           </div>
-        ))}
-        {toasts.length === 0 && <p className="rounded-xl border border-dashed border-line p-5 text-center text-muted">No toasts. Add one above.</p>}
-      </div>
-    </div>
+          <p>Press {hotkey} to jump to notifications</p>
+        </div>
+      )}
+      <section
+        className={["ui-tsc", className].filter(Boolean).join(" ")}
+        data-position={position}
+        data-fan={fan || undefined}
+        style={style}
+        aria-label={hotkey ? `${label} (${hotkey})` : label}
+        onPointerEnter={() => setHover(true)}
+        onPointerLeave={() => setHover(false)}
+        onFocus={() => setHover(true)}
+        onBlur={() => setHover(false)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") dismiss(items[items.length - 1]?.id);
+        }}
+      >
+        {shown.map((item, i) => {
+          const life = item.options.duration ?? duration;
+          return (
+            <article
+              key={item.id}
+              className="ui-tsc__toast"
+              data-kind={item.kind}
+              tabIndex={0}
+              style={{ "--ui-tsc-i": i, "--ui-tsc-gap": `${gap}px`, zIndex: shown.length - i } as CSSProperties}
+              aria-label={`${item.title}${item.options.description ? `. ${item.options.description}` : ""}`}
+            >
+              <div className="ui-tsc__body">
+                <span className="ui-tsc__icon" aria-hidden="true">{item.kind === "loading" ? <i className="ui-tsc__spinner" /> : KIND_ICON[item.kind]}</span>
+                <span className="ui-tsc__text"><b>{item.title}</b>{item.options.description && <span>{item.options.description}</span>}</span>
+                {item.options.action && <button type="button" className="ui-tsc__action" onClick={(e) => { item.options.action?.onClick(e); if (!e.defaultPrevented) dismiss(item.id); }}>{item.options.action.label}</button>}
+                {closeButton && <button type="button" className="ui-tsc__close" aria-label={`Close ${item.title}`} onClick={() => dismiss(item.id)}>×</button>}
+              </div>
+              {hairline && life !== Infinity && <span className="ui-tsc__hair" style={{ animationDuration: `${life}ms` }} aria-hidden="true" />}
+            </article>
+          );
+        })}
+      </section>
+    </>
   );
 }

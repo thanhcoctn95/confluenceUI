@@ -1,0 +1,86 @@
+/* Affect UI styling, MIT. Import after Tailwind CSS v4. See /catalog/AFFECTUI-LICENSE.txt. */
+.ui-rlpc {
+  --ui-rlpc-card: var(--aui-surface, #ffffff);
+  --ui-rlpc-ink: var(--aui-ink, rgba(0, 0, 0, 0.88));
+  --ui-rlpc-text: var(--aui-muted, rgba(0, 0, 0, 0.61));
+  --ui-rlpc-muted: var(--aui-muted, rgba(0, 0, 0, 0.45));
+  --ui-rlpc-line: var(--aui-border, rgba(0, 0, 0, 0.08));
+  --ui-rlpc-fill: var(--aui-subtle, rgba(0, 0, 0, 0.045));
+  --ui-rlpc-blue: var(--aui-blue, #0060e0);
+  --ui-rlpc-red: var(--aui-red, #e5484d);
+  --ui-rlpc-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 3px -2px rgba(0, 0, 0, 0.16);
+  --ui-rlpc-focus: var(--aui-focus, rgba(0, 96, 226, 0.7));
+  --ui-rlpc-ease: var(--aui-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --ui-rlpc-font: var(--aui-font, "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 740px;
+  padding: 14px 16px 12px;
+  border-radius: 12px;
+  background: var(--ui-rlpc-card);
+  box-shadow: var(--ui-rlpc-shadow);
+  font-family: var(--ui-rlpc-font);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ui-rlpc-text);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.ui-rlpc *, .ui-rlpc *::before, .ui-rlpc *::after { box-sizing: border-box; }
+.ui-rlpc h3, .ui-rlpc p { margin: 0; }
+.ui-rlpc button, .ui-rlpc input { margin: 0; font: inherit; color: inherit; }
+.ui-rlpc button { border: 0; background: none; cursor: pointer; }
+.ui-rlpc :is(button, input):focus-visible { outline: 2px solid var(--ui-rlpc-focus); outline-offset: 2px; }
+.ui-rlpc__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.ui-rlpc__title { font-size: 13px; line-height: 20px; font-weight: 500; color: var(--ui-rlpc-ink); }
+.ui-rlpc__head p { font-size: 10px; color: var(--ui-rlpc-muted); }
+.ui-rlpc__actions { display: flex; align-items: center; gap: 7px; }
+.ui-rlpc__over-badge { padding: 2px 8px; border-radius: 999px; background: rgba(229, 72, 77, 0.11); color: var(--ui-rlpc-red); font-size: 9px; }
+.ui-rlpc__spread { height: 26px; padding: 0 10px; border-radius: 7px; box-shadow: inset 0 0 0 0.5px var(--ui-rlpc-line); font-size: 10px; color: var(--ui-rlpc-text); }
+.ui-rlpc__spread:hover { background: var(--ui-rlpc-fill); }
+.ui-rlpc__chart { position: relative; height: 180px; margin-top: 12px; }
+.ui-rlpc__chart svg { position: absolute; inset: 0 0 20px; width: 100%; height: calc(100% - 20px); overflow: visible; }
+.ui-rlpc__limit { stroke: var(--ui-rlpc-red); stroke-width: 0.8; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.ui-rlpc__buffer { stroke: var(--ui-rlpc-muted); stroke-width: 0.6; stroke-dasharray: 2 4; opacity: 0.5; vector-effect: non-scaling-stroke; }
+.ui-rlpc__overflow { fill: var(--ui-rlpc-red); opacity: 0.14; }
+.ui-rlpc__plan { fill: none; stroke: var(--ui-rlpc-blue); stroke-width: 2; stroke-linejoin: round; transition: d 420ms var(--ui-rlpc-ease); }
+.ui-rlpc__actual { fill: none; stroke: var(--ui-rlpc-ink); stroke-width: 1.4; opacity: 0.45; }
+.ui-rlpc__now { stroke: var(--ui-rlpc-muted); stroke-width: 1; }
+.ui-rlpc__checkpoint { stroke: var(--ui-rlpc-muted); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.5; }
+.ui-rlpc__peak-dot { fill: var(--ui-rlpc-red); stroke: var(--ui-rlpc-card); stroke-width: 2; }
+.ui-rlpc__limit-label, .ui-rlpc__buffer-label { position: absolute; left: 0; transform: translateY(-50%); padding: 0 3px; background: var(--ui-rlpc-card); font-size: 8px; color: var(--ui-rlpc-muted); }
+.ui-rlpc__limit-label { color: var(--ui-rlpc-red); }
+.ui-rlpc__now-label, .ui-rlpc__checkpoint-label { position: absolute; top: -2px; transform: translateX(-50%); font-size: 8px; color: var(--ui-rlpc-muted); white-space: nowrap; }
+.ui-rlpc__peak-label { position: absolute; transform: translate(-50%, -140%); padding: 1px 5px; border-radius: 999px; background: rgba(229, 72, 77, 0.12); color: var(--ui-rlpc-red); font-size: 8px; white-space: nowrap; }
+.ui-rlpc__ticks { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; }
+.ui-rlpc__ticks span { position: absolute; transform: translateX(-50%); font-size: 8px; color: var(--ui-rlpc-muted); }
+.ui-rlpc__runs { display: grid; gap: 3px; margin-top: 6px; padding-top: 10px; border-top: 0.5px solid var(--ui-rlpc-line); }
+.ui-rlpc__run { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 110px 60px 44px 24px 20px; align-items: center; gap: 8px; min-height: 28px; padding: 2px 6px; border-radius: 5px; }
+.ui-rlpc__run[data-on] { background: var(--ui-rlpc-fill); }
+.ui-rlpc__bar { position: relative; height: 10px; border-radius: 3px; background: var(--ui-rlpc-fill); box-shadow: inset 0 0 0 0.5px var(--ui-rlpc-line); }
+.ui-rlpc__bar > span { position: absolute; top: 1px; bottom: 1px; border-radius: 3px; background: var(--ui-rlpc-color); box-shadow: 0 0 0 0.5px var(--ui-rlpc-card); transition: left 320ms var(--ui-rlpc-ease); }
+.ui-rlpc__run-name { overflow: hidden; font-size: 10px; color: var(--ui-rlpc-text); white-space: nowrap; text-overflow: ellipsis; }
+.ui-rlpc__run-time, .ui-rlpc__run-peak { font-size: 9px; color: var(--ui-rlpc-muted); text-align: right; }
+.ui-rlpc__more, .ui-rlpc__remove { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; color: var(--ui-rlpc-muted); font-size: 11px; }
+.ui-rlpc__remove:hover { color: var(--ui-rlpc-red); }
+.ui-rlpc__settings { position: absolute; right: 24px; top: calc(100% + 3px); z-index: 5; display: grid; gap: 5px; width: 180px; padding: 8px; border-radius: 8px; background: var(--aui-overlay, var(--ui-rlpc-card)); box-shadow: var(--ui-rlpc-shadow); }
+.ui-rlpc__settings label { display: grid; gap: 2px; font-size: 9px; color: var(--ui-rlpc-muted); }
+.ui-rlpc__settings input { height: 24px; padding: 0 6px; border-radius: 5px; border: 0; background: var(--ui-rlpc-fill); font-size: 10px; color: var(--ui-rlpc-ink); }
+.ui-rlpc__settings button { justify-self: end; height: 22px; padding: 0 9px; border-radius: 999px; background: var(--ui-rlpc-ink); color: var(--ui-rlpc-card); font-size: 9px; }
+.ui-rlpc__add { justify-self: start; height: 24px; padding: 0 9px; border-radius: 999px; box-shadow: inset 0 0 0 0.5px var(--ui-rlpc-line); font-size: 10px; color: var(--ui-rlpc-muted); }
+.ui-rlpc__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 9px; border-top: 0.5px solid var(--ui-rlpc-line); font-size: 10px; color: var(--ui-rlpc-muted); }
+.ui-rlpc__foot button { flex: none; height: 24px; padding: 0 9px; border-radius: 999px; background: var(--ui-rlpc-ink); color: var(--ui-rlpc-card); font-size: 10px; }
+@media (prefers-reduced-motion: reduce) { .ui-rlpc__bar > span, .ui-rlpc__plan { transition: none; } }
+:where(.dark, [data-theme="dark"]) .ui-rlpc {
+  --ui-rlpc-card: var(--aui-surface, #1c1c1e);
+  --ui-rlpc-ink: var(--aui-ink, rgba(255, 255, 255, 0.9));
+  --ui-rlpc-text: var(--aui-muted, rgba(255, 255, 255, 0.62));
+  --ui-rlpc-muted: var(--aui-muted, rgba(255, 255, 255, 0.45));
+  --ui-rlpc-line: var(--aui-border, rgba(255, 255, 255, 0.08));
+  --ui-rlpc-fill: var(--aui-subtle, rgba(255, 255, 255, 0.07));
+  --ui-rlpc-blue: #4fb0fe;
+  --ui-rlpc-red: #ff6369;
+  --ui-rlpc-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}

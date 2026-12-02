@@ -77,11 +77,20 @@ check "document.querySelector('main [aria-label=\"Save Badge\"]')?.getAttribute(
 browser click 'nav[aria-label="Search results"] a[href="/components/badge"]'
 browser wait --fn "location.pathname === '/components/badge'"
 browser wait --fn "Boolean(document.querySelector('main [data-example=\"components/badge\"]'))"
+check "(() => {
+  const sidebar = document.querySelector('#catalog-sidebar');
+  const dev = sidebar.querySelector('a[href=\"/manager\"]');
+  const badge = sidebar.querySelector('a[href=\"/components/badge\"] span[title]');
+  const buttons = [...document.querySelectorAll('[aria-label=\"Status for Badge\"] button')];
+  return dev
+    ? buttons.map(button => button.textContent.trim()).join(',') === 'Waiting,Pending,Ready,Free' && buttons.filter(button => button.getAttribute('aria-pressed') === 'true')[0]?.textContent.trim() === badge?.textContent.trim()
+    : ['Waiting', 'Pending', 'Ready', 'Free'].includes(badge?.textContent.trim()) && buttons.length === 0;
+})()"
 browser reload
 browser wait --fn "[...document.querySelectorAll('main button[aria-pressed=true]')].some(button => button.textContent.trim() === 'Save')"
 click "Light theme"
 check "document.body.classList.contains('light')"
-browser click 'nav[aria-label="Catalog sections"] a[href="/components"]:last-of-type'
+browser click 'nav[aria-label="Library navigation"] a[href="/components"]:last-of-type'
 browser wait --fn "document.querySelector('main h1').textContent === 'Saved components'"
 check "document.querySelectorAll('main article').length === 1"
 for width in 390 320; do
@@ -89,7 +98,10 @@ for width in 390 320; do
   check "document.documentElement.scrollWidth <= window.innerWidth"
 done
 click "Open menu"
+check "document.querySelector('#catalog-sidebar').getAttribute('aria-modal') === 'true' && document.querySelector('main').inert"
+check "document.activeElement.getAttribute('aria-label') === 'Close menu'"
+browser press Control+k
 check "document.activeElement.type === 'search'"
-click "Close menu"
-check "document.activeElement.getAttribute('aria-label') === 'Open menu'"
+browser press Escape
+check "!document.querySelector('main').inert && document.activeElement.getAttribute('aria-label') === 'Open menu'"
 echo "Catalog smoke checks passed."

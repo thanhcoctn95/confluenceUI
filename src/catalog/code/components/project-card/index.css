@@ -1,0 +1,95 @@
+/* Affect UI styling, MIT. Import after Tailwind CSS v4. See /catalog/AFFECTUI-LICENSE.txt. */
+.ui-pcc {
+  --ui-pcc-card: var(--aui-surface, #ffffff);
+  --ui-pcc-ink: var(--aui-ink, rgba(0, 0, 0, 0.88));
+  --ui-pcc-text: var(--aui-muted, rgba(0, 0, 0, 0.61));
+  --ui-pcc-muted: var(--aui-muted, rgba(0, 0, 0, 0.45));
+  --ui-pcc-line: var(--aui-border, rgba(0, 0, 0, 0.08));
+  --ui-pcc-fill: var(--aui-subtle, rgba(0, 0, 0, 0.04));
+  --ui-pcc-accent: var(--aui-blue, #0060e0);
+  --ui-pcc-green: var(--aui-green, #1e8a4f);
+  --ui-pcc-amber: var(--aui-amber, #b87900);
+  --ui-pcc-red: var(--aui-red, #e5484d);
+  --ui-pcc-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.07), 0 1px 3px -2px rgba(0, 0, 0, 0.14);
+  --ui-pcc-focus: var(--aui-focus, rgba(0, 96, 226, 0.7));
+  --ui-pcc-ease: var(--aui-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --ui-pcc-font: var(--aui-font, "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  font-family: var(--ui-pcc-font);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ui-pcc-text);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.ui-pcc *, .ui-pcc *::before, .ui-pcc *::after { box-sizing: border-box; }
+.ui-pcc h3, .ui-pcc p { margin: 0; }
+.ui-pcc button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.ui-pcc :is(button, [role="button"]):focus-visible { outline: 2px solid var(--ui-pcc-focus); outline-offset: 2px; }
+.ui-pcc__card { padding: 12px; border-radius: 12px; background: var(--ui-pcc-card); box-shadow: var(--ui-pcc-shadow); }
+.ui-pcc__head { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 40px; text-align: left; }
+.ui-pcc__progress { position: relative; display: grid; flex: none; place-items: center; width: 32px; height: 32px; }
+.ui-pcc__progress i { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--ui-pcc-line) 0 calc(100% / var(--ui-pcc-count)), transparent 0); transform: rotate(calc(var(--ui-pcc-i) * 360deg / var(--ui-pcc-count))); clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 100%, 0 100%, 0 0); }
+.ui-pcc__progress i:nth-child(1) { background: var(--ui-pcc-accent); }
+.ui-pcc__progress i[data-done] { background: var(--ui-pcc-accent); }
+.ui-pcc__progress i[data-hot] { filter: brightness(1.15); box-shadow: inset 0 0 0 2px var(--ui-pcc-card); }
+.ui-pcc__progress i:nth-last-child(1) { transform: rotate(calc((var(--ui-pcc-count) - 1) * 360deg / var(--ui-pcc-count))); }
+.ui-pcc__progress b { position: relative; z-index: 2; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ui-pcc-card); font-size: 9px; font-weight: 500; color: var(--ui-pcc-ink); }
+.ui-pcc__summary { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.ui-pcc__summary > b { overflow: hidden; font-size: 12px; line-height: 17px; font-weight: 500; color: var(--ui-pcc-ink); white-space: nowrap; text-overflow: ellipsis; }
+.ui-pcc__summary > span { display: flex; align-items: center; gap: 7px; font-size: 10px; line-height: 15px; color: var(--ui-pcc-muted); }
+.ui-pcc__status { display: inline-flex; align-items: center; gap: 4px; font-style: normal; color: var(--ui-pcc-amber); }
+.ui-pcc__status[data-tone="green"] { color: var(--ui-pcc-green); }
+.ui-pcc__status[data-tone="blue"] { color: var(--ui-pcc-accent); }
+.ui-pcc__status[data-tone="red"] { color: var(--ui-pcc-red); }
+.ui-pcc__status[data-tone="gray"] { color: var(--ui-pcc-muted); }
+.ui-pcc__status svg { width: 10px; height: 10px; }
+.ui-pcc__summary em { font-style: normal; }
+.ui-pcc__members { display: inline-flex; flex: none; align-items: center; }
+.ui-pcc__members .ui-pcc__member { display: grid; place-items: center; width: 19px; height: 19px; margin-left: -5px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--ui-pcc-card); background: var(--ui-pcc-fill); font-size: 8px; font-weight: 500; color: var(--ui-pcc-text); transition: transform 160ms var(--ui-pcc-ease), opacity 160ms ease; }
+.ui-pcc__members .ui-pcc__member:first-child { margin-left: 0; }
+.ui-pcc__member[aria-pressed="true"] { background: var(--ui-pcc-accent); color: #fff; transform: scale(1.08); }
+.ui-pcc__member img, .ui-pcc__member svg { width: 100%; height: 100%; }
+.ui-pcc__body { display: grid; gap: 6px; margin-top: 8px; animation: ui-pcc-open 240ms var(--ui-pcc-ease) both; }
+.ui-pcc__status-wrap { position: relative; }
+.ui-pcc__status-btn { height: 22px; padding: 0 8px; border-radius: 999px; box-shadow: inset 0 0 0 0.5px var(--ui-pcc-line); font-size: 10px; color: var(--ui-pcc-text); }
+.ui-pcc__options { position: absolute; top: calc(100% + 3px); left: 0; z-index: 5; display: grid; width: 120px; padding: 3px; border-radius: 7px; background: var(--aui-overlay, var(--ui-pcc-card)); box-shadow: var(--ui-pcc-shadow); animation: ui-pcc-open 180ms var(--ui-pcc-ease) both; }
+.ui-pcc__option { display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 6px; border-radius: 5px; font-size: 10px; text-align: left; }
+.ui-pcc__option:hover, .ui-pcc__option[aria-checked="true"] { background: var(--ui-pcc-fill); }
+.ui-pcc__option i { width: 6px; height: 6px; border-radius: 50%; background: var(--ui-pcc-muted); }
+.ui-pcc__option i[data-tone="amber"] { background: var(--ui-pcc-amber); }
+.ui-pcc__option i[data-tone="green"] { background: var(--ui-pcc-green); }
+.ui-pcc__option i[data-tone="blue"] { background: var(--ui-pcc-accent); }
+.ui-pcc__option i[data-tone="red"] { background: var(--ui-pcc-red); }
+.ui-pcc__tasks { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.ui-pcc__task { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 24px; border-radius: 5px; padding: 0 3px; text-align: left; }
+.ui-pcc__task:hover { background: var(--ui-pcc-fill); }
+.ui-pcc__task > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; font-size: 10px; line-height: 16px; color: var(--ui-pcc-text); white-space: nowrap; text-overflow: ellipsis; }
+.ui-pcc__task[data-done] > span:nth-child(2) { color: var(--ui-pcc-muted); }
+.ui-pcc__check { display: grid; flex: none; place-items: center; width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--ui-pcc-muted); color: #fff; }
+.ui-pcc__check svg { width: 9px; height: 9px; }
+.ui-pcc__task[aria-checked="true"] .ui-pcc__check { background: var(--ui-pcc-accent); box-shadow: none; }
+.ui-pcc__task i { display: grid; flex: none; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--ui-pcc-fill); font-style: normal; font-size: 8px; color: var(--ui-pcc-muted); }
+.ui-pcc__tasks li[data-dim] { opacity: 0.3; }
+.ui-pcc__tray { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; padding-top: 6px; border-top: 0.5px solid var(--ui-pcc-line); font-size: 10px; color: var(--ui-pcc-muted); animation: ui-pcc-swap 240ms var(--ui-pcc-ease) both; }
+.ui-pcc__action { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 6px; background: var(--ui-pcc-ink); color: var(--ui-pcc-card); font-size: 10px; font-weight: 500; }
+@keyframes ui-pcc-open { from { opacity: 0; translate: 0 -4px; } }
+@keyframes ui-pcc-swap { from { opacity: 0; translate: 0 3px; } }
+@media (prefers-reduced-motion: reduce) { .ui-pcc__body, .ui-pcc__options, .ui-pcc__tray, .ui-pcc__member { animation: none; transition: none; } }
+:where(.dark, [data-theme="dark"]) .ui-pcc {
+  --ui-pcc-card: var(--aui-surface, #1c1c1e);
+  --ui-pcc-ink: var(--aui-ink, rgba(255, 255, 255, 0.9));
+  --ui-pcc-text: var(--aui-muted, rgba(255, 255, 255, 0.62));
+  --ui-pcc-muted: var(--aui-muted, rgba(255, 255, 255, 0.45));
+  --ui-pcc-line: var(--aui-border, rgba(255, 255, 255, 0.08));
+  --ui-pcc-fill: var(--aui-subtle, rgba(255, 255, 255, 0.07));
+  --ui-pcc-accent: #4fb0fe;
+  --ui-pcc-green: #5fc88a;
+  --ui-pcc-amber: #e6c24d;
+  --ui-pcc-red: #ff6369;
+  --ui-pcc-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 3px -2px rgba(0, 0, 0, 0.5);
+}

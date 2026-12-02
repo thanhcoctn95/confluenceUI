@@ -1,0 +1,120 @@
+/* Affect UI styling, MIT. Import after Tailwind CSS v4. See /catalog/AFFECTUI-LICENSE.txt. */
+.ui-rvcc {
+  --ui-rvcc-card: var(--aui-surface, #ffffff);
+  --ui-rvcc-ink: var(--aui-ink, rgba(0, 0, 0, 0.88));
+  --ui-rvcc-text: var(--aui-muted, rgba(0, 0, 0, 0.61));
+  --ui-rvcc-muted: var(--aui-muted, rgba(0, 0, 0, 0.45));
+  --ui-rvcc-line: var(--aui-border, rgba(0, 0, 0, 0.08));
+  --ui-rvcc-fill: var(--aui-subtle, rgba(0, 0, 0, 0.04));
+  --ui-rvcc-accent: var(--aui-blue, #0060e0);
+  --ui-rvcc-red: var(--aui-red, #e5484d);
+  --ui-rvcc-amber: var(--aui-amber, #b87900);
+  --ui-rvcc-green: var(--aui-green, #1e8a4f);
+  --ui-rvcc-flag-bg: rgba(232, 176, 0, 0.18);
+  --ui-rvcc-flag-edge: var(--aui-amber, #b87900);
+  --ui-rvcc-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 3px -2px rgba(0, 0, 0, 0.16);
+  --ui-rvcc-focus: var(--aui-focus, rgba(0, 96, 226, 0.7));
+  --ui-rvcc-ease: var(--aui-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --ui-rvcc-height: 560px;
+  --ui-rvcc-font: var(--aui-font, "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 756px;
+  border-radius: 12px;
+  background: var(--ui-rvcc-card);
+  box-shadow: var(--ui-rvcc-shadow);
+  font-family: var(--ui-rvcc-font);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ui-rvcc-text);
+  -webkit-font-smoothing: antialiased;
+  container-type: inline-size;
+}
+.ui-rvcc *, .ui-rvcc *::before, .ui-rvcc *::after { box-sizing: border-box; }
+.ui-rvcc h3, .ui-rvcc h4, .ui-rvcc p { margin: 0; }
+.ui-rvcc button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.ui-rvcc button:focus-visible, .ui-rvcc mark:focus-visible, .ui-rvcc textarea:focus-visible { outline: 2px solid var(--ui-rvcc-focus); outline-offset: 2px; }
+.ui-rvcc__head { padding: 11px 14px; border-bottom: 0.5px solid var(--ui-rvcc-line); }
+.ui-rvcc__heading { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ui-rvcc__mark { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--ui-rvcc-fill); color: var(--ui-rvcc-accent); }
+.ui-rvcc__mark svg { width: 12px; height: 12px; }
+.ui-rvcc__title { font-size: 13px; line-height: 20px; font-weight: 500; color: var(--ui-rvcc-ink); white-space: nowrap; }
+.ui-rvcc__progress { flex: 0 1 80px; height: 4px; overflow: hidden; border-radius: 999px; background: var(--ui-rvcc-line); }
+.ui-rvcc__progress i { display: block; height: 100%; border-radius: 999px; background: var(--ui-rvcc-accent); transition: width 420ms var(--ui-rvcc-ease); }
+.ui-rvcc__count, .ui-rvcc__oldest { font-size: 10px; color: var(--ui-rvcc-muted); white-space: nowrap; }
+.ui-rvcc__oldest { margin-left: auto; color: var(--ui-rvcc-amber); }
+.ui-rvcc__body { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: var(--ui-rvcc-height); }
+.ui-rvcc__queue { padding: 10px; border-right: 0.5px solid var(--ui-rvcc-line); overflow-y: auto; max-height: var(--ui-rvcc-height); }
+.ui-rvcc__filters { display: flex; gap: 3px; padding-bottom: 8px; border-bottom: 0.5px solid var(--ui-rvcc-line); }
+.ui-rvcc__filters button { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px; border-radius: 999px; font-size: 9px; color: var(--ui-rvcc-muted); white-space: nowrap; }
+.ui-rvcc__filters button[aria-pressed="true"] { background: var(--ui-rvcc-fill); color: var(--ui-rvcc-ink); }
+.ui-rvcc__filters button span { color: var(--ui-rvcc-muted); }
+.ui-rvcc__rows { display: grid; gap: 2px; margin-top: 6px; }
+.ui-rvcc__queue-row { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 6px; min-height: 42px; padding: 5px 7px; border-radius: 6px; text-align: left; }
+.ui-rvcc__queue-row:hover { background: var(--ui-rvcc-fill); }
+.ui-rvcc__queue-row[data-active] { background: var(--ui-rvcc-fill); box-shadow: inset 2px 0 0 var(--ui-rvcc-accent); }
+.ui-rvcc__queue-row > i { display: grid; place-items: center; width: 12px; height: 12px; border-radius: 3px; background: var(--ui-rvcc-fill); color: var(--ui-rvcc-muted); font-style: normal; font-size: 9px; }
+.ui-rvcc__queue-row > i[data-risk="high"] { background: rgba(229, 72, 77, 0.12); color: var(--ui-rvcc-red); }
+.ui-rvcc__queue-row > i[data-risk="medium"] { background: rgba(232, 176, 0, 0.12); color: var(--ui-rvcc-amber); }
+.ui-rvcc__queue-row > span { display: grid; min-width: 0; }
+.ui-rvcc__queue-row b { overflow: hidden; font-size: 10px; font-weight: 500; color: var(--ui-rvcc-ink); white-space: nowrap; text-overflow: ellipsis; }
+.ui-rvcc__queue-row em { overflow: hidden; font-style: normal; font-size: 9px; color: var(--ui-rvcc-muted); white-space: nowrap; text-overflow: ellipsis; }
+.ui-rvcc__queue-row time { font-size: 9px; color: var(--ui-rvcc-muted); }
+.ui-rvcc__empty { padding: 20px 6px; text-align: center; color: var(--ui-rvcc-muted); }
+.ui-rvcc__detail { display: grid; align-content: start; gap: 10px; min-width: 0; padding: 14px 16px; overflow-y: auto; max-height: var(--ui-rvcc-height); }
+.ui-rvcc__item-head { display: flex; align-items: center; gap: 7px; }
+.ui-rvcc__agent-logo { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--ui-rvcc-fill); font-size: 9px; color: var(--ui-rvcc-text); }
+.ui-rvcc__item-head > span:last-child { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ui-rvcc__item-head b { font-size: 11px; font-weight: 500; color: var(--ui-rvcc-ink); }
+.ui-rvcc__item-head i, .ui-rvcc__flag-note { padding: 1px 6px; border-radius: 999px; font-style: normal; font-size: 9px; }
+.ui-rvcc__item-head i[data-risk="high"] { background: rgba(229, 72, 77, 0.11); color: var(--ui-rvcc-red); }
+.ui-rvcc__item-head i[data-risk="medium"] { background: rgba(232, 176, 0, 0.12); color: var(--ui-rvcc-amber); }
+.ui-rvcc__item-head em { font-style: normal; font-size: 9px; color: var(--ui-rvcc-muted); }
+.ui-rvcc__item-title { font-size: 14px; line-height: 21px; font-weight: 500; color: var(--ui-rvcc-ink); }
+.ui-rvcc__reasoning { font-size: 11px; line-height: 17px; color: var(--ui-rvcc-text); }
+.ui-rvcc__fields { display: grid; gap: 6px; }
+.ui-rvcc__fields > div { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 8px; padding: 5px 7px; border-radius: 6px; background: var(--ui-rvcc-fill); font-size: 10px; }
+.ui-rvcc__fields > div > span { color: var(--ui-rvcc-muted); }
+.ui-rvcc__fields p { color: var(--ui-rvcc-ink); }
+.ui-rvcc mark { padding: 0 2px; border-radius: 3px; background: var(--ui-rvcc-flag-bg); box-shadow: inset 0 -1px 0 var(--ui-rvcc-flag-edge); color: var(--ui-rvcc-ink); cursor: help; }
+.ui-rvcc__file { overflow: hidden; border-radius: 7px; box-shadow: inset 0 0 0 0.5px var(--ui-rvcc-line); }
+.ui-rvcc__file > p { display: flex; align-items: center; gap: 8px; padding: 5px 8px; background: var(--ui-rvcc-fill); font-size: 10px; }
+.ui-rvcc__file > p span { flex: 1; color: var(--ui-rvcc-ink); }
+.ui-rvcc__file > p i { font-style: normal; color: var(--ui-rvcc-green); }
+.ui-rvcc__file > p i + i { color: var(--ui-rvcc-red); }
+.ui-rvcc__file pre { display: grid; margin: 0; padding: 6px 0; overflow-x: auto; font-size: 10px; line-height: 17px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ui-rvcc__file pre code { padding: 0 8px; white-space: pre; color: var(--ui-rvcc-text); }
+.ui-rvcc__file pre code[data-sign="+"] { background: rgba(30, 138, 79, 0.08); color: var(--ui-rvcc-green); }
+.ui-rvcc__file pre code[data-sign="−"] { background: rgba(229, 72, 77, 0.07); color: var(--ui-rvcc-red); }
+.ui-rvcc__body-text > p { margin-bottom: 4px; font-size: 9px; color: var(--ui-rvcc-muted); }
+.ui-rvcc__body-text > div { padding: 7px 9px; border-radius: 6px; background: var(--ui-rvcc-fill); font-size: 11px; line-height: 18px; }
+.ui-rvcc__body-text textarea { width: 100%; min-height: 64px; padding: 7px 9px; border-radius: 6px; background: var(--ui-rvcc-card); box-shadow: inset 0 0 0 0.5px var(--ui-rvcc-line); resize: vertical; font: inherit; font-size: 11px; line-height: 18px; }
+.ui-rvcc__flag-note { justify-self: start; background: var(--ui-rvcc-flag-bg); color: var(--ui-rvcc-amber); animation: ui-rvcc-pop 180ms var(--ui-rvcc-ease) both; }
+.ui-rvcc__reasons { display: flex; flex-wrap: wrap; gap: 5px; }
+.ui-rvcc__reasons button { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 999px; box-shadow: inset 0 0 0 0.5px var(--ui-rvcc-line); font-size: 10px; }
+.ui-rvcc__reasons kbd, .ui-rvcc__actions kbd { padding: 0 4px; border-radius: 4px; background: var(--ui-rvcc-fill); font: inherit; font-size: 9px; color: var(--ui-rvcc-muted); }
+.ui-rvcc__actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; padding-top: 10px; border-top: 0.5px solid var(--ui-rvcc-line); }
+.ui-rvcc__actions button { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 999px; box-shadow: inset 0 0 0 0.5px var(--ui-rvcc-line); font-size: 10px; color: var(--ui-rvcc-text); }
+.ui-rvcc__actions button:hover { background: var(--ui-rvcc-fill); }
+.ui-rvcc__actions .ui-rvcc__primary { background: var(--ui-rvcc-accent); color: #fff; box-shadow: none; }
+.ui-rvcc__actions .ui-rvcc__undo { color: var(--ui-rvcc-muted); }
+.ui-rvcc__done { padding: 30px 8px; text-align: center; color: var(--ui-rvcc-muted); }
+.ui-rvcc__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes ui-rvcc-pop { from { opacity: 0; scale: 0.94; } }
+@container (max-width: 600px) { .ui-rvcc__body { grid-template-columns: minmax(0, 1fr); } .ui-rvcc__queue { border-right: 0; border-bottom: 0.5px solid var(--ui-rvcc-line); } }
+@media (prefers-reduced-motion: reduce) { .ui-rvcc__flag-note, .ui-rvcc__progress i { animation: none; transition: none; } }
+:where(.dark, [data-theme="dark"]) .ui-rvcc {
+  --ui-rvcc-card: var(--aui-surface, #1c1c1e);
+  --ui-rvcc-ink: var(--aui-ink, rgba(255, 255, 255, 0.9));
+  --ui-rvcc-text: var(--aui-muted, rgba(255, 255, 255, 0.62));
+  --ui-rvcc-muted: var(--aui-muted, rgba(255, 255, 255, 0.45));
+  --ui-rvcc-line: var(--aui-border, rgba(255, 255, 255, 0.08));
+  --ui-rvcc-fill: var(--aui-subtle, rgba(255, 255, 255, 0.07));
+  --ui-rvcc-accent: #4fb0fe;
+  --ui-rvcc-red: #ff6369;
+  --ui-rvcc-amber: #e6c24d;
+  --ui-rvcc-green: #5fc88a;
+  --ui-rvcc-flag-bg: rgba(230, 194, 77, 0.18);
+  --ui-rvcc-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}

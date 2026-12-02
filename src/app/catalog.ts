@@ -8,7 +8,7 @@ export const sections = [
   { id: "motion", name: "Motion", icon: "activity" },
 ] as const;
 
-export type ItemStatus = "ready" | "done" | "waiting";
+export type ItemStatus = "waiting" | "pending" | "ready" | "done";
 
 export type CatalogItem = {
   id: string;
@@ -23,6 +23,23 @@ export type CatalogItem = {
 };
 
 const demoDescriptions: Record<string, string> = {
+  "blocks/run-inspector": "Inspect a live agent run, its costs, timings, calls and errors.",
+  "blocks/task-board": "A Kanban board with search, labels, drag and drop, and editable task details.",
+  "blocks/pricing-plans": "Compare plans, switch billing periods and expand the details for each tier.",
+  "blocks/mission-control": "A shared view of agent activity, hierarchy and work that needs your attention.",
+  "blocks/mission-timeline": "A live timeline of agent activity, recent events and work that needs your attention.",
+  "components/avatar": "A release card with every avatar in one place – pictures and status dots, soft initials, an agent's twinkling pixel mark, a workspace square and a group ending in +N.",
+  "components/checkbox": "A real checkbox with a label and a second line, a some-of-them state for Select all, an error and a card row – the check draws itself.",
+  "components/code-block": "Code to read and copy – a header with the file name or language and a copy button, line numbers, highlighted lines, long lines that scroll inside and a small built-in colorizer.",
+  "components/color-picker": "A swatch button that opens a color card – saturation, brightness, hue and optional opacity, a hex field that also reads rgb(), and named presets.",
+  "components/comment-thread": "One comment with replies – an assistant reports what it did, folds open details and answers @mentions.",
+  "components/context-menu": "The menu a right-click opens, right at the pointer – a long press on touch, Shift F10 from the keyboard, with icons, shortcuts, checks, red items and submenus.",
+  "components/date-picker": "Pick one day in the Text Field's look – a month in a small card, today marked, days outside min and max or ruled out stay visible, full keyboard control and the locale's own week.",
+  "components/dialog": "A modal window on a dimmed backdrop – content that scrolls under a fixed header and footer, focus kept inside, a sheet on phones, and an AlertDialog to confirm with a red button.",
+  "components/dropdown-menu": "Actions and choices behind any trigger – icons, shortcuts, checks, red items and submenus, a gliding highlight, type-ahead and the full menu keyboard.",
+  "components/empty-state": "What a list, table or panel shows while it has nothing yet – an icon on a soft tile, a title, one line and a button for the first step, framed or bare.",
+  "components/filter-menu": "Grouped filters with removable chips, collapsible checkbox groups, Clear all and full keyboard control.",
+  "components/decision-inbox": "Open decisions with two quick answers each – answered ones confirm and fold away.",
   "components/agent-checkpoints": "A run shown as rewindable checkpoints, with new attempts branching off earlier steps.",
   "components/agent-crew": "A live tree of agents showing their work, context usage, and handoffs between cards.",
   "components/agent-cursors": "Agents working in a document like teammates in a multiplayer editor – live pointers with names, suggestions typed letter by letter and comments beside the page.",
@@ -86,6 +103,18 @@ const demoDescriptions: Record<string, string> = {
   "components/run-controls": "Every control a running agent needs, in one composer – stop it, resume from the word it stopped at, retry, steer it mid-answer or queue what’s next, with Chat or Act.",
   "components/setup-guide": "Onboarding panel with a progress bar and collapsible task groups that strike through when done.",
   "components/rate-limit-planner": "Plan when your agents run so they stay under the API’s rate limit – the day’s load as a line chart, one row per run to drag; Spread out lowers the peak, overflow hatched red.",
+  "illustrations/voice-capture": "A dictation panel while someone speaks – the voice in a quiet well as thin bars rising and falling with the loudness, the time ticking, a soft color glow beneath it.",
+  "illustrations/model-menu": "A model picker – DeepSeek, GPT, Claude, Gemini and more with their marks, a pink band gliding to the picked one, its right edge and foot fading into the page.",
+  "illustrations/outreach-branches": "Lines branching out to Gmail, Slack and Notion with colored pulses flowing down.",
+  "illustrations/glow-keyboard": "An AI chat input that types itself over a glass keyboard – every key press sends a wave up the shifting gradient floor, and typing yourself takes over.",
+  "illustrations/inspect-agent-card": "An agent card seen like a selection in a design tool – tilted back, with a blue frame, spacing numbers and a red guide walking through its rows.",
+  "motion/blur-crossfade": "A release card whose button and notes blur out and in as they change – the box morphs between their sizes, with a soft spring and no layout jump.",
+  "motion/gradient-floor": "A blurred colour gradient that glows up from the bottom edge – two layers drift and morph against each other while on screen, still under reduced motion.",
+  "motion/gradient-text": "Letters cut from a liquid, ever-flowing gradient – the colour sweeps across the word the first time it is seen, on real selectable text.",
+  "motion/tilt-card": "A membership card that tilts in 3D towards the pointer, with a soft glare that follows it and a smooth spring back when the pointer leaves.",
+  "motion/grid-background": "A fine line grid that drifts slowly behind your content and fades out towards the edges",
+  "motion/number-ticker": "Odometer-style numbers",
+  "motion/shimmer-loader": "Skeleton blocks that share one soft light sweep, plus shimmering text for “Thinking…” states",
 };
 
 export const itemKey = (item: CatalogItem) => `${item.section}/${item.id}`;
@@ -95,8 +124,11 @@ export const isReady = (item: CatalogItem) => Boolean(item.stylePath || demoDesc
 export const catalog: CatalogItem[] = manifest as CatalogItem[];
 export const readyCount = catalog.filter(isReady).length;
 export const freeCount = catalog.filter((item) => item.access === "free").length;
+
+// One canonical order shared by the sidebar, the library and the manager.
+export const sortedCatalog = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
 export const catalogGroups = sections.map((group) => ({
   ...group,
-  entries: catalog.filter((item) => item.section === group.id),
+  entries: sortedCatalog.filter((item) => item.section === group.id),
 }));
 export type CatalogSection = "all" | (typeof sections)[number]["id"];

@@ -1,8 +1,22 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
-import { LogoMarquee } from "../catalog/code/blocks/logo-marquee";
-import { TestimonialWall } from "../catalog/code/blocks/testimonial-wall";
+import { type ReactNode } from "react";
+import { LogoMarqueeDemo } from "../catalog/code/blocks/logo-marquee/demo";
+import TestimonialWallDemo from "../catalog/code/blocks/testimonial-wall/demo";
+import PricingPlansDemo from "../catalog/code/blocks/pricing-plans/demo";
+import TaskBoardDemo from "../catalog/code/blocks/task-board/demo";
+import RunInspectorDemo from "../catalog/code/blocks/run-inspector/demo";
+import { AgentGallery } from "../catalog/code/blocks/agent-gallery";
+import AgentOverviewDemo from "../catalog/code/blocks/agent-overview";
+import { AppDirectory } from "../catalog/code/blocks/app-directory";
+import { ClientContext } from "../catalog/code/blocks/client-context";
+import InvoiceCreditDemo from "../catalog/code/blocks/invoice-credit";
+import KpiBoardDemo from "../catalog/code/blocks/kpi-board";
+import LiveSessionDemo from "../catalog/code/blocks/live-session/demo";
+import MetricsDashboardDemo from "../catalog/code/blocks/metrics-dashboard/demo";
+import MissionControlDemo from "../catalog/code/blocks/mission-control/demo";
+import RevenueChatDemo from "../catalog/code/blocks/revenue-chat/demo";
+import MissionTimelineDemo from "../catalog/code/blocks/mission-timeline/demo";
 import { AgentCheckpoints } from "../catalog/code/components/agent-checkpoints";
 import { AgentCrew } from "../catalog/code/components/agent-crew";
 import AgentCursorsDemo from "../catalog/code/components/agent-cursors/demo";
@@ -48,8 +62,8 @@ import HandoffRelayDemo from "../catalog/code/components/handoff-relay";
 import HandoffSwimlanesDemo from "../catalog/code/components/handoff-swimlanes/demo";
 import InlineDiffDemo from "../catalog/code/components/inline-diff/demo";
 import IntegrationPickerDemo from "../catalog/code/components/integration-picker/demo";
-import IntegrationSettingsDemo from "../catalog/code/components/integration-settings";
-import JudgeBracketDemo from "../catalog/code/components/judge-bracket";
+import IntegrationSettingsDemo from "../catalog/code/components/integration-settings/demo";
+import JudgeBracketDemo from "../catalog/code/components/judge-bracket/demo";
 import AutonomyDialDemo from "../catalog/code/components/autonomy-dial";
 import AwaySummaryDemo from "../catalog/code/components/away-summary";
 import CitedAnswerDemo from "../catalog/code/components/cited-answer";
@@ -72,35 +86,36 @@ import FanOutGridDemo from "../catalog/code/components/fan-out-grid";
 import AgentMonitorDemo from "../catalog/code/components/agent-monitor";
 import AgentQueueDemo from "../catalog/code/components/agent-queue";
 import AgentSequenceDemo from "../catalog/code/components/agent-sequence/demo";
-import { Avatar, AvatarGroup } from "../catalog/code/components/avatar";
-import { Badge } from "../catalog/code/components/badge";
-import { Breadcrumb } from "../catalog/code/components/breadcrumb";
-import { Button } from "../catalog/code/components/button";
-import { Card, CardContent, CardHeader } from "../catalog/code/components/card";
-import { ChangeSummary } from "../catalog/code/components/change-summary";
-import { Checkbox } from "../catalog/code/components/checkbox";
-import { CodeBlock } from "../catalog/code/components/code-block";
-import { ColorPicker } from "../catalog/code/components/color-picker";
-import { CommentThread } from "../catalog/code/components/comment-thread";
-import { ContextMenu } from "../catalog/code/components/context-menu";
-import { DatePicker } from "../catalog/code/components/date-picker";
-import { DecisionInbox } from "../catalog/code/components/decision-inbox";
-import { Dialog } from "../catalog/code/components/dialog";
-import { DropdownMenu } from "../catalog/code/components/dropdown-menu";
+import AvatarDemo from "../catalog/code/components/avatar/demo";
+import BadgeDemo from "../catalog/code/components/badge/demo";
+import BreadcrumbDemo from "../catalog/code/components/breadcrumb/demo";
+import ButtonDemo from "../catalog/code/components/button/demo";
+import CardDemo from "../catalog/code/components/card/demo";
+import ChangeSummaryDemo from "../catalog/code/components/change-summary/demo";
+import CheckboxDemo from "../catalog/code/components/checkbox/demo";
+import CodeBlockDemo from "../catalog/code/components/code-block/demo";
+import ColorPickerDemo from "../catalog/code/components/color-picker/demo";
+import CommentThreadDemo from "../catalog/code/components/comment-thread/demo";
+import ContextMenuDemo from "../catalog/code/components/context-menu/demo";
+import DatePickerDemo from "../catalog/code/components/date-picker/demo";
+import DecisionInboxDemo from "../catalog/code/components/decision-inbox/demo";
+import DialogDemo from "../catalog/code/components/dialog/demo";
+import DropdownMenuDemo from "../catalog/code/components/dropdown-menu/demo";
 import { EmailDraft } from "../catalog/code/components/email-draft";
-import { EmptyState } from "../catalog/code/components/empty-state";
-import { FilterMenu } from "../catalog/code/components/filter-menu";
-import { FormField } from "../catalog/code/components/form-field";
-import { HoverCard } from "../catalog/code/components/hover-card";
+import EmptyStateDemo from "../catalog/code/components/empty-state/demo";
+import FilterMenuDemo from "../catalog/code/components/filter-menu/demo";
+import FormFieldDemo from "../catalog/code/components/form-field/demo";
+import HoverCardDemo from "../catalog/code/components/hover-card/demo";
+import IconButtonDemo from "../catalog/code/components/icon-button/demo";
 import { IconButton } from "../catalog/code/components/icon-button";
-import { Kbd } from "../catalog/code/components/kbd";
-import { MessageActions } from "../catalog/code/components/message-actions";
-import { NotificationStack } from "../catalog/code/components/notification-stack";
-import { NumberInput } from "../catalog/code/components/number-input";
-import { OtpInput } from "../catalog/code/components/otp-input";
-import { Pagination } from "../catalog/code/components/pagination";
-import { Popover } from "../catalog/code/components/popover";
-import { ProfileMenu } from "../catalog/code/components/profile-menu";
+import KbdDemo from "../catalog/code/components/kbd/demo";
+import MessageActionsDemo from "../catalog/code/components/message-actions/demo";
+import NotificationStackDemo from "../catalog/code/components/notification-stack/demo";
+import NumberInputDemo from "../catalog/code/components/number-input/demo";
+import OtpInputDemo from "../catalog/code/components/otp-input/demo";
+import PaginationDemo from "../catalog/code/components/pagination/demo";
+import PopoverDemo from "../catalog/code/components/popover/demo";
+import ProfileMenuDemo from "../catalog/code/components/profile-menu/demo";
 import { ProgressTracker } from "../catalog/code/components/progress-tracker";
 import { Rating } from "../catalog/code/components/rating";
 import { ReactionBar } from "../catalog/code/components/reaction-bar";
@@ -124,17 +139,17 @@ import { ToolCallCard } from "../catalog/code/components/tool-call-card";
 import { Tooltip } from "../catalog/code/components/tooltip";
 import { TreeView } from "../catalog/code/components/tree-view";
 import { KpiChart } from "../catalog/code/components/kpi-chart";
-import { LatencyRange } from "../catalog/code/components/latency-range";
-import { MemoryGraph } from "../catalog/code/components/memory-graph";
-import { MemoryPanel } from "../catalog/code/components/memory-panel";
-import { MeteringChart } from "../catalog/code/components/metering-chart";
-import { ModelPicker } from "../catalog/code/components/model-picker";
-import { ModelRouter } from "../catalog/code/components/model-router";
+import LatencyRangeDemo from "../catalog/code/components/latency-range/demo";
+import MemoryGraphDemo from "../catalog/code/components/memory-graph/demo";
+import MemoryPanelDemo from "../catalog/code/components/memory-panel/demo";
+import MeteringChartDemo from "../catalog/code/components/metering-chart/demo";
+import ModelPickerDemo from "../catalog/code/components/model-picker/demo";
+import ModelRouterDemo from "../catalog/code/components/model-router/demo";
 import { ModelUsage } from "../catalog/code/components/model-usage";
-import { ParallelAttempts } from "../catalog/code/components/parallel-attempts";
-import { PermissionRequest } from "../catalog/code/components/permission-request";
-import { PetriNet } from "../catalog/code/components/petri-net";
-import { PlanVsActual } from "../catalog/code/components/plan-vs-actual";
+import ParallelAttemptsDemo from "../catalog/code/components/parallel-attempts/demo";
+import PermissionRequestDemo from "../catalog/code/components/permission-request/demo";
+import PetriNetDemo from "../catalog/code/components/petri-net/demo";
+import PlanVsActualDemo from "../catalog/code/components/plan-vs-actual/demo";
 import { ProjectCard } from "../catalog/code/components/project-card";
 import { PromptLibrary } from "../catalog/code/components/prompt-library";
 import { RateLimitPlanner } from "../catalog/code/components/rate-limit-planner";
@@ -161,28 +176,45 @@ import { TraceWaterfall } from "../catalog/code/components/trace-waterfall";
 import { TrendChart } from "../catalog/code/components/trend-chart";
 import { UsageMeter } from "../catalog/code/components/usage-meter";
 import { VoiceSession } from "../catalog/code/components/voice-session";
-import { AgentTeam } from "../catalog/code/illustrations/agent-team";
-import { CoverFlow } from "../catalog/code/illustrations/cover-flow";
+import { AgentMode } from "../catalog/code/illustrations/agent-mode";
+import AgentTeamDemo from "../catalog/code/illustrations/agent-team/demo";
+import CoverFlowDemo from "../catalog/code/illustrations/cover-flow/demo";
 import { EmptyCalendar } from "../catalog/code/illustrations/empty-calendar";
 import { EnrichmentOrbit } from "../catalog/code/illustrations/enrichment-orbit";
-import { FrostCloud } from "../catalog/code/illustrations/frost-cloud";
+import { GlassFolder } from "../catalog/code/illustrations/glass-folder";
+import FrostCloudDemo from "../catalog/code/illustrations/frost-cloud/demo";
 import { GhostedChat } from "../catalog/code/illustrations/ghosted-chat";
-import { GlowCloud } from "../catalog/code/illustrations/glow-cloud";
+import GlowCloudDemo from "../catalog/code/illustrations/glow-cloud/demo";
 import { IntegrationBeam } from "../catalog/code/illustrations/integration-beam";
+import IntegrationFlowDemo from "../catalog/code/illustrations/integration-flow/demo";
 import { IntegrationGrid } from "../catalog/code/illustrations/integration-grid";
 import { LayerStack } from "../catalog/code/illustrations/layer-stack";
 import { LeadSourcing } from "../catalog/code/illustrations/lead-sourcing";
 import { LogoCluster } from "../catalog/code/illustrations/logo-cluster";
+import { ModelMenu } from "../catalog/code/illustrations/model-menu";
 import { ModelOrbit } from "../catalog/code/illustrations/model-orbit";
 import { ModelWheel } from "../catalog/code/illustrations/model-wheel";
+import { OutreachBranches } from "../catalog/code/illustrations/outreach-branches";
+import { ProjectFlow } from "../catalog/code/illustrations/project-flow";
+import { ProgressPill } from "../catalog/code/illustrations/progress-pill";
 import { RegionDach } from "../catalog/code/illustrations/region-dach";
 import { SideFolder } from "../catalog/code/illustrations/side-folder";
 import { TabOverload } from "../catalog/code/illustrations/tab-overload";
 import { TeamInvite } from "../catalog/code/illustrations/team-invite";
-import { GridBackground } from "../catalog/code/motion/grid-background";
-import { NumberTicker } from "../catalog/code/motion/number-ticker";
-import { ShimmerText } from "../catalog/code/motion/shimmer-loader";
-import { TextReveal } from "../catalog/code/motion/text-reveal";
+import { VoiceCapture } from "../catalog/code/illustrations/voice-capture";
+import { VoiceOrb } from "../catalog/code/illustrations/voice-orb";
+import { WorldMapContinental } from "../catalog/code/illustrations/world-map";
+import GlowKeyboardDemo from "../catalog/code/illustrations/glow-keyboard/demo";
+import InspectAgentCardDemo from "../catalog/code/illustrations/inspect-agent-card/demo";
+import { InspectComposer } from "../catalog/code/illustrations/inspect-composer";
+import { GridBackgroundDemo } from "../catalog/code/motion/grid-background/demo";
+import { NumberTickerDemo } from "../catalog/code/motion/number-ticker/demo";
+import { ShimmerLoaderDemo } from "../catalog/code/motion/shimmer-loader/demo";
+import { TextRevealDemo } from "../catalog/code/motion/text-reveal/demo";
+import BlurCrossfadeDemo from "../catalog/code/motion/blur-crossfade/demo";
+import GradientFloorDemo from "../catalog/code/motion/gradient-floor/demo";
+import GradientTextDemo from "../catalog/code/motion/gradient-text/demo";
+import TiltCardDemo from "../catalog/code/motion/tilt-card/demo";
 import AiAnswerDemo from "../catalog/code/components/ai-answer";
 import ChatComposerDemo from "../catalog/code/components/chat-composer";
 import ThinkingStateDemo from "../catalog/code/components/thinking-state/demo";
@@ -190,38 +222,12 @@ import WritingAssistantDemo from "../catalog/code/components/writing-assistant";
 import { Icon } from "./icons";
 
 const options = [{ value: "overview", label: "Overview" }, { value: "activity", label: "Activity" }, { value: "tasks", label: "Tasks" }];
-const menu = [{ label: "Open project" }, { label: "Duplicate" }, { label: "Archive", danger: true }];
 const avatar = "/catalog/demo-avatar.svg";
 const panel = "w-72 max-w-full";
 
-function PaginationExample() {
-  const [page, setPage] = useState(2);
-  return <Pagination compact page={page} pageCount={7} onPageChange={setPage} />;
-}
-
-function PopoverExample() {
-  const [open, setOpen] = useState(false);
-  const anchor = useRef<HTMLButtonElement>(null);
-  return <><Button ref={anchor} onClick={() => setOpen(!open)}>Project settings</Button><Popover anchor={anchor} open={open} onClose={() => setOpen(false)} title="Settings">Review project preferences.</Popover></>;
-}
-
-function BadgeExample() {
-  const runs = [
-    { name: "Sync invoices to the dashboard", time: "Started 2 min ago", status: <Badge tone="info" live>Running</Badge> },
-    { name: "Draft replies for the support queue", time: "Waiting for review", status: <Badge tone="warning" dot>Needs you</Badge> },
-    { name: "Prepare the weekly usage report", time: "Finished 12 min ago", status: <Badge tone="success" dot>Done</Badge> },
-  ];
-  return (
-    <div className="w-[25rem] max-w-full rounded-xl border border-line bg-canvas text-[13px]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3 text-xs text-muted"><span className="flex items-center gap-1.5">RUNS <Badge count={runs.length} /></span><span className="flex items-center gap-1.5">Needs you <Badge tone="warning" count={104} /></span></div>
-      <ul className="space-y-3 px-4 py-3">
-        {runs.map(({ name, time, status }) => <li key={name} className="flex items-center justify-between gap-2"><div className="min-w-0"><p className="truncate font-medium">{name}</p><p className="text-xs text-muted">{time}</p></div>{status}</li>)}
-      </ul>
-    </div>
-  );
-}
-
 const examples: Record<string, ReactNode> = {
+  "blocks/mission-control": <MissionControlDemo />,
+  "blocks/mission-timeline": <MissionTimelineDemo />,
   "components/agent-checkpoints": <AgentCheckpoints />,
   "components/agent-cursors": <AgentCursorsDemo />,
   "components/agent-finder": <AgentFinderDemo />,
@@ -294,38 +300,48 @@ const examples: Record<string, ReactNode> = {
   "components/chat-composer": <ChatComposerDemo />,
   "components/thinking-state": <ThinkingStateDemo />,
   "components/writing-assistant": <WritingAssistantDemo />,
-  "blocks/logo-marquee": <LogoMarquee logos={[{ name: "Confluence", svg: <Icon name="logo" /> }, { name: "Studio", svg: <Icon name="grid" /> }, { name: "Orbit", svg: <Icon name="sun" /> }]} labels="beside" />,
-  "blocks/testimonial-wall": <TestimonialWall columns={1} items={[{ name: "Jamie Park", role: "Designer", quote: "We found what we needed in minutes." }, { name: "Alex Lane", role: "Engineer", quote: "It fits right into our workflow." }]} />,
-  "components/avatar": <AvatarGroup><Avatar name="Taylor Chen" status="online" /><Avatar name="Jamie Park" /><Avatar name="Build agent" kind="agent" working /></AvatarGroup>,
-  "components/badge": <BadgeExample />,
-  "components/breadcrumb": <Breadcrumb items={[{ label: "Workspace" }, { label: "Projects" }, { label: "Agent run" }]} />,
-  "components/button": <div className="flex gap-2"><Button variant="secondary">Cancel</Button><Button>Run agent</Button></div>,
-  "components/card": <Card className={panel}><CardHeader title="Weekly report" description="Last updated just now" /><CardContent>Everything is up to date.</CardContent></Card>,
-  "components/change-summary": <ChangeSummary title="This week" changes={[{ label: "Runs", change: "+18%", tone: "good", direction: "up" }, { label: "Spend", change: "−4%", tone: "good", direction: "down" }]} />,
-  "components/checkbox": <Checkbox label="Notify me when finished" description="Get a notification for each run." defaultChecked />,
-  "components/code-block": <div className={panel}><CodeBlock code={'const result = await run("summary");\nconsole.log(result);'} filename="run.ts" language="ts" showLineNumbers /></div>,
-  "components/color-picker": <ColorPicker defaultValue="#3b82f6" label="Accent color" showValue />,
-  "components/comment-thread": <div className={panel}><CommentThread title="Run notes" currentUser={{ name: "Taylor" }} messages={[{ id: "1", author: { name: "Jamie" }, createdAt: 0, text: "The report is ready for review." }]} /></div>,
-  "components/context-menu": <ContextMenu items={menu}><div tabIndex={0} className="rounded-xl border border-dashed border-line px-8 py-6 text-sm">Right-click here</div></ContextMenu>,
-  "components/date-picker": <DatePicker label="Due date" defaultValue={new Date(2026, 0, 12)} />,
-  "components/decision-inbox": <DecisionInbox decisions={[{ id: "1", title: "Publish the report?", detail: "The weekly report is ready for review.", primary: "Approve", secondary: "Reject" }]} />,
-  "components/dialog": <Dialog title="Start a run" trigger={<Button>Open dialog</Button>}>The agent will prepare a summary.</Dialog>,
-  "components/dropdown-menu": <DropdownMenu items={menu} trigger={({ triggerProps }) => <Button variant="secondary" {...triggerProps}>Actions</Button>} />,
+  "blocks/invoice-credit": <InvoiceCreditDemo />,
+  "blocks/kpi-board": <KpiBoardDemo />,
+  "blocks/live-session": <LiveSessionDemo />,
+  "blocks/metrics-dashboard": <MetricsDashboardDemo />,
+  "blocks/revenue-chat": <RevenueChatDemo />,
+  "blocks/app-directory": <AppDirectoryDemo />,
+  "blocks/client-context": <ClientContextDemo />,
+  "blocks/logo-marquee": <LogoMarqueeDemo />,
+  "blocks/testimonial-wall": <TestimonialWallDemo />,
+  "blocks/pricing-plans": <PricingPlansDemo />,
+  "blocks/task-board": <TaskBoardDemo />,
+  "blocks/run-inspector": <RunInspectorDemo />,
+  "components/avatar": <AvatarDemo />,
+  "components/badge": <BadgeDemo />,
+  "components/breadcrumb": <BreadcrumbDemo />,
+  "components/button": <ButtonDemo />,
+  "components/card": <CardDemo />,
+  "components/change-summary": <ChangeSummaryDemo />,
+  "components/checkbox": <CheckboxDemo />,
+  "components/code-block": <CodeBlockDemo />,
+  "components/color-picker": <ColorPickerDemo />,
+  "components/comment-thread": <CommentThreadDemo />,
+  "components/context-menu": <ContextMenuDemo />,
+  "components/date-picker": <DatePickerDemo />,
+  "components/decision-inbox": <DecisionInboxDemo />,
+  "components/dialog": <DialogDemo />,
+  "components/dropdown-menu": <DropdownMenuDemo />,
   "components/email-draft": <EmailDraft reference="INV-1024" account="Orbit Studio" amount="$180" />,
-  "components/empty-state": <EmptyState title="No runs yet" text="Start an agent run to see its progress here." action={<Button>Start a run</Button>} />,
-  "components/filter-menu": <FilterMenu groups={[{ id: "status", label: "Status", options: options.map(({ value, label }) => ({ id: value, value, label })) }]} />,
-  "components/form-field": <FormField label="Agent name" hint="A name your team will recognize.">{(props) => <input {...props} placeholder="Example agent" className="rounded-lg border border-line bg-canvas px-3 py-2 text-sm" />}</FormField>,
-  "components/hover-card": <HoverCard content={<span className="p-2 text-sm">Confluence workspace</span>}><Button variant="secondary">Hover me</Button></HoverCard>,
-  "components/icon-button": <IconButton icon={<Icon name="copy" />} label="Copy" variant="secondary" />,
-  "components/kbd": <Kbd keys={["Ctrl", "K"]} />,
-  "components/message-actions": <MessageActions text="Here’s your weekly report." versions={3} />,
-  "components/notification-stack": <NotificationStack notices={[{ id: "1", title: "Run complete", text: "Your report is ready." }, { id: "2", title: "New comment", text: "Jamie left a note." }]} />,
-  "components/number-input": <NumberInput label="Daily limit" defaultValue={120} min={0} max={500} />,
-  "components/otp-input": <OtpInput label="Verification code" defaultValue="42" separator />,
-  "components/pagination": <PaginationExample />,
-  "components/popover": <PopoverExample />,
-  "components/profile-menu": <ProfileMenu name="Jamie Park" email="jamie@example.com" />,
-  "components/progress-tracker": <ProgressTracker title="Preparing report" steps={[{ id: "1", label: "Read sources", done: true }, { id: "2", label: "Summarize results" }]} />,
+  "components/empty-state": <EmptyStateDemo />,
+  "components/filter-menu": <FilterMenuDemo />,
+  "components/form-field": <FormFieldDemo />,
+  "components/hover-card": <HoverCardDemo />,
+  "components/icon-button": <IconButtonDemo />,
+  "components/kbd": <KbdDemo />,
+  "components/message-actions": <MessageActionsDemo />,
+  "components/notification-stack": <NotificationStackDemo />,
+  "components/number-input": <NumberInputDemo />,
+  "components/otp-input": <OtpInputDemo />,
+  "components/pagination": <PaginationDemo />,
+  "components/popover": <PopoverDemo />,
+  "components/profile-menu": <ProfileMenuDemo />,
+  "components/progress-tracker": <ProgressTracker steps={[{ id: "tools", label: "Connect your tools" }, { id: "notify", label: "Turn on notifications" }, { id: "updates", label: "Catch up on blockers" }, { id: "priorities", label: "Summarize priorities" }, { id: "project", label: "Create a project", done: true }]} autoPlay />,
   "components/rating": <Rating defaultValue={4} />,
   "components/reaction-bar": <ReactionBar />,
   "components/resizable": <ResizablePanelGroup className="h-24 w-72 rounded-lg border border-line"><ResizablePanel className="grid place-items-center">Sources</ResizablePanel><ResizableHandle /><ResizablePanel className="grid place-items-center">Result</ResizablePanel></ResizablePanelGroup>,
@@ -348,17 +364,17 @@ const examples: Record<string, ReactNode> = {
   "components/tooltip": <Tooltip content="Copy to clipboard" shortcut="Ctrl+C"><IconButton icon={<Icon name="copy" />} label="Copy" /></Tooltip>,
   "components/tree-view": <TreeView defaultExpanded={["docs"]} items={[{ id: "docs", label: "Documents", children: [{ id: "notes", label: "notes.md" }, { id: "report", label: "report.md" }] }]} aria-label="Files" />,
   "components/kpi-chart": <KpiChart />,
-  "components/latency-range": <LatencyRange />,
-  "components/memory-graph": <MemoryGraph />,
-  "components/memory-panel": <MemoryPanel />,
-  "components/metering-chart": <MeteringChart />,
-  "components/model-picker": <ModelPicker />,
-  "components/model-router": <ModelRouter />,
+  "components/latency-range": <LatencyRangeDemo />,
+  "components/memory-graph": <MemoryGraphDemo />,
+  "components/memory-panel": <MemoryPanelDemo />,
+  "components/metering-chart": <MeteringChartDemo />,
+  "components/model-picker": <ModelPickerDemo />,
+  "components/model-router": <ModelRouterDemo />,
   "components/model-usage": <ModelUsage />,
-  "components/parallel-attempts": <ParallelAttempts />,
-  "components/permission-request": <PermissionRequest />,
-  "components/petri-net": <PetriNet />,
-  "components/plan-vs-actual": <PlanVsActual />,
+  "components/parallel-attempts": <ParallelAttemptsDemo />,
+  "components/permission-request": <PermissionRequestDemo />,
+  "components/petri-net": <PetriNetDemo />,
+  "components/plan-vs-actual": <PlanVsActualDemo />,
   "components/project-card": <ProjectCard />,
   "components/prompt-library": <PromptLibrary />,
   "components/rate-limit-planner": <RateLimitPlanner />,
@@ -372,7 +388,7 @@ const examples: Record<string, ReactNode> = {
   "components/run-window": <RunWindow />,
   "components/running-now": <RunningNow />,
   "components/scheduled-runs": <ScheduledRuns />,
-  "components/setup-guide": <SetupGuide />,
+  "components/setup-guide": <SetupGuide onEdit={() => {}} />,
   "components/stat-card": <StatCard />,
   "components/stepper-form": <StepperForm />,
   "components/toaster": <Toaster />,
@@ -385,30 +401,67 @@ const examples: Record<string, ReactNode> = {
   "components/trend-chart": <TrendChart />,
   "components/usage-meter": <UsageMeter />,
   "components/voice-session": <VoiceSession />,
-  "illustrations/agent-team": <AgentTeam members={[{ role: "Research", avatar }, { role: "Review", avatar }, { role: "Plan", avatar }]} />,
-  "illustrations/cover-flow": <CoverFlow itemWidth={128} itemHeight={150} items={options.map(({ value, label }) => ({ id: value, title: label, cover: <div className="grid size-full place-items-center bg-accent/20 font-medium">{label}</div> }))} />,
+  "illustrations/agent-mode": <AgentMode />,
+  "illustrations/agent-team": <AgentTeamDemo />,
+  "illustrations/cover-flow": <CoverFlowDemo />,
   "illustrations/empty-calendar": <EmptyCalendar />,
-  "illustrations/enrichment-orbit": <EnrichmentOrbit />,
-  "illustrations/frost-cloud": <FrostCloud followPointer={false} />,
-  "illustrations/ghosted-chat": <GhostedChat />,
-  "illustrations/glow-cloud": <GlowCloud followPointer={false} />,
+  "illustrations/enrichment-orbit": <div className="w-full max-w-[560px]"><EnrichmentOrbit /></div>,
+  "illustrations/frost-cloud": <FrostCloudDemo />,
+  "illustrations/ghosted-chat": <div className="w-full max-w-[560px]"><GhostedChat /></div>,
+  "illustrations/glow-cloud": <GlowCloudDemo />,
   "illustrations/integration-beam": <IntegrationBeam />,
+  "illustrations/integration-flow": <IntegrationFlowDemo />,
   "illustrations/integration-grid": <IntegrationGrid />,
-  "illustrations/layer-stack": <LayerStack />,
+  "illustrations/layer-stack": <div className="w-full max-w-[560px]"><LayerStack /></div>,
   "illustrations/lead-sourcing": <LeadSourcing />,
   "illustrations/logo-cluster": <LogoCluster />,
+  "illustrations/model-menu": <ModelMenu />,
   "illustrations/model-orbit": <ModelOrbit />,
   "illustrations/model-wheel": <ModelWheel />,
-  "illustrations/region-dach": <RegionDach />,
+  "illustrations/outreach-branches": <div className="w-full max-w-[560px]"><OutreachBranches /></div>,
+  "illustrations/region-dach": <div className="w-full max-w-[560px]"><RegionDach /></div>,
+  "illustrations/glass-folder": <div className="w-full max-w-[560px]"><GlassFolder /></div>,
+  "illustrations/glow-keyboard": <GlowKeyboardDemo />,
+  "illustrations/inspect-agent-card": <InspectAgentCardDemo />,
+  "illustrations/inspect-composer": <InspectComposer />,
   "illustrations/side-folder": <SideFolder />,
-  "illustrations/tab-overload": <TabOverload />,
-  "illustrations/team-invite": <TeamInvite avatars={[{ src: avatar, name: "Taylor" }, { src: avatar, name: "Jamie" }, { src: avatar, name: "Alex" }]} />,
-  "motion/grid-background": <div className="relative isolate grid h-40 w-64 place-items-center overflow-hidden rounded-xl"><GridBackground><span className="font-medium">Agent workspace</span></GridBackground></div>,
-  "motion/number-ticker": <span className="text-4xl tabular-nums"><NumberTicker value={2348} /></span>,
-  "motion/shimmer-loader": <ShimmerText>Reading sources…</ShimmerText>,
-  "motion/text-reveal": <TextReveal text="Your report is ready." className="text-lg font-medium" />,
+  "illustrations/tab-overload": <div style={{ width: "min(100%, 560px)" }}><TabOverload /></div>,
+  "illustrations/project-flow": <ProjectFlow />,
+  "illustrations/progress-pill": <ProgressPill />,
+  "illustrations/team-invite": <div style={{ width: "min(100%, 560px)" }}><TeamInvite avatars={[{ src: avatar, name: "Taylor" }, { src: avatar, name: "Jamie" }, { src: avatar, name: "Alex" }]} /></div>,
+  "illustrations/voice-capture": <VoiceCapture />,
+  "illustrations/voice-orb": <VoiceOrb />,
+  "illustrations/world-map": <WorldMapContinental />,
+  "motion/blur-crossfade": <BlurCrossfadeDemo />,
+  "motion/gradient-floor": <GradientFloorDemo />,
+  "motion/gradient-text": <GradientTextDemo />,
+  "motion/grid-background": <GridBackgroundDemo />,
+  "motion/number-ticker": <NumberTickerDemo />,
+  "motion/shimmer-loader": <ShimmerLoaderDemo />,
+  "motion/text-reveal": <TextRevealDemo />,
+  "motion/tilt-card": <TiltCardDemo />,
 };
 
+/** The gallery sizes its container queries from its own width, so the demo needs
+ *  the same 1200px frame that the Affect UI preview uses; zoomed to fit the stage. */
+function AgentGalleryDemo({ thumbnail }: { thumbnail?: boolean }) {
+  return (
+    <div style={{ width: 1200, zoom: thumbnail ? 0.22 : 0.69 }}>
+      <AgentGallery />
+    </div>
+  );
+}
+
+/** Both blocks switch layout at container widths; keep the 900px frame the
+ *  Affect UI preview uses and zoom it to fit the catalog stage. */
+function AppDirectoryDemo() {
+  return <div style={{ width: 900, zoom: 0.85 }}><AppDirectory /></div>;
+}
+
+function ClientContextDemo() {
+  return <div style={{ width: 900, zoom: 0.85 }}><ClientContext /></div>;
+}
+
 export default function CatalogExample({ item, thumbnail }: { item: string; thumbnail?: boolean }) {
-  return <div data-example={item} className="grid w-full min-w-0 max-w-full grid-cols-1 place-items-center">{item === "components/agent-crew" ? <AgentCrew thumbnail={thumbnail} /> : examples[item] ?? "Preview unavailable."}</div>;
+  return <div data-example={item} className="grid w-full min-w-0 max-w-full grid-cols-1 place-items-center">{item === "components/agent-crew" ? <AgentCrew thumbnail={thumbnail} /> : item === "blocks/agent-gallery" ? <AgentGalleryDemo thumbnail={thumbnail} /> : item === "blocks/agent-overview" ? <AgentOverviewDemo thumbnail={thumbnail} /> : item === "blocks/invoice-credit" ? <InvoiceCreditDemo thumbnail={thumbnail} /> : item === "blocks/kpi-board" ? <KpiBoardDemo thumbnail={thumbnail} /> : examples[item] ?? "Preview unavailable."}</div>;
 }
