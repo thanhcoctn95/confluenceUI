@@ -150,7 +150,7 @@ import ParallelAttemptsDemo from "../catalog/code/components/parallel-attempts/d
 import PermissionRequestDemo from "../catalog/code/components/permission-request/demo";
 import PetriNetDemo from "../catalog/code/components/petri-net/demo";
 import PlanVsActualDemo from "../catalog/code/components/plan-vs-actual/demo";
-import { ProjectCard } from "../catalog/code/components/project-card";
+import ProjectCardDemo from "../catalog/code/components/project-card/demo";
 import { PromptLibrary } from "../catalog/code/components/prompt-library";
 import { RateLimitPlanner } from "../catalog/code/components/rate-limit-planner";
 import { ReasoningSummary } from "../catalog/code/components/reasoning-summary";
@@ -375,7 +375,7 @@ const examples: Record<string, ReactNode> = {
   "components/permission-request": <PermissionRequestDemo />,
   "components/petri-net": <PetriNetDemo />,
   "components/plan-vs-actual": <PlanVsActualDemo />,
-  "components/project-card": <ProjectCard />,
+  "components/project-card": <ProjectCardDemo />,
   "components/prompt-library": <PromptLibrary />,
   "components/rate-limit-planner": <RateLimitPlanner />,
   "components/reasoning-summary": <ReasoningSummary />,

@@ -84,7 +84,7 @@
   "components/rating": "waiting",
   "components/rate-limit-planner": "waiting",
   "components/prompt-library": "waiting",
-  "components/project-card": "waiting",
+  "components/project-card": "ready",
   "components/progress-tracker": "done",
   "components/profile-menu": "done",
   "components/popover": "done",

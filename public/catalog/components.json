@@ -1427,8 +1427,13 @@
     "codePath": "/catalog/code/components/project-card/index.tsx",
     "access": "pro",
     "status": "ready",
+    "stylePath": "/catalog/code/components/project-card/index.css",
     "description": "A two-line project summary that quietly unfolds on hover – a progress ring with one segment per subtask, a people filter and a status picker, all linked by hover",
-    "sourceFiles": ["/catalog/code/components/project-card/index.tsx"]
+    "sourceFiles": [
+      "/catalog/code/components/project-card/index.tsx",
+      "/catalog/code/components/project-card/index.css",
+      "/catalog/code/components/project-card/demo.tsx"
+    ]
   },
   {
     "id": "prompt-library",
