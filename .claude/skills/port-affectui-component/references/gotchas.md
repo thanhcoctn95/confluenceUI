@@ -33,6 +33,10 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - Components sized by ResizeObserver render nothing in a tab that stopped rendering (a reused Paseo tab can). Check `await new Promise(r => requestAnimationFrame(r))` resolves before measuring; otherwise open a new tab.
 
 ## Things that look like bugs but are environment
+- **The local catalog's theme is the visitor's choice** (`body.light`/`body.dark`, remembered across loads). measure.js now forces `.dark` on `<html>` for the dark pass; any ad-hoc probe must do the same, or "dark" is silently light.
+- **Fonts differ**: the local `/catalog/inter.woff2` isn't the file affectui.com serves, so text above ~14px measures 1–1.5px narrower locally. Confirm with a direct text measurement, then call it noise.
+- **Driving an endless demo deterministically**: clear all intervals/timeouts, then set the demo's own `useState` hooks through the React fiber on the demo wrapper (Run Window: hook 0 = now, hook 1 = window). Or wait with a MutationObserver for a known tick, then clear timers once short crossfade timeouts (~360 ms) have finished.
+- **Freezing a timer-driven demo at an exact state**: find its React component from the demo wrapper, run the effect cleanup that clears the timer, then set the state directly — identically on both pages.
 - **Background Paseo tabs never paint**: screenshots of them are blank, and focus doesn't take. Do the screenshot comparison in a tab brought to the front only at the end, or say it wasn't done.
 - **Background tabs stop painting once a newer tab exists**: no frames means ResizeObserver doesn't fire and CSS animations don't advance, so heights and animations come out wrong. Measure in a freshly opened tab and prove it paints (count `requestAnimationFrame` callbacks during the run).
 - **Background tabs throttle timers to ~1 tick/s** and a non-painting tab freezes `document.timeline` (CSS animations/transitions stay at their start). For timer-driven demos, hold the demo's timers (patch `setTimeout`) and release them one at a time until the wanted state shows — same on both sides; a navigation in an old tab can take 55 s+ to mount, so prefer new tabs.
@@ -47,6 +51,7 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - **Tab zoom**: `devicePixelRatio` ≠ 1 on one tab (Paseo keeps per-origin zoom) gives 19.9976px vs 20px, 0.91px borders, ±1px boxes. Compare DPRs; ignore drift under ~0.15px. A brand-new tab can keep the zoom.
 - **Real mouse over the component**: after `scrollIntoView`, the real pointer may sit on the card, so it looks open "by default" or reopens. Check `root.matches(':hover')` and say so instead of copying that state.
 - **Tailwind preflight** locally sets `border-style: solid` on everything; with width 0 it is invisible. The diff ignores it.
+- **Saving a component file during a local measurement** triggers Fast Refresh: the script keeps a dead root and every later snapshot is garbage. Don't edit while a run is in flight; navigate fresh and re-run.
 - **Fast Refresh** keeps component state across edits; stale state made a working click look broken once. Reload the tab before re-measuring.
 - **Dev server died** mid-session (connection refused): a background command started with the default timeout is stopped after 30 minutes, server included. Start it with the longest timeout; `lsof -iTCP:3000 -sTCP:LISTEN` when in doubt.
 - **The user is using the browser too**: a tab you measured in was suddenly on `/docs#mcp`, and their pointer hovered the card mid-run. Measure in background tabs you opened; watch.js/behavior.js record `hovered` and the compare script warns.
@@ -66,7 +71,7 @@ Read this when a measurement or behavior check gives a surprising result — mos
 These were all found by measuring, not by looking:
 - Root tag `div` vs `section`, an extra `aria-label` on the root.
 - Caption with `<b>` around the name, plus the `.ui-xxx b` rule.
-- `data-x="true"` vs upstream `data-x=""`.
+- `data-x="true"` vs upstream `data-x=""` (Project Card). Other items do render `"true"` upstream (Running Now) — copy upstream's expression, don't apply `flag()` blindly.
 - Escape that closes the component must move focus back to the head toggle (the focused child turned inert).
 - Focus mirrors hover only for keyboard focus (`:focus-visible`), otherwise a click leaves a hover caption stuck.
 - Outside **mouse** clicks close a click-opened component too, not only touch.

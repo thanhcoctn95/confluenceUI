@@ -242,11 +242,12 @@
     "codePath": "/catalog/code/components/select/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/select/index.css",
     "description": "Pick one option in the Text Field's look",
+    "stylePath": "/catalog/code/components/select/index.css",
     "sourceFiles": [
       "/catalog/code/components/select/index.tsx",
-      "/catalog/code/components/select/index.css"
+      "/catalog/code/components/select/index.css",
+      "/catalog/code/components/select/demo.tsx"
     ]
   },
   {
@@ -420,11 +421,12 @@
     "codePath": "/catalog/code/components/segmented-control/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/segmented-control/index.css",
     "description": "Switch between two to six options",
+    "stylePath": "/catalog/code/components/segmented-control/index.css",
     "sourceFiles": [
       "/catalog/code/components/segmented-control/index.tsx",
-      "/catalog/code/components/segmented-control/index.css"
+      "/catalog/code/components/segmented-control/index.css",
+      "/catalog/code/components/segmented-control/demo.tsx"
     ]
   },
   {
@@ -435,7 +437,12 @@
     "access": "pro",
     "status": "ready",
     "description": "A multi-step flow for onboarding and setup – steps that fill and check off, sliding steps, a card that morphs to each step, inline validation and a success state",
-    "sourceFiles": ["/catalog/code/components/stepper-form/index.tsx"]
+    "stylePath": "/catalog/code/components/stepper-form/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/stepper-form/index.tsx",
+      "/catalog/code/components/stepper-form/index.css",
+      "/catalog/code/components/stepper-form/demo.tsx"
+    ]
   },
   {
     "id": "toaster",
@@ -1520,7 +1527,12 @@
     "access": "pro",
     "status": "ready",
     "description": "An agent carrying a job from one place to another like a flight on its way – where it comes from, where it goes, the time left and a bar its pixel mark rides on",
-    "sourceFiles": ["/catalog/code/components/run-transit/index.tsx"]
+    "stylePath": "/catalog/code/components/run-transit/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/run-transit/index.tsx",
+      "/catalog/code/components/run-transit/index.css",
+      "/catalog/code/components/run-transit/demo.tsx"
+    ]
   },
   {
     "id": "run-window",
@@ -1530,7 +1542,13 @@
     "access": "pro",
     "status": "ready",
     "description": "When an agent may run, as a block on a time ruler with its pixel mark and a thin line for now – drag the window or its grips to move it",
-    "sourceFiles": ["/catalog/code/components/run-window/index.tsx"]
+    "stylePath": "/catalog/code/components/run-window/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/run-window/index.tsx",
+      "/catalog/code/components/run-window/index.css",
+      "/catalog/code/components/run-window/demo.tsx",
+      "/catalog/code/components/run-window/demo.css"
+    ]
   },
   {
     "id": "running-now",
@@ -1540,7 +1558,12 @@
     "access": "pro",
     "status": "ready",
     "description": "A live status of background agent tasks for a header or sidebar – one quiet pill that opens into the tasks with their steps, Pause and Resume, and Open on the ones waiting for you",
-    "sourceFiles": ["/catalog/code/components/running-now/index.tsx"]
+    "stylePath": "/catalog/code/components/running-now/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/running-now/index.tsx",
+      "/catalog/code/components/running-now/index.css",
+      "/catalog/code/components/running-now/demo.tsx"
+    ]
   },
   {
     "id": "scheduled-runs",
@@ -1550,7 +1573,12 @@
     "access": "pro",
     "status": "ready",
     "description": "Agent tasks sorted into a week of sessions – each session has a usage limit, small tasks fill the gaps and big ones are split across sessions",
-    "sourceFiles": ["/catalog/code/components/scheduled-runs/index.tsx"]
+    "stylePath": "/catalog/code/components/scheduled-runs/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/scheduled-runs/index.tsx",
+      "/catalog/code/components/scheduled-runs/index.css",
+      "/catalog/code/components/scheduled-runs/demo.tsx"
+    ]
   },
   {
     "id": "stat-card",
@@ -1560,7 +1588,12 @@
     "access": "pro",
     "status": "ready",
     "description": "One number with its label, how it changed – green or red, lower can be better – and room for a chart below or beside it; numbers roll, the card can be a link",
-    "sourceFiles": ["/catalog/code/components/stat-card/index.tsx"]
+    "stylePath": "/catalog/code/components/stat-card/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/stat-card/index.tsx",
+      "/catalog/code/components/stat-card/index.css",
+      "/catalog/code/components/stat-card/demo.tsx"
+    ]
   },
   {
     "id": "tips-panel",
@@ -1805,7 +1838,13 @@
     "access": "pro",
     "status": "ready",
     "description": "Every control a running agent needs, in one composer – stop it, resume from the word it stopped at, retry, steer it mid-answer or queue what's next, with Chat or Act",
-    "sourceFiles": ["/catalog/code/components/run-controls/index.tsx"]
+    "stylePath": "/catalog/code/components/run-controls/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/run-controls/index.tsx",
+      "/catalog/code/components/run-controls/index.css",
+      "/catalog/code/components/run-controls/demo.tsx",
+      "/catalog/code/components/run-controls/demo.css"
+    ]
   },
   {
     "id": "skeleton",
@@ -1814,11 +1853,12 @@
     "codePath": "/catalog/code/components/skeleton/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/skeleton/index.css",
     "description": "Gray shapes in the exact size of the content they stand in for",
+    "stylePath": "/catalog/code/components/skeleton/index.css",
     "sourceFiles": [
       "/catalog/code/components/skeleton/index.tsx",
-      "/catalog/code/components/skeleton/index.css"
+      "/catalog/code/components/skeleton/index.css",
+      "/catalog/code/components/skeleton/demo.tsx"
     ]
   },
   {
@@ -1828,11 +1868,12 @@
     "codePath": "/catalog/code/components/smart-recommendation/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/smart-recommendation/index.css",
     "description": "Suggestion card with a confidence signal, alternatives to switch to and accept with undo",
+    "stylePath": "/catalog/code/components/smart-recommendation/index.css",
     "sourceFiles": [
       "/catalog/code/components/smart-recommendation/index.tsx",
-      "/catalog/code/components/smart-recommendation/index.css"
+      "/catalog/code/components/smart-recommendation/index.css",
+      "/catalog/code/components/smart-recommendation/demo.tsx"
     ]
   },
   {
@@ -1842,11 +1883,12 @@
     "codePath": "/catalog/code/components/spinner/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/spinner/index.css",
     "description": "A small turning arc for work that runs right now",
+    "stylePath": "/catalog/code/components/spinner/index.css",
     "sourceFiles": [
       "/catalog/code/components/spinner/index.tsx",
-      "/catalog/code/components/spinner/index.css"
+      "/catalog/code/components/spinner/index.css",
+      "/catalog/code/components/spinner/demo.tsx"
     ]
   },
   {
@@ -2005,11 +2047,12 @@
     "codePath": "/catalog/code/components/separator/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/separator/index.css",
     "description": "A thin line between groups",
+    "stylePath": "/catalog/code/components/separator/index.css",
     "sourceFiles": [
       "/catalog/code/components/separator/index.tsx",
-      "/catalog/code/components/separator/index.css"
+      "/catalog/code/components/separator/index.css",
+      "/catalog/code/components/separator/demo.tsx"
     ]
   },
   {
@@ -2020,7 +2063,12 @@
     "access": "pro",
     "status": "ready",
     "description": "Onboarding panel with a progress bar and collapsible task groups that strike through when done",
-    "sourceFiles": ["/catalog/code/components/setup-guide/index.tsx"]
+    "stylePath": "/catalog/code/components/setup-guide/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/setup-guide/index.tsx",
+      "/catalog/code/components/setup-guide/index.css",
+      "/catalog/code/components/setup-guide/demo.tsx"
+    ]
   },
   {
     "id": "toggle-group",
@@ -2075,11 +2123,12 @@
     "codePath": "/catalog/code/components/scroll-area/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/scroll-area/index.css",
     "description": "A box that scrolls the browser's own way with a slim scrollbar of its own",
+    "stylePath": "/catalog/code/components/scroll-area/index.css",
     "sourceFiles": [
       "/catalog/code/components/scroll-area/index.tsx",
-      "/catalog/code/components/scroll-area/index.css"
+      "/catalog/code/components/scroll-area/index.css",
+      "/catalog/code/components/scroll-area/demo.tsx"
     ]
   },
   {

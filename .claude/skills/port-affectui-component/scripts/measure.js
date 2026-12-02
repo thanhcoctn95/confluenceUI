@@ -75,11 +75,14 @@ async () => {
   const ancestors = [document.documentElement, document.body];
   for (let p = root.parentElement; p; p = p.parentElement) ancestors.push(p);
   const saved = ancestors.map((el) => [el, el.getAttribute("class"), el.getAttribute("data-theme")]);
+  // Force each theme explicitly: the local catalog keeps the visitor's choice (body.light / body.dark), so the
+  // page's own state may be light; relying on it would make the "dark" pass a second light pass.
   const setTheme = (theme) => {
     for (const [el, cls, dt] of saved) {
       if (theme === "dark") {
         cls === null ? el.removeAttribute("class") : el.setAttribute("class", cls);
         dt === null ? el.removeAttribute("data-theme") : el.setAttribute("data-theme", dt);
+        if (el === document.documentElement) el.classList.add("dark");
       } else {
         if (cls !== null) el.setAttribute("class", cls.split(" ").filter((c) => c !== "dark").join(" "));
         if (dt === "dark") el.setAttribute("data-theme", "light");

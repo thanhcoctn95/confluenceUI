@@ -43,7 +43,7 @@ Build these patterns in from the start — each one was a real bug in the first 
 
 | Pattern | Why |
 |---|---|
-| `const flag = (on: unknown) => (on ? "" : undefined)` for boolean `data-*` | `{cond \|\| undefined}` renders `data-x="true"`; upstream renders `data-x=""` |
+| Boolean `data-*` rendered exactly as upstream: `flag = (on) => (on ? "" : undefined)` when upstream shows `data-x=""`, plain `{cond \|\| undefined}` when it shows `data-x="true"` | Upstream items differ; the attribute diff flags either mismatch |
 | Guard open/close against a `latestOpen` ref (synced in an effect), not the render's `isOpen` | A leave and an enter in one event batch (pointer moving between parts) otherwise drops the re-open |
 | Hover-mirroring `onFocus` only when `e.currentTarget.matches(":focus-visible")` | Otherwise a click leaves a hover caption stuck until blur |
 | Escape: close the innermost popover first; when it closes the whole component, focus the head toggle | Everything below the head turns `inert`; focus must not be stranded |

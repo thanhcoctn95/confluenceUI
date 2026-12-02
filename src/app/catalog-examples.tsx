@@ -120,13 +120,13 @@ import { ProgressTracker } from "../catalog/code/components/progress-tracker";
 import RatingDemo from "../catalog/code/components/rating/demo";
 import ReactionBarDemo from "../catalog/code/components/reaction-bar/demo";
 import ResizableDemo from "../catalog/code/components/resizable/demo";
-import { ScrollArea } from "../catalog/code/components/scroll-area";
-import { SegmentedControl } from "../catalog/code/components/segmented-control";
-import { Select } from "../catalog/code/components/select";
-import { Separator } from "../catalog/code/components/separator";
-import { Skeleton } from "../catalog/code/components/skeleton";
-import { SmartRecommendation } from "../catalog/code/components/smart-recommendation";
-import { Spinner } from "../catalog/code/components/spinner";
+import ScrollAreaDemo from "../catalog/code/components/scroll-area/demo";
+import SegmentedControlDemo from "../catalog/code/components/segmented-control/demo";
+import SelectDemo from "../catalog/code/components/select/demo";
+import SeparatorDemo from "../catalog/code/components/separator/demo";
+import SkeletonDemo from "../catalog/code/components/skeleton/demo";
+import SmartRecommendationDemo from "../catalog/code/components/smart-recommendation/demo";
+import SpinnerDemo from "../catalog/code/components/spinner/demo";
 import { Switch } from "../catalog/code/components/switch";
 import { TagInput } from "../catalog/code/components/tag-input";
 import { TextArea } from "../catalog/code/components/text-area";
@@ -158,14 +158,14 @@ import RepoMapDemo from "../catalog/code/components/repo-map/demo";
 import ResponseStreamDemo from "../catalog/code/components/response-stream/demo";
 import ReviewCenterDemo from "../catalog/code/components/review-center/demo";
 import RootCauseTreeDemo from "../catalog/code/components/root-cause-tree/demo";
-import { RunControls } from "../catalog/code/components/run-controls";
-import { RunTransit } from "../catalog/code/components/run-transit";
-import { RunWindow } from "../catalog/code/components/run-window";
-import { RunningNow } from "../catalog/code/components/running-now";
-import { ScheduledRuns } from "../catalog/code/components/scheduled-runs";
-import { SetupGuide } from "../catalog/code/components/setup-guide";
-import { StatCard } from "../catalog/code/components/stat-card";
-import { StepperForm } from "../catalog/code/components/stepper-form";
+import RunControlsDemo from "../catalog/code/components/run-controls/demo";
+import RunTransitDemo from "../catalog/code/components/run-transit/demo";
+import RunWindowDemo from "../catalog/code/components/run-window/demo";
+import RunningNowDemo from "../catalog/code/components/running-now/demo";
+import ScheduledRunsDemo from "../catalog/code/components/scheduled-runs/demo";
+import SetupGuideDemo from "../catalog/code/components/setup-guide/demo";
+import StatCardDemo from "../catalog/code/components/stat-card/demo";
+import StepperFormDemo from "../catalog/code/components/stepper-form/demo";
 import { Toaster } from "../catalog/code/components/toaster";
 import { TokenBudget } from "../catalog/code/components/token-budget";
 import { TokenFlow } from "../catalog/code/components/token-flow";
@@ -223,7 +223,6 @@ import { Icon } from "./icons";
 
 const options = [{ value: "overview", label: "Overview" }, { value: "activity", label: "Activity" }, { value: "tasks", label: "Tasks" }];
 const avatar = "/catalog/demo-avatar.svg";
-const panel = "w-72 max-w-full";
 
 const examples: Record<string, ReactNode> = {
   "blocks/mission-control": <MissionControlDemo />,
@@ -345,13 +344,13 @@ const examples: Record<string, ReactNode> = {
   "components/rating": <RatingDemo />,
   "components/reaction-bar": <ReactionBarDemo />,
   "components/resizable": <ResizableDemo />,
-  "components/scroll-area": <ScrollArea maxHeight={115} className={panel}>{Array.from({ length: 8 }, (_, i) => <p key={i} className="border-b border-line p-2 text-sm">Activity {i + 1}</p>)}</ScrollArea>,
-  "components/segmented-control": <SegmentedControl options={options} defaultValue="overview" aria-label="Workspace view" />,
-  "components/select": <Select label="Workspace view" options={options} defaultValue="overview" />,
-  "components/separator": <div className={panel}><Separator label="Or continue with" /></div>,
-  "components/skeleton": <div className="flex w-56 items-center gap-3"><Skeleton width={35} height={35} radius="50%" /><div className="flex-1 space-y-2"><Skeleton line /><Skeleton line width="60%" /></div></div>,
-  "components/smart-recommendation": <SmartRecommendation defaultOpen options={[{ id: "1", label: "Review authorization", reason: "This run touched a restricted tool.", signal: 2 }]} />,
-  "components/spinner": <Spinner size={24} label="Loading" />,
+  "components/scroll-area": <ScrollAreaDemo />,
+  "components/segmented-control": <SegmentedControlDemo />,
+  "components/select": <SelectDemo />,
+  "components/separator": <SeparatorDemo />,
+  "components/skeleton": <SkeletonDemo />,
+  "components/smart-recommendation": <SmartRecommendationDemo />,
+  "components/spinner": <SpinnerDemo />,
   "components/switch": <Switch label="Allow notifications" defaultChecked />,
   "components/tag-input": <TagInput label="Topics" defaultValue={["Agents", "Research"]} />,
   "components/text-area": <TextArea label="Notes" defaultValue="Summarize the latest changes." minRows={2} />,
@@ -383,14 +382,14 @@ const examples: Record<string, ReactNode> = {
   "components/response-stream": <ResponseStreamDemo />,
   "components/review-center": <ReviewCenterDemo />,
   "components/root-cause-tree": <RootCauseTreeDemo />,
-  "components/run-controls": <RunControls />,
-  "components/run-transit": <RunTransit />,
-  "components/run-window": <RunWindow />,
-  "components/running-now": <RunningNow />,
-  "components/scheduled-runs": <ScheduledRuns />,
-  "components/setup-guide": <SetupGuide onEdit={() => {}} />,
-  "components/stat-card": <StatCard />,
-  "components/stepper-form": <StepperForm />,
+  "components/run-controls": <RunControlsDemo />,
+  "components/run-transit": <RunTransitDemo />,
+  "components/run-window": <RunWindowDemo />,
+  "components/running-now": <RunningNowDemo />,
+  "components/scheduled-runs": <ScheduledRunsDemo />,
+  "components/setup-guide": <SetupGuideDemo />,
+  "components/stat-card": <StatCardDemo />,
+  "components/stepper-form": <StepperFormDemo />,
   "components/toaster": <Toaster />,
   "components/token-budget": <TokenBudget />,
   "components/token-flow": <TokenFlow />,
