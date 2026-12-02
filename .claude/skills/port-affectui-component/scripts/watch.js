@@ -1,9 +1,10 @@
 async () => {
-  // Watch the preview WITHOUT touching it, to find self-playing choreography (Project Card opens/closes every
-  // 3.4 s on a wall-clock phase). Then hover it once and keep watching, to learn whether touching stops it.
-  // Evaluate on a freshly loaded page, upstream and local; results POST to receiver.mjs as watch-up / watch-local.
+  // Watch the preview WITHOUT touching it, to find self-playing choreography (Project Card: opens ~1.2 s after
+  // mount, flips every 3.4 s). Then hover it once and keep watching, to learn whether touching stops it.
+  // Evaluate on a freshly loaded page, upstream and local; results POST to receiver.mjs as <TAG>-watch-up / -local; compare with `node scripts/compare.mjs watch <TAG>`.
   // The call times out after ~15 s while the page keeps running: poll /tmp/affect-compare for the file.
   // ---- edit here -----------------------------------------------------------------------------------------
+  const TAG = "pcc"; // short unique id for this item: result files are <TAG>-up.json / <TAG>-local.json etc.
   const ROOT = ".ui-pcc";
   const UNTOUCHED_MS = 15000; // at least two full cycles of whatever you suspect
   const TOUCHED_MS = 8000;
@@ -14,7 +15,7 @@ async () => {
     hot: [...root.querySelectorAll("[data-hot],[data-on],[aria-pressed='true'],[aria-checked='true']")].map((e) => (e.getAttribute("class") || e.tagName).split(" ")[0]).join(","),
   });
   // ----------------------------------------------------------------------------------------------------------
-  const name = `watch-${location.host.includes("affectui") ? "up" : "local"}`;
+  const name = `${TAG}-watch-${location.host.includes("affectui") ? "up" : "local"}`;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   for (let i = 0; i < 100 && !document.querySelector(ROOT); i++) await sleep(50);
   const root = document.querySelector(ROOT);

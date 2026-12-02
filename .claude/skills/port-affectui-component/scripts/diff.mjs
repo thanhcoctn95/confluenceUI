@@ -1,9 +1,10 @@
-// Compare two measure.js results: node diff.mjs /tmp/affect-compare/up.json /tmp/affect-compare/local.json
+// Compare two measure.js results: node diff.mjs <TAG>   (or two explicit paths)
 // Prints structure mismatches per state (fix these first: element indices shift), then each unique difference
 // with the states it appears in. Known noise is filtered out (see `noise` below).
 import { readFileSync } from "node:fs";
 
-const [upPath = "/tmp/affect-compare/up.json", localPath = "/tmp/affect-compare/local.json"] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const [upPath, localPath] = args.length === 2 ? args : [`/tmp/affect-compare/${args[0] ?? "pcc"}-up.json`, `/tmp/affect-compare/${args[0] ?? "pcc"}-local.json`];
 const up = JSON.parse(readFileSync(upPath, "utf8"));
 const local = JSON.parse(readFileSync(localPath, "utf8"));
 console.log("upstream:", JSON.stringify(up.meta), "\nlocal:   ", JSON.stringify(local.meta));
@@ -12,7 +13,7 @@ if (up.meta?.startedHovered || local.meta?.startedHovered) console.log("! a real
 const kfUp = up.meta?.keyframes ?? {}, kfLocal = local.meta?.keyframes ?? {};
 for (const name of new Set([...Object.keys(kfUp), ...Object.keys(kfLocal)])) {
   // Browsers normalise `from` to `0%`; compare after that.
-  const norm = (t) => (t ?? "(missing)").replace(/\bfrom\b/g, "0%").replace(/\bto\b/g, "100%").replace(/\s+/g, " ").trim();
+  const norm = (t) => (t ?? "(missing)").replace(/\bfrom\b/g, "0%").replace(/\bto\b/g, "100%").replace(/\btransparent\b/g, "rgba(0, 0, 0, 0)").replace(/\s+/g, " ").trim();
   if (norm(kfUp[name]) !== norm(kfLocal[name])) console.log(`KEYFRAMES ${name}:\n  up:    ${norm(kfUp[name])}\n  local: ${norm(kfLocal[name])}`);
 }
 delete up.meta;

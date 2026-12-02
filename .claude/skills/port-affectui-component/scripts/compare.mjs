@@ -1,12 +1,13 @@
 // Compare behavior.js or watch.js results from the upstream and local tabs.
-//   node compare.mjs behavior   -> /tmp/affect-compare/behavior-up.json vs behavior-local.json
-//   node compare.mjs watch      -> /tmp/affect-compare/watch-up.json vs watch-local.json
+//   node compare.mjs behavior <TAG>   -> /tmp/affect-compare/<TAG>-behavior-up.json vs <TAG>-behavior-local.json
+//   node compare.mjs watch <TAG>      -> /tmp/affect-compare/<TAG>-watch-up.json vs <TAG>-watch-local.json
 import { readFileSync } from "node:fs";
 
 const kind = process.argv[2] ?? "behavior";
+const tag = process.argv[3] ? `${process.argv[3]}-` : "";
 const dir = "/tmp/affect-compare";
-const up = JSON.parse(readFileSync(`${dir}/${kind}-up.json`, "utf8"));
-const local = JSON.parse(readFileSync(`${dir}/${kind}-local.json`, "utf8"));
+const up = JSON.parse(readFileSync(`${dir}/${tag}${kind}-up.json`, "utf8"));
+const local = JSON.parse(readFileSync(`${dir}/${tag}${kind}-local.json`, "utf8"));
 
 // Numbers may drift by a pixel when one tab is zoomed.
 const same = (a, b) => {

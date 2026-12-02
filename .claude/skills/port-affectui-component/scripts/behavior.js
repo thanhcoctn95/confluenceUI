@@ -1,10 +1,11 @@
 async () => {
   // Behavior checks the style harness can't see: Escape order and where focus lands, focus vs hover,
   // touch vs mouse, clicks outside, and the layout at a narrow width. Evaluate the SAME function on the upstream
-  // and local tabs (fresh loads); results POST as behavior-up / behavior-local; compare them with
-  // `node scripts/compare.mjs behavior`. Every step is synthetic on purpose and identical on both sides — a
+  // and local tabs (fresh loads); results POST as <TAG>-behavior-up / -local; compare them with
+  // `node scripts/compare.mjs behavior <TAG>`. Every step is synthetic on purpose and identical on both sides — a
   // difference means the components differ, not the test.
   // ---- edit here -----------------------------------------------------------------------------------------
+  const TAG = "pcc"; // short unique id for this item: result files are <TAG>-up.json / <TAG>-local.json etc.
   const ROOT = ".ui-pcc";
   const TOGGLE = ".ui-pcc__toggle"; // what opens/closes the component (click)
   const INNER = ".ui-pcc__task"; // a focusable that only exists/works while open
@@ -18,7 +19,7 @@ async () => {
     marked: [...root.querySelectorAll("[data-hot],[data-on],[data-off],[data-dim]")].map((e) => (e.getAttribute("class") || e.tagName).split(" ")[0]).join(","),
   });
   // ----------------------------------------------------------------------------------------------------------
-  const name = `behavior-${location.host.includes("affectui") ? "up" : "local"}`;
+  const name = `${TAG}-behavior-${location.host.includes("affectui") ? "up" : "local"}`;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   for (let i = 0; i < 100 && !document.querySelector(ROOT); i++) await sleep(50);
   await sleep(600);

@@ -117,9 +117,9 @@ import PaginationDemo from "../catalog/code/components/pagination/demo";
 import PopoverDemo from "../catalog/code/components/popover/demo";
 import ProfileMenuDemo from "../catalog/code/components/profile-menu/demo";
 import { ProgressTracker } from "../catalog/code/components/progress-tracker";
-import { Rating } from "../catalog/code/components/rating";
-import { ReactionBar } from "../catalog/code/components/reaction-bar";
-import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "../catalog/code/components/resizable";
+import RatingDemo from "../catalog/code/components/rating/demo";
+import ReactionBarDemo from "../catalog/code/components/reaction-bar/demo";
+import ResizableDemo from "../catalog/code/components/resizable/demo";
 import { ScrollArea } from "../catalog/code/components/scroll-area";
 import { SegmentedControl } from "../catalog/code/components/segmented-control";
 import { Select } from "../catalog/code/components/select";
@@ -151,13 +151,13 @@ import PermissionRequestDemo from "../catalog/code/components/permission-request
 import PetriNetDemo from "../catalog/code/components/petri-net/demo";
 import PlanVsActualDemo from "../catalog/code/components/plan-vs-actual/demo";
 import ProjectCardDemo from "../catalog/code/components/project-card/demo";
-import { PromptLibrary } from "../catalog/code/components/prompt-library";
-import { RateLimitPlanner } from "../catalog/code/components/rate-limit-planner";
-import { ReasoningSummary } from "../catalog/code/components/reasoning-summary";
-import { RepoMap } from "../catalog/code/components/repo-map";
-import { ResponseStream } from "../catalog/code/components/response-stream";
-import { ReviewCenter } from "../catalog/code/components/review-center";
-import { RootCauseTree } from "../catalog/code/components/root-cause-tree";
+import PromptLibraryDemo from "../catalog/code/components/prompt-library/demo";
+import RateLimitPlannerDemo from "../catalog/code/components/rate-limit-planner/demo";
+import ReasoningSummaryDemo from "../catalog/code/components/reasoning-summary/demo";
+import RepoMapDemo from "../catalog/code/components/repo-map/demo";
+import ResponseStreamDemo from "../catalog/code/components/response-stream/demo";
+import ReviewCenterDemo from "../catalog/code/components/review-center/demo";
+import RootCauseTreeDemo from "../catalog/code/components/root-cause-tree/demo";
 import { RunControls } from "../catalog/code/components/run-controls";
 import { RunTransit } from "../catalog/code/components/run-transit";
 import { RunWindow } from "../catalog/code/components/run-window";
@@ -342,9 +342,9 @@ const examples: Record<string, ReactNode> = {
   "components/popover": <PopoverDemo />,
   "components/profile-menu": <ProfileMenuDemo />,
   "components/progress-tracker": <ProgressTracker steps={[{ id: "tools", label: "Connect your tools" }, { id: "notify", label: "Turn on notifications" }, { id: "updates", label: "Catch up on blockers" }, { id: "priorities", label: "Summarize priorities" }, { id: "project", label: "Create a project", done: true }]} autoPlay />,
-  "components/rating": <Rating defaultValue={4} />,
-  "components/reaction-bar": <ReactionBar />,
-  "components/resizable": <ResizablePanelGroup className="h-24 w-72 rounded-lg border border-line"><ResizablePanel className="grid place-items-center">Sources</ResizablePanel><ResizableHandle /><ResizablePanel className="grid place-items-center">Result</ResizablePanel></ResizablePanelGroup>,
+  "components/rating": <RatingDemo />,
+  "components/reaction-bar": <ReactionBarDemo />,
+  "components/resizable": <ResizableDemo />,
   "components/scroll-area": <ScrollArea maxHeight={115} className={panel}>{Array.from({ length: 8 }, (_, i) => <p key={i} className="border-b border-line p-2 text-sm">Activity {i + 1}</p>)}</ScrollArea>,
   "components/segmented-control": <SegmentedControl options={options} defaultValue="overview" aria-label="Workspace view" />,
   "components/select": <Select label="Workspace view" options={options} defaultValue="overview" />,
@@ -376,13 +376,13 @@ const examples: Record<string, ReactNode> = {
   "components/petri-net": <PetriNetDemo />,
   "components/plan-vs-actual": <PlanVsActualDemo />,
   "components/project-card": <ProjectCardDemo />,
-  "components/prompt-library": <PromptLibrary />,
-  "components/rate-limit-planner": <RateLimitPlanner />,
-  "components/reasoning-summary": <ReasoningSummary />,
-  "components/repo-map": <RepoMap />,
-  "components/response-stream": <ResponseStream />,
-  "components/review-center": <ReviewCenter />,
-  "components/root-cause-tree": <RootCauseTree />,
+  "components/prompt-library": <PromptLibraryDemo />,
+  "components/rate-limit-planner": <RateLimitPlannerDemo />,
+  "components/reasoning-summary": <ReasoningSummaryDemo />,
+  "components/repo-map": <RepoMapDemo />,
+  "components/response-stream": <ResponseStreamDemo />,
+  "components/review-center": <ReviewCenterDemo />,
+  "components/root-cause-tree": <RootCauseTreeDemo />,
   "components/run-controls": <RunControls />,
   "components/run-transit": <RunTransit />,
   "components/run-window": <RunWindow />,

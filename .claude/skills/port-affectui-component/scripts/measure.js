@@ -1,9 +1,10 @@
 async () => {
   // Measurement harness. Copy, edit ROOT and STATES, then evaluate the SAME function on the upstream tab and the
   // local tab. Each run walks the component through STATES in dark and light theme, snapshots every element under
-  // the root after each step, and POSTs the result to scripts/receiver.mjs as up.json / local.json.
+  // the root after each step, and POSTs the result to scripts/receiver.mjs as <TAG>-up.json / <TAG>-local.json.
   // The evaluate call will usually time out (~15 s) while the page keeps running: poll for the file instead.
   // ---- edit here -----------------------------------------------------------------------------------------
+  const TAG = "pcc"; // short unique id for this item: result files are <TAG>-up.json / <TAG>-local.json etc.
   const ROOT = ".ui-pcc"; // the component's root block class
   // Each step gets the helpers and runs after the previous one; a snapshot is taken after each step.
   // Steps run in order, so undo what a step changed when the next one needs a clean slate.
@@ -18,9 +19,10 @@ async () => {
     ["closedAgain", async ({ root, q, leave }) => { q(".ui-pcc__task", 3).click(); leave(root); }],
   ];
   const SETTLE_MS = 900; // longer than the component's slowest transition
+  const FREEZE = true; // before each snapshot: pause infinite animations at 0, finish finite ones
   // ----------------------------------------------------------------------------------------------------------
 
-  const name = location.host.includes("affectui") ? "up" : "local";
+  const name = `${TAG}-${location.host.includes("affectui") ? "up" : "local"}`;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   for (let i = 0; i < 40 && !document.querySelector(ROOT); i++) await sleep(250);
   await sleep(800);
@@ -49,6 +51,13 @@ async () => {
 
   const PROPS = ["display", "position", "padding", "margin", "gap", "font-family", "font-size", "font-weight", "line-height", "letter-spacing", "color", "background-color", "background-image", "border-radius", "box-shadow", "border-top-width", "border-top-color", "opacity", "transform", "stroke", "stroke-width", "fill", "stroke-dasharray", "stroke-dashoffset", "pointer-events", "cursor", "white-space", "overflow", "text-overflow", "z-index", "transition", "animation-name", "visibility", "text-align", "font-variant-numeric", "grid-template-rows", "max-width", "max-height", "flex", "align-items", "justify-content", "outline-style"];
   const snap = () => {
+    if (FREEZE) {
+      for (const a of root.getAnimations({ subtree: true })) {
+        try {
+          if (a.effect?.getComputedTiming().iterations === Infinity) { a.pause(); a.currentTime = 0; } else a.finish();
+        } catch { /* already finished or not finishable */ }
+      }
+    }
     const rr = root.getBoundingClientRect();
     return [...root.querySelectorAll("*"), root].map((el) => {
       const r = el.getBoundingClientRect();
@@ -80,8 +89,11 @@ async () => {
 
   // Keyframes the component uses: compared too, since computed styles only show the animation name.
   const block = ROOT.replace(/^\./, "");
+  // Names used anywhere in the subtree (covers a wrapper ROOT with several components) plus the block's own.
+  const used = new Set();
+  for (const el of [root, ...root.querySelectorAll("*")]) for (const n of getComputedStyle(el).animationName.split(",")) if (n.trim() !== "none") used.add(n.trim());
   const keyframes = {};
-  const walk = (rules) => { for (const r of rules) { if (r instanceof CSSKeyframesRule) { if (r.name.startsWith(block)) keyframes[r.name] = r.cssText.replace(/\s+/g, " "); } else if (r.cssRules) walk(r.cssRules); } };
+  const walk = (rules) => { for (const r of rules) { if (r instanceof CSSKeyframesRule) { if (r.name.startsWith(block) || used.has(r.name)) keyframes[r.name] = r.cssText.replace(/\s+/g, " "); } else if (r.cssRules) walk(r.cssRules); } };
   for (const sheet of document.styleSheets) { try { walk(sheet.cssRules); } catch { /* cross-origin */ } }
 
   const results = { meta: { dpr: devicePixelRatio, url: location.href, startedHovered: root.matches(":hover"), keyframes } };

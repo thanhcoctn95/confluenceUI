@@ -14,7 +14,36 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - The browser tool's keypress (at least Paseo's) sends synthetic `keydown`/`keyup`. They do not activate a native `<button>` (no `click`), and focus moved by its Tab is not `:focus-visible`. So "Enter does nothing" can be the tool. Run the same synthetic step on upstream: if upstream also does nothing, both rely on native button activation — that is a match.
 - To test focus-dependent behavior, call `el.focus()` and check `el.matches(':focus-visible')` on both sides before comparing.
 
+- A preview with several component roots (Rating: thumbs, stars, read-only stars): set `ROOT` to the preview wrapper. measure.js then also collects keyframes by the names actually used in the subtree.
+- A demo that remounts its component every round (`key={round}`) leaves a script holding a dead root. Re-query the root on each poll, or click/type the demo into a known state first so measurements don't depend on where the loop was.
+
+- Some demos stop self-playing only on trusted (real) input; synthetic events in the scripts don't stop them (Rate Limit Planner). Stop it with one real browser-tool click on a control, then reset state with the keyboard.
+- Paseo snapshots stop at 1500 nodes, so the catalog sidebar hides the component's refs. Hide the page's `<nav>` (`document.querySelectorAll('nav').forEach(n => n.style.display = 'none')`) before snapshotting to get click refs.
+- Synthetic events can't trigger CSS `:hover`; hover-only styles stay "inferred" unless you use the browser tool's real hover (which scrolls the page and can leave the pointer parked on something).
+- Wide components: the local preview stage is narrower than upstream's (e.g. < 760px); pin the root width on both sides before measuring.
+- Ids from `Date.now()` / `useId` in added items differ between runs; the diff can't avoid them — explain them.
+
+- Synthetic `pointerdown` makes `setPointerCapture` throw (no active pointer), silently aborting drag handlers partway. Stub `Element.prototype.setPointerCapture = () => {}` (and `releasePointerCapture`) before checking mid-drag state.
+- Upstream CSS may rely on browser default button padding (1px 6px) that Tailwind's preflight zeroes locally; restore it with a zero-specificity `:where(...)` rule when boxes are off by exactly that.
+- Upstream code sometimes breaks this repo's React lint rules (refs written during render, setState in effects). Fix with layout effects / state maps, then re-run the behavior checks after the change.
+
+- React `onMouseEnter`/`onMouseLeave` (not pointer) are built from `mouseover`/`mouseout` the same way: send `mouseover` without `relatedTarget`, and when moving between parts send the previous part's `mouseout` with `relatedTarget` = the next part.
+- A demo that pauses only on keyboard focus can't be stopped from a background tab. Patch `window.setTimeout` to hold the demo's step delays (e.g. 1500/3600 ms) and run the held callback to advance it — identically on both sides.
+- Infinite animations make computed styles timing-dependent. measure.js (FREEZE = true) pauses infinite animations at 0 and finishes finite ones before each snapshot.
+- Components sized by ResizeObserver render nothing in a tab that stopped rendering (a reused Paseo tab can). Check `await new Promise(r => requestAnimationFrame(r))` resolves before measuring; otherwise open a new tab.
+
 ## Things that look like bugs but are environment
+- **Background Paseo tabs never paint**: screenshots of them are blank, and focus doesn't take. Do the screenshot comparison in a tab brought to the front only at the end, or say it wasn't done.
+- **Background tabs stop painting once a newer tab exists**: no frames means ResizeObserver doesn't fire and CSS animations don't advance, so heights and animations come out wrong. Measure in a freshly opened tab and prove it paints (count `requestAnimationFrame` callbacks during the run).
+- **Background tabs throttle timers to ~1 tick/s** and a non-painting tab freezes `document.timeline` (CSS animations/transitions stay at their start). For timer-driven demos, hold the demo's timers (patch `setTimeout`) and release them one at a time until the wanted state shows — same on both sides; a navigation in an old tab can take 55 s+ to mount, so prefer new tabs.
+- **Timers and rAF in background tabs** run ~1/s, later ~1/min, and rAF not at all. Running the page's timers and rAF from a `MessageChannel` loop (same shim on both pages) keeps runs short and comparable.
+- **The local "Support the project" modal** (FundingPrompt) can open in your tab and make the page inert, so `.focus()` silently fails. Close it first.
+- **A 500 / full reload caused by another agent's half-written file** kills a running script. Check the page returns 200 and re-run.
+- **One broken demo stalls the whole catalog** ("Loading component…" on every page) while another agent's file is mid-edit; a tab that loaded during that stays frozen after the fix — open a new tab instead of reloading.
+- **Parallel ports hot-reload each other**: another agent's CSS edit triggers Fast Refresh of shared styles and restarts every CSS animation on the page mid-measurement. Re-run once before chasing an animation difference.
+- **Focus events don't fire in background tabs**: a focus-driven check can come out "equal" on both sides without proving anything. Say so instead of counting it.
+- **Preview wrapper widths differ** between affectui.com and the local catalog (846 vs 703px): boxes shift by a constant x offset. Measure relative to the component root, not the wrapper, when the wrapper is not the component.
+- **`transparent` vs `rgba(0, 0, 0, 0)`** in keyframe text is the local CSS build normalising the colour; diff.mjs ignores it.
 - **Tab zoom**: `devicePixelRatio` ≠ 1 on one tab (Paseo keeps per-origin zoom) gives 19.9976px vs 20px, 0.91px borders, ±1px boxes. Compare DPRs; ignore drift under ~0.15px. A brand-new tab can keep the zoom.
 - **Real mouse over the component**: after `scrollIntoView`, the real pointer may sit on the card, so it looks open "by default" or reopens. Check `root.matches(':hover')` and say so instead of copying that state.
 - **Tailwind preflight** locally sets `border-style: solid` on everything; with width 0 it is invisible. The diff ignores it.
@@ -24,6 +53,10 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - **`location.reload()` then evaluate immediately** can run the script on the old document, which the reload then kills — no result file. Use the browser tool's navigate for a fresh load, then evaluate.
 
 ## Extraction
+- Converting the minified preview script (jsx-runtime calls) with Babel: rename components to PascalCase **before** turning `jsx(...)` calls into JSX, or lowercase names like `<ge>` become HTML tags.
+- Real source first: free items via `https://www.affectui.com/r/<id>-clean.json` (curl it); Pro items via the page's loaded `assets/demo.clean-*.js`. Drafts in this repo were often far off (wrong root tag and class names, invented CSS values, keyframes from memory, static demo) — replace rather than patch.
+- Free items' upstream file injects CSS from a string. When converting to `@apply` CSS, don't put `@keyframes` inside `@theme static`: Tailwind drops keyframes only referenced via `animation-name` (Rating lost `ui-rtgc-thumb-down`). Keep keyframes top-level.
+- Don't keep local workarounds like `--aui-tw-*` custom properties plus `[style*=…]` rules: upstream writes the inline style directly (`style="width: 33px"`), and the attribute diff will flag it.
 - `@keyframes` rules don't contain the class name; collect animation names from computed styles and pull those `CSSKeyframesRule`s (extract-upstream.js does this). If one is still missing, write it from the Motion docs.
 - Upstream docs (API reference, Keyboard interactions, Accessibility, Motion, Responsive behavior) are in the page text even for Pro items; they are the spec for things CSS can't show.
 - Values derived by formula (e.g. avatar hue from name) — brute-force candidate formulas in Node against all samples. Project Card: `[...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7)`.

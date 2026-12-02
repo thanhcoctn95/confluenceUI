@@ -226,11 +226,13 @@
     "codePath": "/catalog/code/components/rating/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/rating/index.css",
     "description": "Stars or thumbs up and down for an AI answer",
+    "stylePath": "/catalog/code/components/rating/index.css",
     "sourceFiles": [
       "/catalog/code/components/rating/index.tsx",
-      "/catalog/code/components/rating/index.css"
+      "/catalog/code/components/rating/index.css",
+      "/catalog/code/components/rating/demo.tsx",
+      "/catalog/code/components/rating/demo.css"
     ]
   },
   {
@@ -1443,7 +1445,12 @@
     "access": "pro",
     "status": "ready",
     "description": "Saved prompt templates with variables – type straight into the sentence, watch the finished prompt assemble below, and use it once every variable is filled",
-    "sourceFiles": ["/catalog/code/components/prompt-library/index.tsx"]
+    "stylePath": "/catalog/code/components/prompt-library/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/prompt-library/index.tsx",
+      "/catalog/code/components/prompt-library/index.css",
+      "/catalog/code/components/prompt-library/demo.tsx"
+    ]
   },
   {
     "id": "reasoning-summary",
@@ -1453,7 +1460,12 @@
     "access": "pro",
     "status": "ready",
     "description": "How an agent spent its time on one answer, in one small card – a bar with a segment per step, the time per kind, the models that took part and the sources it searched",
-    "sourceFiles": ["/catalog/code/components/reasoning-summary/index.tsx"]
+    "stylePath": "/catalog/code/components/reasoning-summary/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/reasoning-summary/index.tsx",
+      "/catalog/code/components/reasoning-summary/index.css",
+      "/catalog/code/components/reasoning-summary/demo.tsx"
+    ]
   },
   {
     "id": "repo-map",
@@ -1463,7 +1475,12 @@
     "access": "pro",
     "status": "ready",
     "description": "A codebase as a treemap with coding agents working on it – every file a tile as large as its lines, each agent hopping from file to file and coloring what it edits",
-    "sourceFiles": ["/catalog/code/components/repo-map/index.tsx"]
+    "stylePath": "/catalog/code/components/repo-map/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/repo-map/index.tsx",
+      "/catalog/code/components/repo-map/index.css",
+      "/catalog/code/components/repo-map/demo.tsx"
+    ]
   },
   {
     "id": "review-center",
@@ -1473,7 +1490,12 @@
     "access": "pro",
     "status": "ready",
     "description": "A focused workspace for what your agents want to do – the queue sorted by risk, one item at a time with the shaky spans marked, and Approve, Edit, Reject and Skip on single keys",
-    "sourceFiles": ["/catalog/code/components/review-center/index.tsx"]
+    "stylePath": "/catalog/code/components/review-center/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/review-center/index.tsx",
+      "/catalog/code/components/review-center/index.css",
+      "/catalog/code/components/review-center/demo.tsx"
+    ]
   },
   {
     "id": "root-cause-tree",
@@ -1483,7 +1505,12 @@
     "access": "pro",
     "status": "ready",
     "description": "How an agent finds out why a run failed, as a fault tree – it checks one hypothesis after another, rules some out, confirms the cause, and the way up to the failure lights up",
-    "sourceFiles": ["/catalog/code/components/root-cause-tree/index.tsx"]
+    "stylePath": "/catalog/code/components/root-cause-tree/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/root-cause-tree/index.tsx",
+      "/catalog/code/components/root-cause-tree/index.css",
+      "/catalog/code/components/root-cause-tree/demo.tsx"
+    ]
   },
   {
     "id": "run-transit",
@@ -1746,11 +1773,12 @@
     "codePath": "/catalog/code/components/reaction-bar/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/reaction-bar/index.css",
     "description": "Like, comment, repost and share in one pill",
+    "stylePath": "/catalog/code/components/reaction-bar/index.css",
     "sourceFiles": [
       "/catalog/code/components/reaction-bar/index.tsx",
-      "/catalog/code/components/reaction-bar/index.css"
+      "/catalog/code/components/reaction-bar/index.css",
+      "/catalog/code/components/reaction-bar/demo.tsx"
     ]
   },
   {
@@ -1761,7 +1789,13 @@
     "access": "pro",
     "status": "ready",
     "description": "One agent answer through every state – words streaming in, stopped and continued from the exact word, failed and retried from there, done – with steer and queued messages",
-    "sourceFiles": ["/catalog/code/components/response-stream/index.tsx"]
+    "stylePath": "/catalog/code/components/response-stream/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/response-stream/index.tsx",
+      "/catalog/code/components/response-stream/index.css",
+      "/catalog/code/components/response-stream/demo.tsx",
+      "/catalog/code/components/response-stream/demo.css"
+    ]
   },
   {
     "id": "run-controls",
@@ -2083,7 +2117,12 @@
     "access": "pro",
     "status": "ready",
     "description": "Plan when your agents run so they stay under the API's rate limit – the day's load as a line chart, one row per run to drag; Spread out lowers the peak, overflow hatched red",
-    "sourceFiles": ["/catalog/code/components/rate-limit-planner/index.tsx"]
+    "stylePath": "/catalog/code/components/rate-limit-planner/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/rate-limit-planner/index.tsx",
+      "/catalog/code/components/rate-limit-planner/index.css",
+      "/catalog/code/components/rate-limit-planner/demo.tsx"
+    ]
   },
   {
     "id": "resizable",
@@ -2092,11 +2131,13 @@
     "codePath": "/catalog/code/components/resizable/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/resizable/index.css",
     "description": "Panes side by side or stacked with a line between them you can drag",
+    "stylePath": "/catalog/code/components/resizable/index.css",
     "sourceFiles": [
       "/catalog/code/components/resizable/index.tsx",
-      "/catalog/code/components/resizable/index.css"
+      "/catalog/code/components/resizable/index.css",
+      "/catalog/code/components/resizable/demo.tsx",
+      "/catalog/code/components/resizable/demo.css"
     ]
   },
   {

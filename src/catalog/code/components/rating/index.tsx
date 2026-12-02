@@ -59,6 +59,7 @@ const num = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
 const outOf = (value: number, max: number) => `${num.format(value)} out of ${max}`;
 
 function Stars({
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- kept out of the div props
   variant: _variant,
   value: valueProp,
   defaultValue = null,
@@ -172,7 +173,7 @@ function StarGlyph({ fill, pop, delay = 0, preview }: { fill: number; pop?: bool
       className="ui-rtgc__glyph"
       data-pop={pop || undefined}
       data-preview={preview || undefined}
-      style={tailwindStyle({ "--ui-rtgc-f": fill, animationDelay: `${delay}ms` } as CSSProperties)}
+      style={{ "--ui-rtgc-f": fill, animationDelay: `${delay}ms` } as CSSProperties}
       aria-hidden="true"
     >
       <svg viewBox="0 0 24 24" className="ui-rtgc__empty" focusable="false">
@@ -190,6 +191,7 @@ function StarGlyph({ fill, pop, delay = 0, preview }: { fill: number; pop?: bool
 /* ---------- Thumbs ---------- */
 
 function Thumbs({
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- kept out of the div props
   variant: _variant,
   value: valueProp,
   defaultValue = null,
@@ -300,18 +302,4 @@ function useControllable<T>(value: T | undefined, initial: T, onChange?: (v: T) 
     onChange?.(v);
   };
   return [controlled ? value : own, set] as const;
-}
-
-// Only runtime values are set inline; Tailwind owns the declarations.
-function tailwindStyle(style: import("react").CSSProperties | undefined): import("react").CSSProperties | undefined {
-  if (!style) return style;
-  const bindings: Record<string, string | number> = {};
-  for (const [key, value] of Object.entries(style)) {
-    if (value == null) continue;
-    switch (key) {
-      case "animationDelay": bindings["--aui-tw-animation-delay"] = value; break;
-      default: bindings[key] = value;
-    }
-  }
-  return bindings as import("react").CSSProperties;
 }
