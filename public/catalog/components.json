@@ -247,7 +247,8 @@
     "sourceFiles": [
       "/catalog/code/components/select/index.tsx",
       "/catalog/code/components/select/index.css",
-      "/catalog/code/components/select/demo.tsx"
+      "/catalog/code/components/select/demo.tsx",
+      "/catalog/code/components/select/demo.css"
     ]
   },
   {
@@ -442,7 +443,8 @@
     "sourceFiles": [
       "/catalog/code/components/stepper-form/index.tsx",
       "/catalog/code/components/stepper-form/index.css",
-      "/catalog/code/components/stepper-form/demo.tsx"
+      "/catalog/code/components/stepper-form/demo.tsx",
+      "/catalog/code/components/stepper-form/demo.css"
     ]
   },
   {
@@ -1593,7 +1595,10 @@
     "sourceFiles": [
       "/catalog/code/components/stat-card/index.tsx",
       "/catalog/code/components/stat-card/index.css",
-      "/catalog/code/components/stat-card/demo.tsx"
+      "/catalog/code/components/stat-card/demo.tsx",
+      "/catalog/code/components/stat-card/demo.css",
+      "/catalog/code/components/stat-card/trend-chart.tsx",
+      "/catalog/code/components/stat-card/trend-chart.css"
     ]
   },
   {
@@ -1875,7 +1880,8 @@
     "sourceFiles": [
       "/catalog/code/components/smart-recommendation/index.tsx",
       "/catalog/code/components/smart-recommendation/index.css",
-      "/catalog/code/components/smart-recommendation/demo.tsx"
+      "/catalog/code/components/smart-recommendation/demo.tsx",
+      "/catalog/code/components/smart-recommendation/demo.css"
     ]
   },
   {
@@ -1890,7 +1896,8 @@
     "sourceFiles": [
       "/catalog/code/components/spinner/index.tsx",
       "/catalog/code/components/spinner/index.css",
-      "/catalog/code/components/spinner/demo.tsx"
+      "/catalog/code/components/spinner/demo.tsx",
+      "/catalog/code/components/spinner/demo.css"
     ]
   },
   {

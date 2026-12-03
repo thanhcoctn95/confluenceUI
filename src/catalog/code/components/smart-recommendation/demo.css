@@ -1,0 +1,3 @@
+/* Affect UI demo styling, MIT. The preview frame from the upstream page. See /catalog/AFFECTUI-LICENSE.txt. */
+
+.recommendation-demo { grid-template-columns: minmax(0px, 440px); place-content: center; width: 100%; display: grid; }

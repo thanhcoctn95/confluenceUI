@@ -53,6 +53,21 @@ export function SmartRecommendation({
   const [open, setOpen] = useState(defaultOpen);
   const [menu, setMenu] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  // Focus would fall to <body> when the focused control unmounts (an option, Accept, Undo) – move it to the control
+  // that takes its place. Deviates from upstream, which strands keyboard focus; mouse paths look the same.
+  const altRef = useRef<HTMLButtonElement>(null);
+  const acceptRef = useRef<HTMLButtonElement>(null);
+  const undoRef = useRef<HTMLButtonElement>(null);
+  const refocus = useRef<"alt" | "accept" | "undo" | null>(null);
+  const focusAfterRender = (target: "alt" | "accept" | "undo", from: Element | null) => {
+    if (from && from.contains(document.activeElement)) refocus.current = target;
+  };
+  useEffect(() => {
+    const target = refocus.current;
+    if (!target) return;
+    refocus.current = null;
+    ({ alt: altRef, accept: acceptRef, undo: undoRef })[target].current?.focus();
+  });
   // When the button sits at the start of its row (long labels push the actions onto their own row), the menu opens
   // to the right instead of past the card's left edge
   const [flip, setFlip] = useState(false);
@@ -68,7 +83,11 @@ export function SmartRecommendation({
   useEffect(() => {
     if (!menu) return;
     const away = (e: PointerEvent) => !menuRef.current?.contains(e.target as Node) && setMenu(false);
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      focusAfterRender("alt", menuRef.current?.querySelector(".ui-src__menu") ?? null);
+      setMenu(false);
+    };
     window.addEventListener("pointerdown", away);
     window.addEventListener("keydown", esc);
     return () => {
@@ -119,6 +138,7 @@ export function SmartRecommendation({
             {options.length > 1 && !done && (
               <div className="ui-src__alt" ref={menuRef}>
                 <button
+                  ref={altRef}
                   type="button"
                   className="ui-src__btn ui-src__btn--icon"
                   aria-haspopup="menu"
@@ -137,7 +157,8 @@ export function SmartRecommendation({
                         role="menuitemradio"
                         aria-checked={i === at}
                         className="ui-src__option"
-                        onClick={() => {
+                        onClick={(e) => {
+                          focusAfterRender("alt", e.currentTarget);
                           setChosen(i);
                           setMenu(false);
                           setOpen(true);
@@ -169,9 +190,11 @@ export function SmartRecommendation({
                   </span>
                 </span>
                 <button
+                  ref={undoRef}
                   type="button"
                   className="ui-src__btn ui-src__btn--icon"
-                  onClick={() => {
+                  onClick={(e) => {
+                    focusAfterRender("accept", e.currentTarget);
                     setAccepted(null);
                     onUndo?.(current);
                   }}
@@ -182,10 +205,12 @@ export function SmartRecommendation({
               </>
             ) : (
               <button
+                ref={acceptRef}
                 type="button"
                 className="ui-src__btn ui-src__btn--primary"
                 title={acceptText}
-                onClick={() => {
+                onClick={(e) => {
+                  focusAfterRender("undo", e.currentTarget);
                   setAccepted(at);
                   setMenu(false);
                   onAccept?.(current);

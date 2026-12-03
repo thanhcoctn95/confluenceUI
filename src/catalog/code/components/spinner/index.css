@@ -1,4 +1,5 @@
 /* Affect UI styling, MIT. Import after Tailwind CSS v4. See /catalog/AFFECTUI-LICENSE.txt. */
+/* One turn every --ui-spnc-speed – override it on .ui-spnc (see Theming in the docs) */
 .ui-spnc {
   @apply [--ui-spnc-speed:800ms];
   @apply [display:inline-block];
@@ -6,10 +7,9 @@
   @apply [vertical-align:middle];
   @apply [animation:ui-spnc-turn_var(--ui-spnc-speed)_linear_infinite];
 }
+@keyframes ui-spnc-turn { to { rotate: 360deg; } }
+
+/* Reduced motion: it still turns – it is the only sign that work goes on – but slowly */
 @media (prefers-reduced-motion: reduce) {
   .ui-spnc { @apply [--ui-spnc-speed:2400ms]; }
 }
-@theme static {
-@keyframes ui-spnc-turn { to { rotate: 360deg; } }
-}
-

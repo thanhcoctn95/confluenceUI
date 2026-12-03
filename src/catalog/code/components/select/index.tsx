@@ -8,7 +8,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent
  * Pick one option from a list: a field in the Text Field's look that opens a list under it (or above, when there is
  * no room), options with an icon and a quiet second line, a check on the chosen one and a soft highlight that glides
  * to where the pointer or the arrow keys are. Typing a letter jumps to the option. The list sits in the top layer,
- * so a card's overflow never cuts it. The styles are injected below, so no extra files are needed.
+ * so a card's overflow never cuts it. The styles live in index.css.
  */
 
 export type SelectOption = {
@@ -134,8 +134,9 @@ export function Select({
     const above = r.top - gap - edge;
     const want = Math.min(list.current?.scrollHeight ?? 280, 288);
     const up = below < Math.min(want, 160) && above > below;
-    const width = Math.max(r.width, 180);
-    const left = Math.min(Math.max(edge, r.left), window.innerWidth - width - edge);
+    // Fits the viewport on very narrow screens, and never starts left of the edge (upstream could go negative)
+    const width = Math.min(Math.max(r.width, 180), window.innerWidth - 2 * edge);
+    const left = Math.max(edge, Math.min(r.left, window.innerWidth - width - edge));
     setPlace({ top: up ? r.top - gap : r.bottom + gap, left, width, maxHeight: Math.max(120, Math.min(288, up ? above : below)), up });
   };
 
@@ -145,7 +146,11 @@ export function Select({
     // The top layer, so no overflow cuts it and no z-index fights it
     if (el && "showPopover" in el && !el.matches(":popover-open")) el.showPopover();
     measure();
-    const update = () => measure();
+    // Scrolling the list itself doesn't move it; re-measuring then would snap it back to the active row
+    const update = (e?: Event) => {
+      if (e?.target instanceof Node && el?.contains(e.target)) return;
+      measure();
+    };
     window.addEventListener("resize", update);
     window.addEventListener("scroll", update, true);
     return () => {
@@ -153,7 +158,7 @@ export function Select({
       window.removeEventListener("scroll", update, true);
       if (el && "hidePopover" in el && el.matches(":popover-open")) el.hidePopover();
     };
-  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [open]);
 
   // A press anywhere else closes it, without taking the focus back
   useEffect(() => {
@@ -165,16 +170,21 @@ export function Select({
     };
     document.addEventListener("pointerdown", down, true);
     return () => document.removeEventListener("pointerdown", down, true);
-  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [open]);
 
-  // The highlight glides to the active option, and the list scrolls it into view
+  // The highlight glides to the active option, and the list scrolls it into view – once placed, not on every
+  // page scroll that moves the list (upstream re-ran it then, undoing a wheel scroll inside the list)
+  const placed = place !== null;
+  // A new width (resize) re-wraps the rows, so the highlight has to be measured again; a page scroll that only
+  // moves the list does not.
+  const placedWidth = place?.width ?? 0;
   useLayoutEffect(() => {
     if (!open || active < 0) return;
     const row = list.current?.querySelector<HTMLElement>(`[data-index="${active}"]`);
     if (!row) return;
     setGlow({ top: row.offsetTop, height: row.offsetHeight });
     row.scrollIntoView({ block: "nearest" });
-  }, [active, open, place]);
+  }, [active, open, placed, placedWidth]);
 
   // Typing letters jumps to the next option that starts with them, like a native select
   const typeahead = (key: string) => {
@@ -298,10 +308,10 @@ export function Select({
           aria-label={label == null ? ariaLabel ?? placeholder : undefined}
           popover="manual"
           data-up={place?.up || undefined}
-          style={tailwindStyle(place ? { top: place.up ? undefined : place.top, bottom: place.up ? window.innerHeight - place.top : undefined, left: place.left, width: place.width, maxHeight: place.maxHeight } : undefined)}
+          style={place ? { top: place.up ? undefined : place.top, bottom: place.up ? window.innerHeight - place.top : undefined, left: place.left, width: place.width, maxHeight: place.maxHeight } : undefined}
           onPointerLeave={() => setActive(-1)}
         >
-          {glow && <span className="ui-selc__glow" aria-hidden="true" style={tailwindStyle({ transform: `translateY(${glow.top}px)`, height: glow.height })} />}
+          {glow && <span className="ui-selc__glow" aria-hidden="true" style={{ transform: `translateY(${glow.top}px)`, height: glow.height }} />}
           {options.map((o, i) => (
             <div
               key={o.value}
@@ -359,24 +369,4 @@ function CheckIcon() {
       <path className="ui-selc__tick" d="M5 12.5 9.5 17 19 7" pathLength={1} />
     </svg>
   );
-}
-
-// Only runtime values are set inline; Tailwind owns the declarations.
-function tailwindStyle(style: import("react").CSSProperties | undefined): import("react").CSSProperties | undefined {
-  if (!style) return style;
-  const bindings: Record<string, string | number> = {};
-  for (const [key, value] of Object.entries(style)) {
-    if (value == null) continue;
-    switch (key) {
-      case "bottom": bindings["--aui-tw-bottom"] = typeof value === "number" ? `${value}px` : value; break;
-      case "height": bindings["--aui-tw-height"] = typeof value === "number" ? `${value}px` : value; break;
-      case "left": bindings["--aui-tw-left"] = typeof value === "number" ? `${value}px` : value; break;
-      case "maxHeight": bindings["--aui-tw-max-height"] = typeof value === "number" ? `${value}px` : value; break;
-      case "top": bindings["--aui-tw-top"] = typeof value === "number" ? `${value}px` : value; break;
-      case "transform": bindings["--aui-tw-transform"] = value; break;
-      case "width": bindings["--aui-tw-width"] = typeof value === "number" ? `${value}px` : value; break;
-      default: bindings[key] = value;
-    }
-  }
-  return bindings as import("react").CSSProperties;
 }

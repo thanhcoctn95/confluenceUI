@@ -8,6 +8,7 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - React builds `onPointerEnter/Leave` from `pointerover`/`pointerout`. Dispatch `pointerover` **without** `relatedTarget`. With `relatedTarget: document.body` on a page where React renders `<body>` (this Next app does), React ignores the `over` and waits for an `out` from body — the hover silently doesn't happen locally while it does upstream.
 - To leave the whole component, dispatch `pointerout` with `relatedTarget: document.body` (that one React does honor).
 - Moving between parts: dispatch the part's `pointerout` with `relatedTarget: root`. With no `relatedTarget` React treats it as leaving the window and fires leave on every ancestor, closing hover-opened UI.
+- behavior.js's narrow-width step leaves the popover open; steps added after it must close it first, or the next trigger click closes it and the script crashes without writing a result.
 - Dependent clicks need a render in between: ticking tasks back-to-back in one synchronous block leaves the next one still `disabled`, and the click silently does nothing. `await` a frame/timer between them.
 - `el.click()` works on controls even while CSS has `pointer-events: none` on them; don't conclude "clickable when closed" from it.
 
@@ -39,6 +40,9 @@ Read this when a measurement or behavior check gives a surprising result — mos
 ## Things that look like bugs but are environment
 - **The local catalog's theme is the visitor's choice** (`body.light`/`body.dark`, remembered across loads). measure.js now forces `.dark` on `<html>` for the dark pass; any ad-hoc probe must do the same, or "dark" is silently light.
 - **Fonts differ**: the local `/catalog/inter.woff2` isn't the file affectui.com serves, so text above ~14px measures 1–1.5px narrower locally. Confirm with a direct text measurement, then call it noise.
+- **Freezing a number roll mid-way**: replace `performance.now` and `requestAnimationFrame` with a hand-driven clock (same shim on both pages), hold the demo's loading timer, then advance in steps.
+- **Dependencies on other catalog drafts**: if an upstream item embeds another component (Stat Card → Trend Chart) whose local port is still a draft, bundle a faithful copy inside the item's folder (and register it in `sourceFiles`) rather than importing the draft.
+- **Mount-time animations upstream**: affectui.com refuses iframes (`X-Frame-Options: DENY`), so to catch something that plays right after mount, run the evaluate immediately after navigate and poll every ~5 ms.
 - **Driving an endless demo deterministically**: clear all intervals/timeouts, then set the demo's own `useState` hooks through the React fiber on the demo wrapper (Run Window: hook 0 = now, hook 1 = window). Or wait with a MutationObserver for a known tick, then clear timers once short crossfade timeouts (~360 ms) have finished.
 - A demo that stops on `onPointerDownCapture`/`onKeyDownCapture` can be stopped with a synthetic `keydown` on the demo card itself, without changing any control's state.
 - **Freezing a timer-driven demo at an exact state**: find its React component from the demo wrapper, run the effect cleanup that clears the timer, then set the state directly — identically on both pages.
@@ -63,6 +67,8 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - **`location.reload()` then evaluate immediately** can run the script on the old document, which the reload then kills — no result file. Use the browser tool's navigate for a fresh load, then evaluate.
 
 ## Extraction
+- Free items' **demos** are not in the `/r/<id>-clean.json` file; they live in the page's `assets/demo.clean-*.js` like Pro ones. Grep the loaded scripts for a demo class name.
+- When walking `document.styleSheets`, recurse only into grouping rules (`@media`, `@container`, `@supports`, `@layer`): with CSS nesting support a plain style rule also has `cssRules`, and treating it as a group skips the rule itself.
 - Converting the minified preview script (jsx-runtime calls) with Babel: rename components to PascalCase **before** turning `jsx(...)` calls into JSX, or lowercase names like `<ge>` become HTML tags.
 - Real source first: free items via `https://www.affectui.com/r/<id>-clean.json` (curl it); Pro items via the page's loaded `assets/demo.clean-*.js`. Drafts in this repo were often far off (wrong root tag and class names, invented CSS values, keyframes from memory, static demo) — replace rather than patch.
 - Free items' upstream file injects CSS from a string. When converting to `@apply` CSS, don't put `@keyframes` inside `@theme static`: Tailwind drops keyframes only referenced via `animation-name` (Rating lost `ui-rtgc-thumb-down`). Keep keyframes top-level.
@@ -96,6 +102,8 @@ Measurements only cover the states the demo reaches. A review of the ported code
 - Controlled number inputs that coerce `""` to the minimum on every keystroke, so a field can't be cleared and retyped. Keep a string draft; commit valid values.
 - Clamping with `min > max` silently returning `max` (a run moved into the past).
 - "Copied" shown and `onCopy` fired when the clipboard write failed or `navigator.clipboard` is missing; un-awaited promises inside try/catch.
+- A capture-phase window `scroll` listener that re-measures a popover also fires when the popover itself scrolls, and can snap it back to the highlighted row, undoing the user's wheel scroll. Test: set `scrollTop`, dispatch `scroll`, read `scrollTop` back.
+- Clamps for popover position with `min > max` on narrow viewports (list wider than the screen) push it off-screen; also narrow it to fit.
 - Normalising one side of a comparison only (file paths vs agent paths).
 - Dedupe refs that never resync when a controlled parent refuses a change.
 - Collapsed panels clipped with `0fr` + `overflow: hidden` but still focusable — add `inert`.
