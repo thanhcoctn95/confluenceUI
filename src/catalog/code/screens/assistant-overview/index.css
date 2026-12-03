@@ -1,1 +1,887 @@
-/* Affect UI styling, MIT. See /catalog/AFFECTUI-LICENSE.txt. */
+/* Adapted from Affect UI (screens/assistant-overview), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
+
+/* ── AI Chat / Overview (upstream style "ui-screen-assistant-overview") ── */
+.ui-ov {
+  --ov-blue: var(--aui-blue, #0190fe);
+  --ui-ov-focus: var(--aui-focus, rgba(0, 96, 226, 0.7));
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.ui-ov > .ui-as-empty {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+.ui-ov-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.ui-ov-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--aui-radius-lg, 10px) + 2px);
+  background: var(--panel);
+  text-align: left;
+}
+.ui-ov-card--activity,
+.ui-ov-card--recent,
+.ui-ov-card--files {
+  grid-column: span 2;
+}
+.ui-ov-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--ink);
+}
+.ui-ov-head svg {
+  color: var(--muted);
+}
+.ui-ov-muted {
+  color: var(--muted);
+}
+.ui-ov-small {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 16px;
+}
+.ui-ov-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: auto 0 0;
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.ui-ov-foot > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-ov-heat {
+  display: grid;
+  grid-template-columns: repeat(40, minmax(0, 1fr));
+  gap: 2px;
+}
+.ui-ov-heat__week {
+  display: grid;
+  grid-template-rows: repeat(7, auto);
+  gap: 2px;
+}
+.ui-ov-heat i {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--chip);
+}
+.ui-ov-heat i[data-level="1"] {
+  background: color-mix(in srgb, var(--ov-blue) 22%, var(--panel));
+}
+.ui-ov-heat i[data-level="2"] {
+  background: color-mix(in srgb, var(--ov-blue) 45%, var(--panel));
+}
+.ui-ov-heat i[data-level="3"] {
+  background: color-mix(in srgb, var(--ov-blue) 70%, var(--panel));
+}
+.ui-ov-heat i[data-level="4"] {
+  background: var(--ov-blue);
+}
+.ui-ov-card--activity {
+  position: relative;
+}
+.ui-ov-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ui-ov-heat {
+  border-radius: 4px;
+}
+.ui-ov-heat:focus {
+  outline: none;
+}
+.ui-ov-heat:focus-visible {
+  outline: 2px solid var(--ui-ov-focus);
+  outline-offset: 2px;
+}
+.ui-ov-heat i[data-on] {
+  box-shadow:
+    0 0 0 1.5px var(--panel),
+    0 0 0 2.5px var(--ink);
+}
+.ui-ov-tip {
+  position: absolute;
+  z-index: 2;
+  top: var(--tip-y);
+  left: clamp(70px, var(--tip-x), calc(100% - 70px));
+  translate: -50% calc(-100% - 6px);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--panel);
+  white-space: nowrap;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.25);
+}
+.ui-ov-tip b {
+  font-weight: 500;
+}
+.ui-ov [data-skel] {
+  pointer-events: none;
+}
+.ui-ov-skel-line {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 1lh;
+}
+.ui-ov-skel-heat {
+  position: relative;
+}
+.ui-ov-skel-heat i {
+  visibility: hidden;
+}
+.ui-ov-skel-heat > .ui-as-skel {
+  position: absolute;
+  inset: 0;
+}
+.ui-ov-skel-usage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+.ui-ov-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.ui-ov-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 0 -6px;
+  padding: 0;
+  list-style: none;
+}
+.ui-ov-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 3px 6px;
+  border-radius: calc(var(--aui-radius-sm, 5px) + 3px);
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+.ui-ov-row:hover {
+  background: var(--hover);
+}
+.ui-ov-row__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: var(--chip);
+  color: var(--muted);
+}
+.ui-ov-row__title--file {
+  display: flex;
+}
+.ui-ov-row__title--file > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ui-ov-row__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-ov-row__meta {
+  flex: none;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ui-ov-more {
+  flex: none;
+  margin: -2px -6px -2px 0;
+  padding: 2px 6px;
+  border-radius: calc(var(--aui-radius-sm, 5px) + 1px);
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--text);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+.ui-ov-more:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.ui-ov-big {
+  margin: auto 0 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ui-ov-big .ui-ov-muted {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ui-ov-meter {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--chip);
+}
+.ui-ov-meter[data-over] i {
+  background: var(--aui-danger, #c4320a);
+}
+:where(.dark, [data-theme="dark"]) .ui-ov {
+  --ui-ov-focus: var(--aui-focus, rgba(77, 141, 255, 0.8));
+}
+:where(.dark, [data-theme="dark"]) .ui-ov-meter[data-over] i {
+  background: var(--aui-danger, #ff8a7a);
+}
+.ui-ov-meter i {
+  display: block;
+  width: calc(var(--ov-share) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ov-blue);
+}
+.ui-ov-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: auto 0 0;
+}
+.ui-ov-stats > div {
+  min-width: 0;
+}
+.ui-ov-stats dt {
+  overflow: hidden;
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-ov-stats dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+  margin: 2px 0 0;
+}
+.ui-ov-stat {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ui-ov-delta {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.ui-ov-delta[data-dir="up"] {
+  color: var(--aui-success, #1e8a4f);
+}
+.ui-ov-delta[data-dir="down"] {
+  color: var(--aui-danger, #c4320a);
+}
+:where(.dark, [data-theme="dark"]) .ui-ov-delta[data-dir="up"] {
+  color: var(--aui-green, #5fc88a);
+}
+:where(.dark, [data-theme="dark"]) .ui-ov-delta[data-dir="down"] {
+  color: var(--aui-danger, #ff8a7a);
+}
+@media (pointer: coarse) {
+  .ui-ov-row {
+    min-height: 40px;
+  }
+  .ui-ov-more {
+    min-height: 32px;
+    margin-top: -8px;
+    margin-bottom: -8px;
+  }
+}
+@container ui-start (max-width: 640px) {
+  .ui-ov {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ui-ov-card--files {
+    order: 1;
+  }
+}
+@container ui-start (max-width: 420px) {
+  .ui-ov {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-ov-card--activity,
+  .ui-ov-card--recent,
+  .ui-ov-card--files {
+    grid-column: auto;
+  }
+}
+
+/* ── AI Chat / Start, the page this screen renders (upstream "ui-screen-assistant-home") ── */
+.ui-as-start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(672px, calc(100% - 48px));
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 64px 0;
+}
+.ui-as-start__title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-align: center;
+  text-wrap: balance;
+}
+.ui-as-start__composer {
+  width: 100%;
+  margin-top: 30px;
+}
+.ui-as-start__composer > .ui-ccc {
+  max-width: none;
+}
+.ui-as-start__title,
+.ui-as-chips,
+.ui-as-start__below {
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+.ui-as-start[data-phase="leaving"] .ui-as-start__below {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.ui-as-start[data-wide] {
+  width: min(880px, calc(100% - 48px));
+}
+.ui-as-start[data-wide]:not([data-phase="chat"]) .ui-as-start__composer {
+  max-width: 672px;
+}
+.ui-as-start > .ui-as-start__composer:first-child {
+  margin-top: 0;
+}
+.ui-as-start__below {
+  width: 100%;
+  margin-top: 28px;
+}
+.ui-as-start[data-phase="leaving"] .ui-as-start__title {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+.ui-as-start[data-phase="leaving"] .ui-as-chips {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.ui-as-start[data-phase="chat"] {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.ui-as-start__thread {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 64px 32px 24px;
+}
+.ui-as-start__column {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 672px;
+  margin: 0 auto;
+}
+.ui-as-start[data-phase="chat"] .ui-as-start__composer {
+  flex: none;
+  width: min(672px, calc(100% - 64px));
+  margin: 0 0 24px;
+}
+.ui-as-start {
+  container: ui-start / inline-size;
+}
+.ui-as-chips {
+  display: grid;
+  gap: 7px;
+  margin-top: 18px;
+}
+.ui-as-chips__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+@container ui-start (max-width: 650px) {
+  .ui-as-chips {
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    justify-items: center;
+    gap: 7px 8px;
+  }
+  .ui-as-chips__row {
+    display: contents;
+  }
+  .ui-as-chip[data-n="6"] {
+    display: none;
+  }
+}
+@container ui-start (max-width: 460px) {
+  .ui-as-chips {
+    grid-template-columns: repeat(2, auto);
+  }
+  .ui-as-chip:is([data-n="4"], [data-n="5"]) {
+    display: none;
+  }
+}
+.ui-as-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  height: 32px;
+  padding: 0 12px 0 11px;
+  border-radius: 16px;
+  font-size: 12px;
+  color: var(--text);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.ui-as-chip svg {
+  flex: none;
+  color: var(--text);
+}
+.ui-as-chip span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-as-chip:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.ui-as-start [data-skel] {
+  pointer-events: none;
+}
+@container ui-as (max-width: 600px) {
+  .ui-as-start {
+    width: calc(100% - 24px);
+    padding: 56px 0 40px;
+  }
+  .ui-as-start__title {
+    font-size: 23px;
+    line-height: 29px;
+  }
+  .ui-as-start__composer {
+    margin-top: 22px;
+  }
+  .ui-as-chips {
+    margin-top: 14px;
+  }
+  .ui-as-chips__row {
+    gap: 6px;
+  }
+  .ui-as-start__thread {
+    padding: 56px 16px 16px;
+  }
+  .ui-as-start[data-phase="chat"] .ui-as-start__composer {
+    width: calc(100% - 16px);
+    margin-bottom: 8px;
+  }
+}
+
+/* ── Chat thread after sending (upstream "ui-screen-chat") ── */
+/* Chat thread shared by AI Chat / Start and AI Chat / Agents */
+.ui-as-msg-user {
+  align-self: flex-end;
+  max-width: 80%;
+  margin: 0;
+  padding: 9px 14px;
+  border-radius: calc(var(--aui-radius-lg, 10px) + 6px);
+  background: var(--chip);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  /* Keeps line breaks; long links break instead of running out of the bubble */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  animation: ui-as-msg-in 480ms var(--ease) both;
+}
+.ui-as-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  animation: ui-as-msg-in 480ms var(--ease) 160ms both;
+}
+.ui-as-msg__who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.ui-as-msg__avatar {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--chip);
+  color: var(--ink);
+}
+/* No card around it: pulled left by its own padding, so its mark lines up with the answer's text */
+.ui-as-msg__thinking.ui-thinkc {
+  zoom: 0.92;
+  width: calc(100% + 8px);
+  max-width: 448px;
+  margin-left: -8px;
+}
+.ui-as-msg__p {
+  max-width: 100%;
+  margin: 0;
+  animation: ui-as-msg-fade 360ms ease both;
+}
+@keyframes ui-as-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ui-as-msg-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Composer tray (upstream "ui-screen-composer") ── */
+/* Composer: white card in the gray tray, folder and apps in the tray below */
+.ui-as-composer {
+  width: 100%;
+  padding: 4px;
+  border-radius: calc(var(--aui-radius-lg, 10px) + 8px);
+  background: var(--tray);
+}
+.ui-as-composer__card {
+  padding: 14px 10px 8px 14px;
+  border-radius: calc(var(--aui-radius-lg, 10px) + 2px);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+.ui-as-composer__field {
+  display: block;
+  width: 100%;
+  min-height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  resize: none;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink);
+}
+.ui-as-composer__field::placeholder {
+  color: var(--placeholder);
+}
+.ui-as-composer__bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 19px 0 0 -6px;
+}
+.ui-as-composer__end {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin-left: auto;
+}
+.ui-as-composer__bar > :not(.ui-as-composer__end),
+.ui-as-composer__end > :not(.ui-as-anchor) {
+  flex: none;
+}
+/* A long model name gets cut, the mic and send buttons keep their place */
+.ui-as-composer__end > .ui-as-anchor {
+  min-width: 0;
+}
+.ui-as-ghost--model {
+  min-width: 0;
+  max-width: 100%;
+}
+.ui-as-ghost--model svg {
+  flex: none;
+}
+.ui-as-ghost--model span {
+  min-width: 0;
+  max-width: 180px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-as-ghost[data-active] {
+  color: var(--ink);
+}
+.ui-as-ghost[data-active] svg {
+  color: var(--accent);
+}
+.ui-as-ghost--model > svg:last-child {
+  margin-left: -2px;
+  color: var(--faint);
+}
+.ui-as-composer .ui-as-menu,
+.ui-as-composer__tray .ui-as-menu {
+  min-width: 248px;
+}
+.ui-as-composer__tray .ui-as-anchor {
+  display: flex;
+}
+/* Dictation: the mic turns red and pulses while it listens */
+.ui-as-mic[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--aui-red, #f04438) 10%, transparent);
+  color: var(--aui-red, #f04438);
+  animation: ui-as-listen 1s ease-in-out infinite;
+}
+@keyframes ui-as-listen {
+  50% {
+    box-shadow: 0 0 0 4px
+      color-mix(in srgb, var(--aui-red, #f04438) 12%, transparent);
+  }
+}
+.ui-as-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -4px 0 10px;
+}
+.ui-as-attachment {
+  max-width: 100%;
+  min-width: 0;
+}
+.ui-as-attachment > svg,
+.ui-as-attachment button {
+  flex: none;
+}
+.ui-as-attachment__name {
+  display: flex;
+  min-width: 0;
+  white-space: pre;
+}
+.ui-as-attachment__name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ui-as-attachment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 4px 0 9px;
+  border-radius: calc(var(--aui-radius-sm, 5px) + 3px);
+  background: var(--chip);
+  font-size: 12.5px;
+  color: var(--ink);
+  animation: ui-as-pop 240ms var(--ease);
+}
+.ui-as-attachment > svg {
+  color: var(--muted);
+}
+.ui-as-attachment button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: calc(var(--aui-radius-sm, 5px) + 1px);
+  color: var(--muted);
+}
+.ui-as-attachment button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.ui-as-ghost {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: calc(var(--aui-radius-sm, 5px) + 3px);
+  font-size: 12.5px;
+  color: var(--text);
+  transition: background-color 140ms ease;
+}
+.ui-as-ghost svg {
+  color: var(--muted);
+}
+.ui-as-ghost:hover {
+  background: var(--hover);
+}
+.ui-as-ghost--model {
+  font-weight: 500;
+  color: var(--ink);
+}
+.ui-as-send {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-ink);
+  transition:
+    background-color 160ms ease,
+    transform 160ms var(--ease);
+}
+.ui-as-send:disabled {
+  background: var(--disabled);
+  cursor: default;
+}
+.ui-as-send:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.ui-as-composer__tray {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 37px;
+  padding: 0 8px 0 6px;
+}
+.ui-as-tray-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 9px 0 7px;
+  border-radius: 999px;
+  /* Like the composer's own controls: regular weight in a quiet gray */
+  font-size: 12px;
+  color: var(--muted);
+}
+.ui-as-tray-link:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.ui-as-composer__tray {
+  gap: 8px;
+}
+.ui-as-composer__tray > .ui-as-anchor:first-child {
+  min-width: 0;
+}
+.ui-as-tray-link {
+  min-width: 0;
+  max-width: 100%;
+}
+.ui-as-tray-link > span:not([class]) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ui-as-tray-link__folder {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.ui-as-tray-link--apps {
+  flex: none;
+  gap: 10px;
+}
+.ui-as-composer__tray > .ui-as-anchor:last-child {
+  flex: none;
+  margin-left: auto;
+}
+.ui-as-apps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ui-as-apps svg {
+  width: 13px;
+  height: 13px;
+}
+/* Loading: the apps link holds its place at the tray's right end, its logos gray */
+.ui-as-composer__tray [data-skel] {
+  pointer-events: none;
+}
+.ui-ahs-apps {
+  flex: none;
+  margin-left: auto;
+}
+/* Touch: the tray's links at a finger's height (the tray keeps its own) */
+@media (pointer: coarse) {
+  .ui-as-tray-link {
+    height: 32px;
+  }
+}

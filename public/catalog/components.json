@@ -2333,7 +2333,11 @@
     "sourceFiles": [
       "/catalog/code/screens/assistant-home/index.tsx",
       "/catalog/code/screens/assistant-home/index.css",
-      "/catalog/code/screens/assistant-home/demo.tsx"
+      "/catalog/code/screens/assistant-home/demo.tsx",
+      "/catalog/code/screens/assistant-home/composer.tsx",
+      "/catalog/code/screens/assistant-home/tray.tsx",
+      "/catalog/code/screens/assistant-home/logos.tsx",
+      "/catalog/code/screens/assistant-home/icons.ts"
     ]
   },
   {
@@ -2347,7 +2351,10 @@
     "sourceFiles": [
       "/catalog/code/screens/assistant-overview/index.tsx",
       "/catalog/code/screens/assistant-overview/index.css",
-      "/catalog/code/screens/assistant-overview/demo.tsx"
+      "/catalog/code/screens/assistant-overview/demo.tsx",
+      "/catalog/code/screens/assistant-overview/composer.tsx",
+      "/catalog/code/screens/assistant-overview/start.tsx",
+      "/catalog/code/screens/assistant-overview/icons.ts"
     ]
   },
   {
@@ -2361,7 +2368,9 @@
     "sourceFiles": [
       "/catalog/code/screens/agent-chat/index.tsx",
       "/catalog/code/screens/agent-chat/index.css",
-      "/catalog/code/screens/agent-chat/demo.tsx"
+      "/catalog/code/screens/agent-chat/demo.tsx",
+      "/catalog/code/screens/agent-chat/chat.tsx",
+      "/catalog/code/screens/agent-chat/icons.ts"
     ]
   },
   {
@@ -2375,7 +2384,11 @@
     "sourceFiles": [
       "/catalog/code/screens/agent-chat-rail/index.tsx",
       "/catalog/code/screens/agent-chat-rail/index.css",
-      "/catalog/code/screens/agent-chat-rail/demo.tsx"
+      "/catalog/code/screens/agent-chat-rail/demo.tsx",
+      "/catalog/code/screens/agent-chat-rail/thread.tsx",
+      "/catalog/code/screens/agent-chat-rail/composer.tsx",
+      "/catalog/code/screens/agent-chat-rail/icons.ts",
+      "/catalog/code/screens/agent-chat-rail/logos.tsx"
     ]
   },
   {

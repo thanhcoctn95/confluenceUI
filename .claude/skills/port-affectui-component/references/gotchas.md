@@ -126,4 +126,14 @@ Measurements only cover the states the demo reaches. A review of the ported code
 - The shell's CSS loads after the free components' global CSS (catalog-styles.css), so equal-specificity ties resolve the other way round than upstream; compare computed styles, not just rules.
 - A broken import in one screen 500s the whole catalog for every agent — keep the folder compiling at all times (write new files before switching imports).
 - TAG prefixes collide (`app-shell-*` also matches `app-shell-flat-*`); clean up only exact file names.
+- Some components marked done before this port effort are older than what upstream's screens use (chat-composer lacks `tray`/`foot`; dropdown-menu positions via `--aui-tw-*` and doesn't follow its trigger). Work around inside the screen (e.g. `data-tray="off"` + CSS) and report it; don't edit `done` components without the owner's go-ahead.
+- `agent-chat/chat.tsx` holds the chat thread upstream shares between agent-chat and assistant-home; reuse it from `../agent-chat/chat` rather than rebuilding it.
+- A scrollbar's width depends on tab zoom, shifting everything inside a scrolling panel — noise.
+- Size both tabs to the same CSS viewport before measuring screens: Paseo `browser_resize` sets device pixels, so with different tab zoom the CSS viewports differ and menus flip sides.
+- Tailwind's preflight also zeroes h1–h6 sizes and removes list bullets; upstream screens rely on the browser defaults. measure.js doesn't record `list-style`, so only a screenshot catches missing bullets — restore them with zero-specificity rules in the screen's CSS.
+- A component rule that upstream's own later CSS overrides (e.g. Skeleton over `.ui-prg-skel-mark { position: absolute }`) may win locally because load order differs; wrap the screen rule in `:where()` to reproduce upstream's result.
+- `agent-chat-rail/thread.tsx` is upstream's Agent Thread chunk (faithful conversion); `screens/agent-thread` and any other screen showing that thread import it from `../agent-chat-rail/thread`.
+- Shell icons re-exported from the untyped chunk need `as unknown as HugeIcon`.
+- Resizing `.screen-stage` makes ScreenStage's ResizeObserver re-apply its scale; wait ~500 ms before forcing `scale(1)`. Match `innerWidth` on both tabs — menus clamp to the viewport.
+- Loading/empty screen states: the local catalog has no state toolbar; screens read `?state=loading|empty`.
 
