@@ -201,7 +201,7 @@
   "screens/onboarding-brand": "pending",
   "screens/onboarding-ready": "pending",
   "screens/onboarding-tone": "pending",
-  "screens/onboarding-website": "pending",
+  "screens/onboarding-website": "ready",
   "screens/settings-subscription": "ready",
   "screens/settings-general": "ready",
   "screens/settings-models": "ready",

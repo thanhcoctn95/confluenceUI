@@ -2846,7 +2846,10 @@
     "sourceFiles": [
       "/catalog/code/screens/onboarding-website/index.tsx",
       "/catalog/code/screens/onboarding-website/index.css",
-      "/catalog/code/screens/onboarding-website/demo.tsx"
+      "/catalog/code/screens/onboarding-website/demo.tsx",
+      "/catalog/code/screens/onboarding-website/onboarding-flow.tsx",
+      "/catalog/code/screens/onboarding-website/onboarding-flow.css",
+      "/catalog/code/screens/onboarding-website/icons.ts"
     ]
   },
   {
