@@ -52,7 +52,7 @@ import {
   RepeatIcon,
   WorkflowSquare01Icon,
 } from "../workflow-builder/icons";
-import { IntegrationPicker } from "./integration-picker";
+import { IntegrationPicker } from "../../components/integration-picker";
 
 var ArrowDataTransferHorizontalIcon = [
     [
