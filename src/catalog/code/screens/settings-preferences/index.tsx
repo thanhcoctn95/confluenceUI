@@ -2,6 +2,8 @@
 "use client";
 
 import "../settings-general/index.css";
+import "../settings-security/index.css";
+import "../settings-models/index.css";
 import "./index.css";
 
 import { useMemo, useRef, useState } from "react";
@@ -36,8 +38,9 @@ import {
   SettingsSkeletonSwitch,
   type SettingsShellProps,
 } from "../settings-general/settings-layout";
+import { AutoExplainer, ModelPick, sampleProviders, type ModelProvider } from "../settings-models";
+import { focusAfterRemove, useReturnFocus } from "../settings-security/focus";
 import { AiBrain02Icon, GlobalSearchIcon } from "./icons";
-import { AutoPanel, focusAfterRemove, ModelPick, sampleProviders, useFocusReturn, type ModelProvider } from "./models";
 
 /*
  * Settings Preferences – personal preferences in the settings shell: the default chat model (with an "Auto" nudge,
@@ -173,7 +176,7 @@ export function SettingsPreferencesScreen({
   const [expanded, setExpanded] = useState<InstructionKey | null>(null);
   const [toast, showToast] = useToast();
   const [confirmClear, setConfirmClear] = useState(false);
-  const focusRef = useFocusReturn(confirmClear && "clear");
+  const focusRef = useReturnFocus(confirmClear && "clear");
   const memoriesRef = useRef<HTMLElement>(null);
 
   const save = (patch: Partial<Preferences>, message?: string) => {
@@ -249,7 +252,7 @@ export function SettingsPreferencesScreen({
               />
             </div>
             {prefs.chatModel === "auto" ? (
-              <AutoPanel models={chatModels} />
+              <AutoExplainer models={chatModels} />
             ) : (
               <div className="ui-spf-nudge ui-ss-rise">
                 {nudgeMark}
@@ -499,7 +502,7 @@ export function SettingsPreferencesScreen({
                   className="ui-sg-danger ui-sg-danger--solid"
                   autoFocus
                   onClick={() => {
-                    focusAfterRemove(memoriesRef.current?.querySelector(".ui-ss-remove"));
+                    focusAfterRemove(memoriesRef.current?.querySelector<HTMLElement>(".ui-ss-remove"));
                     setConfirmClear(false);
                     save({ memories: [] }, "Memory cleared");
                   }}

@@ -29,6 +29,7 @@ import {
   Shield01Icon,
   type SettingsShellProps,
 } from "../settings-general/settings-layout";
+import { focusAfterRemove, useReturnFocus } from "./focus";
 import { Add01Icon, Logout03Icon } from "./icons";
 
 /*
@@ -94,32 +95,17 @@ const fakeVerify = () => new Promise<boolean>((resolve) => setTimeout(() => reso
 const withVerifiedRules = (s: SettingsSecurity): SettingsSecurity =>
   s.domains.some((d) => d.verified) || !(s.joinByDomain || s.sso) ? s : { ...s, joinByDomain: false, sso: false };
 
-/**
- * After a remove button takes its row away, focus the remove button now at the same position in that list (or the
- * list itself when it's empty; when the whole list went, the first button of whatever replaced it).
- */
-function focusAfterRemove(button: HTMLElement | null, selector = ".ui-ss-remove") {
-  const list = button?.closest<HTMLElement>("[role=table], [role=list], section");
-  if (!button || !list) return;
-  const own = button.closest(selector) ?? button.closest("[role=row], [role=listitem], .ui-sg-row")?.querySelector(selector);
-  const index = [...list.querySelectorAll(selector)].indexOf(own as Element);
-  const parent = list.parentElement;
-  const position = parent ? [...parent.children].indexOf(list) : -1;
-  setTimeout(() => {
-    if (!list.isConnected) {
-      parent?.children[position]?.querySelector("button")?.focus();
-      return;
-    }
-    const left = [...list.querySelectorAll<HTMLElement>(selector)];
-    const next = left[Math.max(0, Math.min(index, left.length - 1))];
-    if (next) return next.focus();
-    list.tabIndex = -1;
-    list.focus();
-  });
-}
+export type SkeletonEmptyProps = {
+  /** Announced while loading */
+  label: string;
+  /** Widths of the title, text and button shapes */
+  title?: number;
+  text?: number;
+  action?: number;
+};
 
 /** An empty state while loading: gray shapes in place of icon, title, text and button */
-function SkeletonEmpty({ label, title = 96, text = 280, action = 88 }: { label: string; title?: number; text?: number; action?: number }) {
+export function SkeletonEmpty({ label, title = 96, text = 280, action = 88 }: SkeletonEmptyProps) {
   return (
     <Loading label={label} className="ui-as-empty">
       <Skeleton width={42} height={42} radius={11} />
@@ -132,22 +118,6 @@ function SkeletonEmpty({ label, title = 96, text = 280, action = 88 }: { label: 
       <Skeleton className="ui-ss-skel-btn" width={action} height={24} radius={6} />
     </Loading>
   );
-}
-
-/**
- * Hands focus back when an inline form closes: `refFor(key)` registers the button that opened it; once `open`
- * turns falsy, the button registered under the previous key gets focus.
- */
-function useReturnFocus(open: string | false | null) {
-  const buttons = useRef<Record<string, HTMLElement | null>>({});
-  const previous = useRef(open);
-  useEffect(() => {
-    if (!open && previous.current) buttons.current[previous.current]?.focus();
-    previous.current = open;
-  }, [open]);
-  return (key: string) => (el: HTMLElement | null) => {
-    buttons.current[key] = el;
-  };
 }
 
 type Adding = "domain" | "range" | null;
@@ -226,9 +196,17 @@ export function SettingsSecurityScreen({
     }
     cancelAdd();
   };
-  const copy = (text: string) => {
-    navigator.clipboard?.writeText(text).catch(() => {});
+  /* Upstream says "Copied" even when the clipboard refuses the write; here only a successful write does */
+  const copy = async (text: string) => {
+    try {
+      if (!navigator.clipboard) throw new Error("No clipboard");
+      await navigator.clipboard.writeText(text);
+    } catch {
+      showToast("Couldn't copy – select the text and copy it");
+      return false;
+    }
     showToast("Copied");
+    return true;
   };
 
   return (
@@ -609,7 +587,18 @@ function SwitchRow({
   );
 }
 
-function CopyRow({ title, note, value, onCopy }: { title: string; note: string; value: string; onCopy: (value: string) => void }) {
+function CopyRow({
+  title,
+  note,
+  value,
+  onCopy,
+}: {
+  title: string;
+  note: string;
+  value: string;
+  /** Resolves whether the value reached the clipboard */
+  onCopy: (value: string) => Promise<boolean>;
+}) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -628,9 +617,8 @@ function CopyRow({ title, note, value, onCopy }: { title: string; note: string; 
           size="sm"
           variant="secondary"
           icon={<Icon icon={copied ? Tick02Icon : Copy01Icon} size={15} />}
-          onClick={() => {
-            onCopy(value);
-            setCopied(true);
+          onClick={async () => {
+            if (await onCopy(value)) setCopied(true);
           }}
         >
           {copied ? "Copied" : "Copy"}

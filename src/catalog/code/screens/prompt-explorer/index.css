@@ -41,6 +41,12 @@
   white-space: nowrap;
 }
 
+/* Local: Tailwind's preflight zeroes h1 sizes; upstream's screen-reader heading keeps the browser default */
+.ui-pex-sr:where(h1) {
+  font-size: 2em;
+  font-weight: 700;
+}
+
 .ui-pex-num {
   font-variant-numeric: tabular-nums;
 }

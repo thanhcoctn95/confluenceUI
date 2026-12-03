@@ -2,6 +2,7 @@
 "use client";
 
 import "../settings-general/index.css";
+import "../settings-security/index.css";
 import "./index.css";
 
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
@@ -35,7 +36,8 @@ import {
   type SettingsShellProps,
 } from "../settings-profile/settings-rows";
 import { ClaudeLogo, EuFlag, GeminiLogo, Key01Icon, Key02Icon, MistralLogo, OpenAILogo } from "./logos";
-import { focusAfterRemove, SkeletonEmpty, useReturnFocus } from "./security-parts";
+import { SkeletonEmpty } from "../settings-security";
+import { focusAfterRemove, useReturnFocus } from "../settings-security/focus";
 
 /*
  * Settings Models – which models people in the workspace can use: the default chat model (Auto explains itself next
@@ -183,7 +185,8 @@ const ENDPOINT = /^https:\/\/[^\s/]+\.[^\s]+$/;
 
 type Filter = "all" | ModelKind | "custom";
 type FormKind = "model" | "key";
-type ModelRef = SettingsModel & { provider: ModelProvider };
+/** A model with its provider */
+export type ModelRef = SettingsModel & { provider: ModelProvider };
 
 const emptyDraft = { name: "", url: "", key: "" };
 
@@ -693,10 +696,10 @@ export function SettingsModelsScreen({
   );
 }
 
-type PickOption = { id: string; name: string; logo?: ReactNode; icon?: HugeIcon };
+export type ModelPickOption = { id: string; name: string; logo?: ReactNode; icon?: HugeIcon };
 
 /** A default-model Select: provider marks before the names; disabled with a placeholder when nothing is on */
-function ModelPick({
+export function ModelPick({
   label,
   value,
   options,
@@ -705,7 +708,7 @@ function ModelPick({
 }: {
   label: string;
   value: string;
-  options: PickOption[];
+  options: ModelPickOption[];
   empty?: string;
   onChange: (id: string) => void;
 }) {
@@ -733,7 +736,7 @@ const wheelModels = (models: ModelRef[]): WheelModel[] =>
   });
 
 /** “How Auto works” under the chat model, with a Model Wheel of the chat models Auto picks from */
-function AutoExplainer({ models, loading }: { models: ModelRef[]; loading?: boolean }) {
+export function AutoExplainer({ models, loading }: { models: ModelRef[]; loading?: boolean }) {
   /* The wheel only restarts when the set of models changes, not on every render */
   const ids = models.map((model) => model.id).join();
   const [wheel, setWheel] = useState(() => ({ ids, models: wheelModels(models) }));

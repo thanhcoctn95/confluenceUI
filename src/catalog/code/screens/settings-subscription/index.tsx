@@ -3,7 +3,7 @@
 
 import "./index.css";
 
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { Button } from "../../components/button";
 import { SegmentedControl } from "../../components/segmented-control";
 import { TextField } from "../../components/text-field";
@@ -34,6 +34,7 @@ import { AiBrain01Icon, SparklesIcon } from "../agent-chat/icons";
 import { Invoice01Icon } from "../analytics/icons";
 import { Database01Icon } from "../assistant-home/icons";
 import { SettingsShell, SettingsSkeletonLine, type SettingsShellProps } from "../settings-profile/settings-rows";
+import { useReturnFocus } from "../settings-security/focus";
 import { MinusSignIcon, WorkflowsIcon } from "./icons";
 
 /*
@@ -149,12 +150,12 @@ export const billingAddress: BillingAddress = {
   vat: "",
 };
 
-/** "$49", "$12.50" – cents only when there are any */
+/** "$49", "$12.50" – cents only when there are any once rounded (12.999 is "$13", not "$13.00") */
 export const formatMoney = (value: number) =>
   new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    minimumFractionDigits: Math.round(value * 100) % 100 === 0 ? 0 : 2,
   }).format(value);
 
 const numberFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
@@ -217,24 +218,9 @@ function BillingSection({
   );
 }
 
-/**
- * Hands focus back when an inline form closes: `refFor(key)` registers the button that opened it; once `open`
- * turns falsy, the button registered under the previous key gets focus. (Upstream shares it with Settings Security,
- * where it is private.)
- */
-function useReturnFocus(open: string | false | null) {
-  const buttons = useRef<Record<string, HTMLElement | null>>({});
-  const previous = useRef(open);
-  useEffect(() => {
-    if (!open && previous.current) buttons.current[previous.current]?.focus();
-    previous.current = open;
-  }, [open]);
-  return (key: string) => (el: HTMLElement | null) => {
-    buttons.current[key] = el;
-  };
-}
-
 export function SettingsSubscriptionScreen({ loading, empty, ...shellProps }: SettingsSubscriptionScreenProps) {
+  /* The plans heading's id, unique per screen so "See plans" scrolls this screen's list */
+  const plansId = useId();
   const [toast, showToast] = useToast();
   const [period, setPeriod] = useState<BillingPeriod>("monthly");
   const [billOpen, setBillOpen] = useState(false);
@@ -303,7 +289,7 @@ export function SettingsSubscriptionScreen({ loading, empty, ...shellProps }: Se
                 </span>
               )}
             </div>
-            <Button size="sm" onClick={() => scrollTo("ui-sb2-plans")}>
+            <Button size="sm" onClick={() => scrollTo(plansId)}>
               Explore plans
             </Button>
           </div>
@@ -411,7 +397,7 @@ export function SettingsSubscriptionScreen({ loading, empty, ...shellProps }: Se
           </div>
         </BillingSection>
 
-        <div className="ui-sb2-head ui-sb2-head--row" id="ui-sb2-plans">
+        <div className="ui-sb2-head ui-sb2-head--row" id={plansId}>
           <span>
             <h2>Plans &amp; add-ons</h2>
             <p>Change your plan any time – we prorate the difference.</p>

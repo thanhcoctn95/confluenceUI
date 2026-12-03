@@ -3,7 +3,7 @@
 
 import "./index.css";
 
-import { useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from "react";
 import { Button } from "../../components/button";
 import { Checkbox } from "../../components/checkbox";
 import type { FilterValue } from "../../components/filter-menu";
@@ -38,6 +38,7 @@ import { UserGroupIcon } from "../crm/icons";
 import { Mail01Icon } from "../kanban/icons";
 import { Shield01Icon } from "../settings-general/settings-icons";
 import { SettingsShell, SettingsSkeletonLine, type SettingsShellProps } from "../settings-profile/settings-rows";
+import { focusAfterRemove } from "../settings-security/focus";
 
 /*
  * Settings Members – who is in the workspace, in the settings shell. Members tab: an overview (members, seats of 10,
@@ -150,34 +151,6 @@ const teamSkeletons: [number, number, number][] = [
   [88, 64, 2],
 ];
 
-/**
- * After a row's "More" menu removes something, focus the same position's "More" button in the list that is left
- * (or the list itself; or the first button of what replaced the list) – upstream's Settings Security helper.
- */
-function focusAfterRemove(trigger: HTMLElement | null, selector: string) {
-  const list = trigger?.closest<HTMLElement>("[role=table], [role=list], section");
-  if (!trigger || !list) return;
-  const current =
-    trigger.closest(selector) ?? trigger.closest("[role=row], [role=listitem], .ui-sg-row")?.querySelector(selector);
-  const index = [...list.querySelectorAll(selector)].indexOf(current as Element);
-  const parent = list.parentElement;
-  const position = parent ? [...parent.children].indexOf(list) : -1;
-  setTimeout(() => {
-    if (!list.isConnected) {
-      parent?.children[position]?.querySelector("button")?.focus();
-      return;
-    }
-    const left = [...list.querySelectorAll<HTMLElement>(selector)];
-    const next = left[Math.max(0, Math.min(index, left.length - 1))];
-    if (next) {
-      next.focus();
-      return;
-    }
-    list.tabIndex = -1;
-    list.focus();
-  });
-}
-
 const csvCell = (value: string) => `"${value.replaceAll('"', '""')}"`;
 
 export function SettingsMembersScreen({
@@ -189,6 +162,8 @@ export function SettingsMembersScreen({
   empty,
   ...shellProps
 }: SettingsMembersScreenProps) {
+  /* Prefix for the row menu ids, so two screens on one page don't share them */
+  const uid = useId();
   const [tab, setTab] = useState<string>(defaultTab);
   const [members, setMembers] = useState<WorkspaceMember[]>(empty ? [] : initialMembers);
   const [teams, setTeams] = useState<WorkspaceTeam[]>(empty ? [] : initialTeams);
@@ -697,7 +672,7 @@ export function SettingsMembersScreen({
                               icon: Delete02Icon,
                               danger: true,
                               onSelect: () => {
-                                focusAfterRemove(document.getElementById(`member-more-${member.id}`), ".ui-smb-more");
+                                focusAfterRemove(document.getElementById(`${uid}member-more-${member.id}`), ".ui-smb-more");
                                 remove([member.id]);
                               },
                             },
@@ -705,7 +680,7 @@ export function SettingsMembersScreen({
                           trigger={({ open, toggle }) => (
                             <button
                               type="button"
-                              id={`member-more-${member.id}`}
+                              id={`${uid}member-more-${member.id}`}
                               className="ui-as-icon-btn ui-smb-more"
                               aria-label={`More for ${name}`}
                               aria-expanded={open}
@@ -801,7 +776,7 @@ export function SettingsMembersScreen({
                             icon: Delete02Icon,
                             danger: true,
                             onSelect: () => {
-                              focusAfterRemove(document.getElementById(`team-more-${team.id}`), ".ui-smb-more");
+                              focusAfterRemove(document.getElementById(`${uid}team-more-${team.id}`), ".ui-smb-more");
                               setTeams((list) => list.filter((t) => t.id !== team.id));
                               showToast(`${team.name} deleted`);
                             },
@@ -810,7 +785,7 @@ export function SettingsMembersScreen({
                         trigger={({ open, toggle }) => (
                           <button
                             type="button"
-                            id={`team-more-${team.id}`}
+                            id={`${uid}team-more-${team.id}`}
                             className="ui-as-icon-btn ui-smb-more"
                             aria-label={`More for ${team.name}`}
                             aria-expanded={open}

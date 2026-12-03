@@ -93,17 +93,6 @@
 .ui-spv .ui-spv-tabs + .ui-as-empty {
   margin-top: 8px;
 }
-/* Local only: the catalog bundles another copy of the Settings Security rules (screens/settings-models/security.css)
-   after this file, so the two upstream rules that override single-class ui-ss-* rules would lose. Repeated here with
-   one more class so they still win, as upstream's load order has them. */
-.ui-ss-domain.ui-spv-chat {
-  min-height: 60px;
-}
-.ui-ss-tile.ui-spv-tile {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-}
 @container ui-as-main (max-width: 600px) {
   .ui-spv-cookies {
     margin: 0 14px 12px;

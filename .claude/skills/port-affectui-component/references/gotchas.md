@@ -149,4 +149,6 @@ Measurements only cover the states the demo reaches. A review of the ported code
 - A stray `}` in an upstream CSS string silently drops the next rule there; compare against the live stylesheet, not the string.
 - Before importing a `done` component into a screen, diff it against the screen's own `component.clean-*.js` chunk: some are older than what upstream's screens load (chat-composer, dropdown-menu, kpi-chart). Keep a typed copy in the screen folder that reuses the component's CSS, and report it.
 - The catalog loads every screen's CSS at once: an unscoped rule from another screen that loads later wins equal-specificity ties. Scope a screen's own overrides (`.ui-ss-badge.ui-spf-beta`, or `:where(.ui-xyz) …` for copies).
+- Similar screen names don't mean shared code: check which chunks each screen loads before designing a shared file. Onboarding Website/Brand/Tone/Ready share upstream chunk `component-CsU2zNUK.js` (`ui-obw-*`, no AppShell); Onboarding itself doesn't.
+- `prompt-explorer/ai-search.ts` holds the AI-Search shell setup (nav, workspace, plan) for AI-Search screens.
 

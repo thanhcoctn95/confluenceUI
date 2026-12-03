@@ -3,7 +3,7 @@
 
 import "./index.css";
 
-import { useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Button } from "../../components/button";
 import { TextArea } from "../../components/text-area";
 import { TextField } from "../../components/text-field";
@@ -96,6 +96,19 @@ export function SettingsProfileScreen({ profile = defaultProfile, onSave, loadin
   const [toast, showToast] = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
   const uploadRef = useRef<HTMLButtonElement>(null);
+  /* The object URL made for the uploaded picture: revoked when it's replaced or removed, and on unmount */
+  const avatarUrlRef = useRef<string | null>(null);
+  const setAvatarUrl = (url: string | null) => {
+    if (avatarUrlRef.current) URL.revokeObjectURL(avatarUrlRef.current);
+    avatarUrlRef.current = url;
+  };
+  useEffect(
+    () => () => {
+      if (avatarUrlRef.current) URL.revokeObjectURL(avatarUrlRef.current);
+      avatarUrlRef.current = null;
+    },
+    [],
+  );
 
   const set = (key: "firstName" | "lastName" | "context", value: string) => setDraft((d) => ({ ...d, [key]: value }));
   const save = (next: SettingsProfile = draft, message = "Profile updated") => {
@@ -118,7 +131,9 @@ export function SettingsProfileScreen({ profile = defaultProfile, onSave, loadin
       showToast("Pick an image under 10 MB");
       return;
     }
-    setAndSave("avatar", URL.createObjectURL(file));
+    const url = URL.createObjectURL(file);
+    setAvatarUrl(url);
+    setAndSave("avatar", url);
   };
   const fullName = `${draft.firstName} ${draft.lastName}`.trim();
 
@@ -183,6 +198,7 @@ export function SettingsProfileScreen({ profile = defaultProfile, onSave, loadin
                       className="ui-sp-avatar__remove"
                       aria-label="Remove picture"
                       onClick={() => {
+                        setAvatarUrl(null);
                         setAndSave("avatar", undefined);
                         setTimeout(() => uploadRef.current?.focus());
                       }}

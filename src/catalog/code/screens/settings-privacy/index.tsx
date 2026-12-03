@@ -32,8 +32,8 @@ import {
   SettingsSkeletonSwitch,
   type SettingsShellProps,
 } from "../settings-general/settings-layout";
+import { focusAfterRemove, useReturnFocus } from "../settings-security/focus";
 import { Logout03Icon } from "../settings-security/icons";
-import { focusAfterRemove, useReturnFocus } from "./focus";
 import { LaptopIcon } from "./icons";
 
 /*
