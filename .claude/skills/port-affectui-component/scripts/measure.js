@@ -84,8 +84,10 @@ async () => {
         dt === null ? el.removeAttribute("data-theme") : el.setAttribute("data-theme", dt);
         if (el === document.documentElement) el.classList.add("dark");
       } else {
-        if (cls !== null) el.setAttribute("class", cls.split(" ").filter((c) => c !== "dark").join(" "));
+        // Restore from the saved value: the dark pass may have added `dark` to an element that had no class.
+        cls === null ? el.removeAttribute("class") : el.setAttribute("class", cls.split(" ").filter((c) => c !== "dark").join(" "));
         if (dt === "dark") el.setAttribute("data-theme", "light");
+        if (el === document.documentElement) el.setAttribute("data-theme", "light");
       }
     }
   };

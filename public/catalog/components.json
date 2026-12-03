@@ -19,7 +19,11 @@
     "status": "done",
     "stylePath": "/catalog/code/components/chat-composer/index.css",
     "description": "Prompt composer with model picker, voice input, app connections and approval request",
-    "sourceFiles": ["/catalog/code/components/chat-composer/index.css"]
+    "sourceFiles": [
+      "/catalog/code/components/chat-composer/index.css",
+      "/catalog/code/components/chat-composer/demo.tsx",
+      "/catalog/code/components/chat-composer/demo.css"
+    ]
   },
   {
     "id": "thinking-state",
@@ -1232,7 +1236,12 @@
     "access": "pro",
     "status": "ready",
     "description": "Metric card with a multi-line chart and a tooltip that follows the pointer",
-    "sourceFiles": ["/catalog/code/components/kpi-chart/index.tsx"]
+    "sourceFiles": [
+      "/catalog/code/components/kpi-chart/index.tsx",
+      "/catalog/code/components/kpi-chart/index.css",
+      "/catalog/code/components/kpi-chart/demo.tsx",
+      "/catalog/code/components/kpi-chart/demo.css"
+    ]
   },
   {
     "id": "latency-range",
@@ -1353,7 +1362,13 @@
     "access": "pro",
     "status": "ready",
     "description": "How much each AI company's models were used – one stacked bar per company with a segment per model, switch between tokens, cost and requests, and see what it all went into",
-    "sourceFiles": ["/catalog/code/components/model-usage/index.tsx"]
+    "sourceFiles": [
+      "/catalog/code/components/model-usage/index.tsx",
+      "/catalog/code/components/model-usage/index.css",
+      "/catalog/code/components/model-usage/sample.tsx",
+      "/catalog/code/components/model-usage/demo.tsx",
+      "/catalog/code/components/model-usage/demo.css"
+    ]
   },
   {
     "id": "number-input",
@@ -2296,7 +2311,13 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/app-shell-flat/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/app-shell-flat/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/app-shell-flat/index.tsx",
+      "/catalog/code/screens/app-shell-flat/index.css",
+      "/catalog/code/screens/app-shell-flat/demo.tsx"
+    ]
   },
   {
     "id": "app-shell",
@@ -2304,7 +2325,17 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/app-shell/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/app-shell/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/app-shell/index.tsx",
+      "/catalog/code/screens/app-shell/index.css",
+      "/catalog/code/screens/app-shell/demo.tsx",
+      "/catalog/code/screens/app-shell/demo.css",
+      "/catalog/code/screens/app-shell/shell.tsx",
+      "/catalog/code/screens/app-shell/icons.ts",
+      "/catalog/code/screens/app-shell/hugeicons.tsx"
+    ]
   },
   {
     "id": "assistant-home",
@@ -2312,7 +2343,16 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/assistant-home/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/assistant-home/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/assistant-home/index.tsx",
+      "/catalog/code/screens/assistant-home/index.css",
+      "/catalog/code/screens/assistant-home/demo.tsx",
+      "/catalog/code/screens/assistant-home/tray.tsx",
+      "/catalog/code/screens/assistant-home/logos.tsx",
+      "/catalog/code/screens/assistant-home/icons.ts"
+    ]
   },
   {
     "id": "assistant-overview",
@@ -2320,7 +2360,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/assistant-overview/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/assistant-overview/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/assistant-overview/index.tsx",
+      "/catalog/code/screens/assistant-overview/index.css",
+      "/catalog/code/screens/assistant-overview/demo.tsx",
+      "/catalog/code/screens/assistant-overview/icons.ts"
+    ]
   },
   {
     "id": "agent-chat",
@@ -2328,7 +2375,15 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-chat/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-chat/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-chat/index.tsx",
+      "/catalog/code/screens/agent-chat/index.css",
+      "/catalog/code/screens/agent-chat/demo.tsx",
+      "/catalog/code/screens/agent-chat/chat.tsx",
+      "/catalog/code/screens/agent-chat/icons.ts"
+    ]
   },
   {
     "id": "agent-chat-rail",
@@ -2336,7 +2391,16 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-chat-rail/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-chat-rail/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-chat-rail/index.tsx",
+      "/catalog/code/screens/agent-chat-rail/index.css",
+      "/catalog/code/screens/agent-chat-rail/demo.tsx",
+      "/catalog/code/screens/agent-chat-rail/thread.tsx",
+      "/catalog/code/screens/agent-chat-rail/icons.ts",
+      "/catalog/code/screens/agent-chat-rail/logos.tsx"
+    ]
   },
   {
     "id": "agent-chat-progress",
@@ -2344,7 +2408,13 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-chat-progress/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-chat-progress/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-chat-progress/index.tsx",
+      "/catalog/code/screens/agent-chat-progress/index.css",
+      "/catalog/code/screens/agent-chat-progress/demo.tsx"
+    ]
   },
   {
     "id": "agent-run",
@@ -2352,7 +2422,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-run/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-run/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-run/index.tsx",
+      "/catalog/code/screens/agent-run/index.css",
+      "/catalog/code/screens/agent-run/demo.tsx",
+      "/catalog/code/screens/agent-run/icons.ts"
+    ]
   },
   {
     "id": "files",
@@ -2360,7 +2437,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/files/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/files/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/files/index.tsx",
+      "/catalog/code/screens/files/index.css",
+      "/catalog/code/screens/files/demo.tsx",
+      "/catalog/code/screens/files/folders.tsx"
+    ]
   },
   {
     "id": "folder",
@@ -2368,7 +2452,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/folder/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/folder/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/folder/index.tsx",
+      "/catalog/code/screens/folder/index.css",
+      "/catalog/code/screens/folder/demo.tsx",
+      "/catalog/code/screens/folder/icons.ts"
+    ]
   },
   {
     "id": "integrations",
@@ -2376,7 +2467,15 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/integrations/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/integrations/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/integrations/index.tsx",
+      "/catalog/code/screens/integrations/index.css",
+      "/catalog/code/screens/integrations/demo.tsx",
+      "/catalog/code/screens/integrations/apps.tsx",
+      "/catalog/code/screens/integrations/icons.ts"
+    ]
   },
   {
     "id": "ai-chat-revenue",
@@ -2384,7 +2483,15 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/ai-chat-revenue/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/ai-chat-revenue/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/ai-chat-revenue/index.tsx",
+      "/catalog/code/screens/ai-chat-revenue/index.css",
+      "/catalog/code/screens/ai-chat-revenue/demo.tsx",
+      "/catalog/code/screens/ai-chat-revenue/ai-chat.tsx",
+      "/catalog/code/screens/ai-chat-revenue/icons.ts"
+    ]
   },
   {
     "id": "ai-chat-spend",
@@ -2392,7 +2499,13 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/ai-chat-spend/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/ai-chat-spend/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/ai-chat-spend/index.tsx",
+      "/catalog/code/screens/ai-chat-spend/index.css",
+      "/catalog/code/screens/ai-chat-spend/demo.tsx"
+    ]
   },
   {
     "id": "ai-chat-agents",
@@ -2400,7 +2513,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/ai-chat-agents/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/ai-chat-agents/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/ai-chat-agents/index.tsx",
+      "/catalog/code/screens/ai-chat-agents/index.css",
+      "/catalog/code/screens/ai-chat-agents/demo.tsx",
+      "/catalog/code/screens/ai-chat-agents/icons.ts"
+    ]
   },
   {
     "id": "crm",
@@ -2408,7 +2528,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/crm/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/crm/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/crm/index.tsx",
+      "/catalog/code/screens/crm/index.css",
+      "/catalog/code/screens/crm/demo.tsx",
+      "/catalog/code/screens/crm/icons.ts"
+    ]
   },
   {
     "id": "kanban",
@@ -2416,7 +2543,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/kanban/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/kanban/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/kanban/index.tsx",
+      "/catalog/code/screens/kanban/index.css",
+      "/catalog/code/screens/kanban/demo.tsx",
+      "/catalog/code/screens/kanban/icons.ts"
+    ]
   },
   {
     "id": "workflow-builder",
@@ -2424,7 +2558,15 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/workflow-builder/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/workflow-builder/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/workflow-builder/index.tsx",
+      "/catalog/code/screens/workflow-builder/index.css",
+      "/catalog/code/screens/workflow-builder/demo.tsx",
+      "/catalog/code/screens/workflow-builder/workflow.tsx",
+      "/catalog/code/screens/workflow-builder/icons.ts"
+    ]
   },
   {
     "id": "agent-orchestration",
@@ -2432,7 +2574,15 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-orchestration/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-orchestration/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-orchestration/index.tsx",
+      "/catalog/code/screens/agent-orchestration/index.css",
+      "/catalog/code/screens/agent-orchestration/demo.tsx",
+      "/catalog/code/screens/agent-orchestration/orchestration.tsx",
+      "/catalog/code/screens/agent-orchestration/icons.ts"
+    ]
   },
   {
     "id": "agent-thread",
@@ -2440,7 +2590,13 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-thread/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-thread/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-thread/index.tsx",
+      "/catalog/code/screens/agent-thread/index.css",
+      "/catalog/code/screens/agent-thread/demo.tsx"
+    ]
   },
   {
     "id": "agent-tool-calls",
@@ -2448,7 +2604,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-tool-calls/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-tool-calls/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-tool-calls/index.tsx",
+      "/catalog/code/screens/agent-tool-calls/index.css",
+      "/catalog/code/screens/agent-tool-calls/demo.tsx",
+      "/catalog/code/screens/agent-tool-calls/tool-calls.tsx"
+    ]
   },
   {
     "id": "inbox",
@@ -2456,7 +2619,15 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/inbox/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/inbox/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/inbox/index.tsx",
+      "/catalog/code/screens/inbox/index.css",
+      "/catalog/code/screens/inbox/demo.tsx",
+      "/catalog/code/screens/inbox/data.ts",
+      "/catalog/code/screens/inbox/icons.ts"
+    ]
   },
   {
     "id": "prompt-explorer",
@@ -2464,7 +2635,15 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/prompt-explorer/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/prompt-explorer/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/prompt-explorer/index.tsx",
+      "/catalog/code/screens/prompt-explorer/index.css",
+      "/catalog/code/screens/prompt-explorer/demo.tsx",
+      "/catalog/code/screens/prompt-explorer/icons.ts",
+      "/catalog/code/screens/prompt-explorer/ai-search.ts"
+    ]
   },
   {
     "id": "agent-inbox-board",
@@ -2472,7 +2651,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-inbox-board/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-inbox-board/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-inbox-board/index.tsx",
+      "/catalog/code/screens/agent-inbox-board/index.css",
+      "/catalog/code/screens/agent-inbox-board/demo.tsx",
+      "/catalog/code/screens/agent-inbox-board/icons.ts"
+    ]
   },
   {
     "id": "brand-regions",
@@ -2480,7 +2666,16 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/brand-regions/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/brand-regions/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/brand-regions/index.tsx",
+      "/catalog/code/screens/brand-regions/index.css",
+      "/catalog/code/screens/brand-regions/demo.tsx",
+      "/catalog/code/screens/brand-regions/flag.tsx",
+      "/catalog/code/screens/brand-regions/icons.ts",
+      "/catalog/code/screens/brand-regions/map.ts"
+    ]
   },
   {
     "id": "agent-analytics",
@@ -2488,7 +2683,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-analytics/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-analytics/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-analytics/index.tsx",
+      "/catalog/code/screens/agent-analytics/index.css",
+      "/catalog/code/screens/agent-analytics/demo.tsx",
+      "/catalog/code/screens/agent-analytics/icons.ts"
+    ]
   },
   {
     "id": "agent-handoffs",
@@ -2496,7 +2698,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-handoffs/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-handoffs/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-handoffs/index.tsx",
+      "/catalog/code/screens/agent-handoffs/index.css",
+      "/catalog/code/screens/agent-handoffs/demo.tsx",
+      "/catalog/code/screens/agent-handoffs/icons.ts"
+    ]
   },
   {
     "id": "agents",
@@ -2504,7 +2713,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agents/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agents/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agents/index.tsx",
+      "/catalog/code/screens/agents/index.css",
+      "/catalog/code/screens/agents/demo.tsx",
+      "/catalog/code/screens/agents/icons.ts"
+    ]
   },
   {
     "id": "agent-run-detail",
@@ -2512,7 +2728,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-run-detail/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-run-detail/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-run-detail/index.tsx",
+      "/catalog/code/screens/agent-run-detail/index.css",
+      "/catalog/code/screens/agent-run-detail/demo.tsx",
+      "/catalog/code/screens/agent-run-detail/icons.ts"
+    ]
   },
   {
     "id": "agent-tasks",
@@ -2520,7 +2743,13 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-tasks/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-tasks/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-tasks/index.tsx",
+      "/catalog/code/screens/agent-tasks/index.css",
+      "/catalog/code/screens/agent-tasks/demo.tsx"
+    ]
   },
   {
     "id": "agent-memory",
@@ -2528,7 +2757,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-memory/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-memory/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-memory/index.tsx",
+      "/catalog/code/screens/agent-memory/index.css",
+      "/catalog/code/screens/agent-memory/demo.tsx",
+      "/catalog/code/screens/agent-memory/icons.ts"
+    ]
   },
   {
     "id": "agent-permissions",
@@ -2536,7 +2772,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-permissions/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-permissions/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-permissions/index.tsx",
+      "/catalog/code/screens/agent-permissions/index.css",
+      "/catalog/code/screens/agent-permissions/demo.tsx",
+      "/catalog/code/screens/agent-permissions/icons.ts"
+    ]
   },
   {
     "id": "agent-usage",
@@ -2544,7 +2787,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-usage/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-usage/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-usage/index.tsx",
+      "/catalog/code/screens/agent-usage/index.css",
+      "/catalog/code/screens/agent-usage/demo.tsx",
+      "/catalog/code/screens/agent-usage/icons.ts"
+    ]
   },
   {
     "id": "agent-activity",
@@ -2552,7 +2802,15 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-activity/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-activity/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-activity/index.tsx",
+      "/catalog/code/screens/agent-activity/index.css",
+      "/catalog/code/screens/agent-activity/demo.tsx",
+      "/catalog/code/screens/agent-activity/agent-layout.tsx",
+      "/catalog/code/screens/agent-activity/icons.ts"
+    ]
   },
   {
     "id": "agent-schedules",
@@ -2560,7 +2818,13 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-schedules/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-schedules/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-schedules/index.tsx",
+      "/catalog/code/screens/agent-schedules/index.css",
+      "/catalog/code/screens/agent-schedules/demo.tsx"
+    ]
   },
   {
     "id": "agent-skills",
@@ -2568,7 +2832,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/agent-skills/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/agent-skills/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/agent-skills/index.tsx",
+      "/catalog/code/screens/agent-skills/index.css",
+      "/catalog/code/screens/agent-skills/demo.tsx",
+      "/catalog/code/screens/agent-skills/icons.ts"
+    ]
   },
   {
     "id": "analytics",
@@ -2576,7 +2847,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/analytics/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/analytics/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/analytics/index.tsx",
+      "/catalog/code/screens/analytics/index.css",
+      "/catalog/code/screens/analytics/demo.tsx",
+      "/catalog/code/screens/analytics/icons.ts"
+    ]
   },
   {
     "id": "onboarding",
@@ -2584,7 +2862,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/onboarding/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/onboarding/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/onboarding/index.tsx",
+      "/catalog/code/screens/onboarding/index.css",
+      "/catalog/code/screens/onboarding/demo.tsx",
+      "/catalog/code/screens/onboarding/icons.tsx"
+    ]
   },
   {
     "id": "onboarding-website",
@@ -2592,7 +2877,16 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/onboarding-website/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/onboarding-website/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/onboarding-website/index.tsx",
+      "/catalog/code/screens/onboarding-website/index.css",
+      "/catalog/code/screens/onboarding-website/demo.tsx",
+      "/catalog/code/screens/onboarding-website/onboarding-flow.tsx",
+      "/catalog/code/screens/onboarding-website/onboarding-flow.css",
+      "/catalog/code/screens/onboarding-website/icons.ts"
+    ]
   },
   {
     "id": "onboarding-brand",
@@ -2600,7 +2894,13 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/onboarding-brand/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/onboarding-brand/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/onboarding-brand/index.tsx",
+      "/catalog/code/screens/onboarding-brand/index.css",
+      "/catalog/code/screens/onboarding-brand/demo.tsx"
+    ]
   },
   {
     "id": "onboarding-tone",
@@ -2608,7 +2908,13 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/onboarding-tone/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/onboarding-tone/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/onboarding-tone/index.tsx",
+      "/catalog/code/screens/onboarding-tone/index.css",
+      "/catalog/code/screens/onboarding-tone/demo.tsx"
+    ]
   },
   {
     "id": "onboarding-ready",
@@ -2616,7 +2922,13 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/onboarding-ready/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/onboarding-ready/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/onboarding-ready/index.tsx",
+      "/catalog/code/screens/onboarding-ready/index.css",
+      "/catalog/code/screens/onboarding-ready/demo.tsx"
+    ]
   },
   {
     "id": "evals",
@@ -2624,7 +2936,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/evals/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/evals/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/evals/index.tsx",
+      "/catalog/code/screens/evals/index.css",
+      "/catalog/code/screens/evals/demo.tsx",
+      "/catalog/code/screens/evals/icons.ts"
+    ]
   },
   {
     "id": "settings-preferences",
@@ -2632,7 +2951,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/settings-preferences/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/settings-preferences/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/settings-preferences/index.tsx",
+      "/catalog/code/screens/settings-preferences/index.css",
+      "/catalog/code/screens/settings-preferences/demo.tsx",
+      "/catalog/code/screens/settings-preferences/icons.ts"
+    ]
   },
   {
     "id": "settings-notifications",
@@ -2640,7 +2966,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/settings-notifications/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/settings-notifications/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/settings-notifications/index.tsx",
+      "/catalog/code/screens/settings-notifications/index.css",
+      "/catalog/code/screens/settings-notifications/demo.tsx",
+      "/catalog/code/screens/settings-notifications/icons.ts"
+    ]
   },
   {
     "id": "settings-privacy",
@@ -2648,7 +2981,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/settings-privacy/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/settings-privacy/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/settings-privacy/index.tsx",
+      "/catalog/code/screens/settings-privacy/index.css",
+      "/catalog/code/screens/settings-privacy/demo.tsx",
+      "/catalog/code/screens/settings-privacy/icons.ts"
+    ]
   },
   {
     "id": "settings-subscription",
@@ -2656,7 +2996,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/settings-subscription/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/settings-subscription/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/settings-subscription/index.tsx",
+      "/catalog/code/screens/settings-subscription/index.css",
+      "/catalog/code/screens/settings-subscription/demo.tsx",
+      "/catalog/code/screens/settings-subscription/icons.ts"
+    ]
   },
   {
     "id": "settings-general",
@@ -2664,7 +3011,16 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/settings-general/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/settings-general/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/settings-general/index.tsx",
+      "/catalog/code/screens/settings-general/index.css",
+      "/catalog/code/screens/settings-general/demo.tsx",
+      "/catalog/code/screens/settings-general/settings-layout.tsx",
+      "/catalog/code/screens/settings-general/settings-layout.css",
+      "/catalog/code/screens/settings-general/settings-icons.ts"
+    ]
   },
   {
     "id": "settings-profile",
@@ -2672,7 +3028,16 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/settings-profile/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/settings-profile/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/settings-profile/index.tsx",
+      "/catalog/code/screens/settings-profile/index.css",
+      "/catalog/code/screens/settings-profile/demo.tsx",
+      "/catalog/code/screens/settings-profile/settings-rows.tsx",
+      "/catalog/code/screens/settings-profile/settings-rows.css",
+      "/catalog/code/screens/settings-profile/icons.ts"
+    ]
   },
   {
     "id": "settings-members",
@@ -2680,7 +3045,13 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/settings-members/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/settings-members/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/settings-members/index.tsx",
+      "/catalog/code/screens/settings-members/index.css",
+      "/catalog/code/screens/settings-members/demo.tsx"
+    ]
   },
   {
     "id": "settings-models",
@@ -2688,7 +3059,14 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/settings-models/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/settings-models/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/settings-models/index.tsx",
+      "/catalog/code/screens/settings-models/index.css",
+      "/catalog/code/screens/settings-models/demo.tsx",
+      "/catalog/code/screens/settings-models/logos.tsx"
+    ]
   },
   {
     "id": "settings-security",
@@ -2696,7 +3074,15 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/settings-security/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/settings-security/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/settings-security/index.tsx",
+      "/catalog/code/screens/settings-security/index.css",
+      "/catalog/code/screens/settings-security/demo.tsx",
+      "/catalog/code/screens/settings-security/icons.ts",
+      "/catalog/code/screens/settings-security/focus.ts"
+    ]
   },
   {
     "id": "client-context",
@@ -2744,9 +3130,7 @@
       "/catalog/code/blocks/metrics-dashboard/demo.tsx",
       "/catalog/code/blocks/metrics-dashboard/demo.css",
       "/catalog/code/blocks/metrics-dashboard/stat-card.tsx",
-      "/catalog/code/blocks/metrics-dashboard/stat-card.css",
-      "/catalog/code/blocks/metrics-dashboard/trend-chart.tsx",
-      "/catalog/code/blocks/metrics-dashboard/trend-chart.css"
+      "/catalog/code/blocks/metrics-dashboard/stat-card.css"
     ]
   },
   {
@@ -2817,7 +3201,7 @@
     "status": "pending",
     "stylePath": "/catalog/code/blocks/kpi-board/index.css",
     "description": "The top of a dashboard – three trend cards, an overview chart that compares this period with the last, and a focus card; every number rolls when the range changes.",
-    "sourceFiles": ["/catalog/code/blocks/kpi-board/index.css", "/catalog/code/blocks/kpi-board/demo.css", "/catalog/code/blocks/kpi-board/stat-card.tsx", "/catalog/code/blocks/kpi-board/stat-card.css", "/catalog/code/blocks/kpi-board/trend-chart.tsx", "/catalog/code/blocks/kpi-board/trend-chart.css"]
+    "sourceFiles": ["/catalog/code/blocks/kpi-board/index.css", "/catalog/code/blocks/kpi-board/demo.css", "/catalog/code/blocks/kpi-board/stat-card.tsx", "/catalog/code/blocks/kpi-board/stat-card.css"]
   },
   {
     "id": "run-inspector",

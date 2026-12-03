@@ -120,3 +120,46 @@ Measurements only cover the states the demo reaches. A review of the ported code
 - Dedupe refs that never resync when a controlled parent refuses a change.
 - Collapsed panels clipped with `0fr` + `overflow: hidden` but still focusable — add `inert`.
 - Ref maps keyed by id never pruned, so a reused id resumes an old timer.
+
+## Screens
+- `src/catalog/code/screens/app-shell/` exports the shell (`AppShell`, `layout="inset"|"flat"`), hooks (`useWorkArea`, `useShellWorkArea`, `useToast`), building blocks (`EmptyState`, `Spinner`, `Skeleton`, `Loading`, `WorkspacePanel`, `SectionHead`, `BarPick`, `SearchField`, `SortButton`, `ViewToggle`, `Tabs`, `FilterButton`, `MenuSelect`, `ShellMenu`, `ShellPopover`, `TemplateCard`, `Wireframe`, `Flag`, `Icon`), sample data and icons; `demo.tsx` exports `ScreenStage` and `useScreenNavigate`. Check what it already provides before building anything in a screen.
+- The shell's CSS loads after the free components' global CSS (catalog-styles.css), so equal-specificity ties resolve the other way round than upstream; compare computed styles, not just rules.
+- A broken import in one screen 500s the whole catalog for every agent — keep the folder compiling at all times (write new files before switching imports).
+- TAG prefixes collide (`app-shell-*` also matches `app-shell-flat-*`); clean up only exact file names.
+- Some components marked done before this port effort are older than what upstream's screens use (chat-composer lacks `tray`/`foot`; dropdown-menu positions via `--aui-tw-*` and doesn't follow its trigger). Work around inside the screen (e.g. `data-tray="off"` + CSS) and report it; don't edit `done` components without the owner's go-ahead.
+- `agent-chat/chat.tsx` holds the chat thread upstream shares between agent-chat and assistant-home; reuse it from `../agent-chat/chat` rather than rebuilding it.
+- A scrollbar's width depends on tab zoom, shifting everything inside a scrolling panel — noise.
+- Size both tabs to the same CSS viewport before measuring screens: Paseo `browser_resize` sets device pixels, so with different tab zoom the CSS viewports differ and menus flip sides.
+- Tailwind's preflight also zeroes h1–h6 sizes and removes list bullets; upstream screens rely on the browser defaults. measure.js doesn't record `list-style`, so only a screenshot catches missing bullets — restore them with zero-specificity rules in the screen's CSS.
+- A component rule that upstream's own later CSS overrides (e.g. Skeleton over `.ui-prg-skel-mark { position: absolute }`) may win locally because load order differs; wrap the screen rule in `:where()` to reproduce upstream's result.
+- `agent-chat-rail/thread.tsx` is upstream's Agent Thread chunk (faithful conversion); `screens/agent-thread` and any other screen showing that thread import it from `../agent-chat-rail/thread`.
+- Shell icons re-exported from the untyped chunk need `as unknown as HugeIcon`.
+- Resizing `.screen-stage` makes ScreenStage's ResizeObserver re-apply its scale; wait ~500 ms before forcing `scale(1)`. Match `innerWidth` on both tabs — menus clamp to the viewport.
+- Loading/empty screen states: the local catalog has no state toolbar; screens read `?state=loading|empty`.
+- A screen's own code is in `assets/demo-*.js`; the `component.clean-*.js` chunks are the components it embeds.
+- With `ROOT = .ui-as`, measure.js's keyframe filter (prefix match) also lists unrelated shell keyframes — ignore keyframes the screen never uses.
+- `files/folders.tsx` exports `sampleFolders`, `FolderItem`, `FolderFile`, `FileType`, `FolderMark` (pass `ui-as-folder-head__mark`) and `SquareLock02Icon`; `screens/folder` imports them from `../files/folders`.
+- Settings screens: `settings-general/settings-layout.tsx` exports `SettingsShell({ active, ...AppShellProps })`, `settingsGroups`, the skeleton parts (`SettingsSkeletonCard/Row/Line/Control/Switch/Ghost/Area`) and the settings icons. Upstream keeps the shared settings code in the Settings Profile chunk with its own `ui-sp-*` row CSS.
+- Same-scale screenshots of a screen: move `.screen-stage` to `<body>` (position: fixed fails inside the transformed catalog page).
+- File uploads in tests: assign `input.files` from a `DataTransfer` and dispatch `change`.
+- Paseo `browser_resize` takes device-ish pixels with a factor that isn't the tab's DPR: resize, read `innerWidth`, adjust until both tabs report the same CSS width.
+- Settings rows: `settings-profile/settings-rows.tsx` exports `SettingsCard`, `SettingsRow`, `SettingsLabel`, `SettingsControl`, `SettingsHead`, `SettingsSelect` (all take `prefix`, default `"ui-sp"`) and re-exports `SettingsShell`, `settingsGroups` and the skeleton parts.
+- Read a screen's `?state=` / `?folder=` with `useSearchParams` inside `<Suspense>`; a `useSyncExternalStore` with a no-op subscribe misses Next soft navigation (`router.push`).
+- Upstream's stage toolbar "Data" menu (Sample · Loading · Empty) sits outside `.ui-as`; click it to reach those states upstream.
+- A stray `}` in an upstream CSS string silently drops the next rule there; compare against the live stylesheet, not the string.
+- Before importing a `done` component into a screen, diff it against the screen's own `component.clean-*.js` chunk: some are older than what upstream's screens load (chat-composer, dropdown-menu, kpi-chart). Keep a typed copy in the screen folder that reuses the component's CSS, and report it.
+- The catalog loads every screen's CSS at once: an unscoped rule from another screen that loads later wins equal-specificity ties. Scope a screen's own overrides (`.ui-ss-badge.ui-spf-beta`, or `:where(.ui-xyz) …` for copies).
+- Similar screen names don't mean shared code: check which chunks each screen loads before designing a shared file. Onboarding Website/Brand/Tone/Ready share upstream chunk `component-CsU2zNUK.js` (`ui-obw-*`, no AppShell); Onboarding itself doesn't.
+- `prompt-explorer/ai-search.ts` holds the AI-Search shell setup (nav, workspace, plan) for AI-Search screens.
+
+- Upstream screens sometimes measured dark during measure.js's light pass. The cause: the dark pass added `dark` to an `<html>` that had no class attribute, and the light pass never removed it. measure.js now restores the saved class and sets `data-theme="light"` on `<html>`. Keep that if you copy the script.
+- Never write unscoped `.ui-as [data-skel]` rules. Every screen's CSS is loaded at once, so they leak into other screens' loading states. Target your own classes, e.g. `.ui-xx-row[data-skel]`.
+- affectui.com can put `.dark` back on the page during measure.js's light pass. After `setTheme("light")`, check `document.documentElement.classList`. If `dark` comes back, remove it again before each snapshot.
+- The "Agent / …" screens share nav and apps through `../agent-activity/agent-layout`, which exports AgentShell({active, inbox, ...AppShellProps}), agentNav, agentGroups (Tasks and Memory pass ["Settings"]), agentApps, AgentApp and AgentPage. Upstream has no shared chunk; each screen copies the same nav.
+- Relative times come from Date.now(), so load both tabs within the same minute.
+- To freeze a self-playing upstream demo, clear its intervals right after mount. If you override `requestAnimationFrame`, Paseo screenshots fail with "not painted" until you `delete window.requestAnimationFrame`.
+- Upstream's Data menu doesn't remount the screen, so reload before measuring Loading or Empty. Its buttons have aria-label "Loading state" and "Empty state".
+- Some upstream screens hoist a `<style>` tag, so their CSS loads before the catalog's. Locally, equal-specificity ties then go the other way. Fix them with `:where()` or a scoped selector. Also inline any `${}` constants the CSS strings use, and scope upstream's global `[data-faded]` rule.
+- With `@ts-nocheck`, a missing import compiles and only crashes at runtime. To catch it, remove the pragma on a temporary copy and grep tsc's output for TS2304.
+- Never run `git stash` while other agents work in the same tree, because it stashes their uncommitted changes too.
+- Screen menus clamp to the viewport, so they shift with the stage's x position. To compare them, pin `.screen-stage` to the same place on both sides. Locally, move it to `<body>`. Upstream, set `position: fixed` in place, because moving it breaks React's clicks.
