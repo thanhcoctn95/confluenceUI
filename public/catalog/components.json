@@ -2913,7 +2913,9 @@
     "sourceFiles": [
       "/catalog/code/screens/settings-preferences/index.tsx",
       "/catalog/code/screens/settings-preferences/index.css",
-      "/catalog/code/screens/settings-preferences/demo.tsx"
+      "/catalog/code/screens/settings-preferences/demo.tsx",
+      "/catalog/code/screens/settings-preferences/models.tsx",
+      "/catalog/code/screens/settings-preferences/icons.ts"
     ]
   },
   {
@@ -2927,7 +2929,8 @@
     "sourceFiles": [
       "/catalog/code/screens/settings-notifications/index.tsx",
       "/catalog/code/screens/settings-notifications/index.css",
-      "/catalog/code/screens/settings-notifications/demo.tsx"
+      "/catalog/code/screens/settings-notifications/demo.tsx",
+      "/catalog/code/screens/settings-notifications/icons.ts"
     ]
   },
   {
@@ -2941,7 +2944,9 @@
     "sourceFiles": [
       "/catalog/code/screens/settings-privacy/index.tsx",
       "/catalog/code/screens/settings-privacy/index.css",
-      "/catalog/code/screens/settings-privacy/demo.tsx"
+      "/catalog/code/screens/settings-privacy/demo.tsx",
+      "/catalog/code/screens/settings-privacy/focus.ts",
+      "/catalog/code/screens/settings-privacy/icons.ts"
     ]
   },
   {
@@ -2955,7 +2960,8 @@
     "sourceFiles": [
       "/catalog/code/screens/settings-subscription/index.tsx",
       "/catalog/code/screens/settings-subscription/index.css",
-      "/catalog/code/screens/settings-subscription/demo.tsx"
+      "/catalog/code/screens/settings-subscription/demo.tsx",
+      "/catalog/code/screens/settings-subscription/icons.ts"
     ]
   },
   {
@@ -3017,7 +3023,10 @@
     "sourceFiles": [
       "/catalog/code/screens/settings-models/index.tsx",
       "/catalog/code/screens/settings-models/index.css",
-      "/catalog/code/screens/settings-models/demo.tsx"
+      "/catalog/code/screens/settings-models/demo.tsx",
+      "/catalog/code/screens/settings-models/logos.tsx",
+      "/catalog/code/screens/settings-models/security-parts.tsx",
+      "/catalog/code/screens/settings-models/security.css"
     ]
   },
   {
@@ -3031,7 +3040,8 @@
     "sourceFiles": [
       "/catalog/code/screens/settings-security/index.tsx",
       "/catalog/code/screens/settings-security/index.css",
-      "/catalog/code/screens/settings-security/demo.tsx"
+      "/catalog/code/screens/settings-security/demo.tsx",
+      "/catalog/code/screens/settings-security/icons.ts"
     ]
   },
   {
