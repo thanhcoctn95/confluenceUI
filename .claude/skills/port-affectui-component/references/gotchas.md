@@ -136,4 +136,15 @@ Measurements only cover the states the demo reaches. A review of the ported code
 - Shell icons re-exported from the untyped chunk need `as unknown as HugeIcon`.
 - Resizing `.screen-stage` makes ScreenStage's ResizeObserver re-apply its scale; wait ~500 ms before forcing `scale(1)`. Match `innerWidth` on both tabs — menus clamp to the viewport.
 - Loading/empty screen states: the local catalog has no state toolbar; screens read `?state=loading|empty`.
+- A screen's own code is in `assets/demo-*.js`; the `component.clean-*.js` chunks are the components it embeds.
+- With `ROOT = .ui-as`, measure.js's keyframe filter (prefix match) also lists unrelated shell keyframes — ignore keyframes the screen never uses.
+- `files/folders.tsx` exports `sampleFolders`, `FolderItem`, `FolderFile`, `FileType`, `FolderMark` (pass `ui-as-folder-head__mark`) and `SquareLock02Icon`; `screens/folder` imports them from `../files/folders`.
+- Settings screens: `settings-general/settings-layout.tsx` exports `SettingsShell({ active, ...AppShellProps })`, `settingsGroups`, the skeleton parts (`SettingsSkeletonCard/Row/Line/Control/Switch/Ghost/Area`) and the settings icons. Upstream keeps the shared settings code in the Settings Profile chunk with its own `ui-sp-*` row CSS.
+- Same-scale screenshots of a screen: move `.screen-stage` to `<body>` (position: fixed fails inside the transformed catalog page).
+- File uploads in tests: assign `input.files` from a `DataTransfer` and dispatch `change`.
+- Paseo `browser_resize` takes device-ish pixels with a factor that isn't the tab's DPR: resize, read `innerWidth`, adjust until both tabs report the same CSS width.
+- Settings rows: `settings-profile/settings-rows.tsx` exports `SettingsCard`, `SettingsRow`, `SettingsLabel`, `SettingsControl`, `SettingsHead`, `SettingsSelect` (all take `prefix`, default `"ui-sp"`) and re-exports `SettingsShell`, `settingsGroups` and the skeleton parts.
+- Read a screen's `?state=` / `?folder=` with `useSearchParams` inside `<Suspense>`; a `useSyncExternalStore` with a no-op subscribe misses Next soft navigation (`router.push`).
+- Upstream's stage toolbar "Data" menu (Sample · Loading · Empty) sits outside `.ui-as`; click it to reach those states upstream.
+- A stray `}` in an upstream CSS string silently drops the next rule there; compare against the live stylesheet, not the string.
 

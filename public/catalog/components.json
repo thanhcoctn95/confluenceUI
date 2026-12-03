@@ -2430,7 +2430,8 @@
     "sourceFiles": [
       "/catalog/code/screens/files/index.tsx",
       "/catalog/code/screens/files/index.css",
-      "/catalog/code/screens/files/demo.tsx"
+      "/catalog/code/screens/files/demo.tsx",
+      "/catalog/code/screens/files/folders.tsx"
     ]
   },
   {
@@ -2444,7 +2445,8 @@
     "sourceFiles": [
       "/catalog/code/screens/folder/index.tsx",
       "/catalog/code/screens/folder/index.css",
-      "/catalog/code/screens/folder/demo.tsx"
+      "/catalog/code/screens/folder/demo.tsx",
+      "/catalog/code/screens/folder/icons.ts"
     ]
   },
   {
@@ -2458,7 +2460,9 @@
     "sourceFiles": [
       "/catalog/code/screens/integrations/index.tsx",
       "/catalog/code/screens/integrations/index.css",
-      "/catalog/code/screens/integrations/demo.tsx"
+      "/catalog/code/screens/integrations/demo.tsx",
+      "/catalog/code/screens/integrations/apps.tsx",
+      "/catalog/code/screens/integrations/icons.ts"
     ]
   },
   {
@@ -2514,7 +2518,8 @@
     "sourceFiles": [
       "/catalog/code/screens/crm/index.tsx",
       "/catalog/code/screens/crm/index.css",
-      "/catalog/code/screens/crm/demo.tsx"
+      "/catalog/code/screens/crm/demo.tsx",
+      "/catalog/code/screens/crm/icons.ts"
     ]
   },
   {
@@ -2528,7 +2533,8 @@
     "sourceFiles": [
       "/catalog/code/screens/kanban/index.tsx",
       "/catalog/code/screens/kanban/index.css",
-      "/catalog/code/screens/kanban/demo.tsx"
+      "/catalog/code/screens/kanban/demo.tsx",
+      "/catalog/code/screens/kanban/icons.ts"
     ]
   },
   {
@@ -2808,7 +2814,8 @@
     "sourceFiles": [
       "/catalog/code/screens/analytics/index.tsx",
       "/catalog/code/screens/analytics/index.css",
-      "/catalog/code/screens/analytics/demo.tsx"
+      "/catalog/code/screens/analytics/demo.tsx",
+      "/catalog/code/screens/analytics/icons.ts"
     ]
   },
   {
@@ -2962,7 +2969,10 @@
     "sourceFiles": [
       "/catalog/code/screens/settings-general/index.tsx",
       "/catalog/code/screens/settings-general/index.css",
-      "/catalog/code/screens/settings-general/demo.tsx"
+      "/catalog/code/screens/settings-general/demo.tsx",
+      "/catalog/code/screens/settings-general/settings-layout.tsx",
+      "/catalog/code/screens/settings-general/settings-layout.css",
+      "/catalog/code/screens/settings-general/settings-icons.ts"
     ]
   },
   {
@@ -2976,7 +2986,10 @@
     "sourceFiles": [
       "/catalog/code/screens/settings-profile/index.tsx",
       "/catalog/code/screens/settings-profile/index.css",
-      "/catalog/code/screens/settings-profile/demo.tsx"
+      "/catalog/code/screens/settings-profile/demo.tsx",
+      "/catalog/code/screens/settings-profile/settings-rows.tsx",
+      "/catalog/code/screens/settings-profile/settings-rows.css",
+      "/catalog/code/screens/settings-profile/icons.ts"
     ]
   },
   {
