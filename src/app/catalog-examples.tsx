@@ -195,7 +195,7 @@ import MemoryPanelDemo from "../catalog/code/components/memory-panel/demo";
 import MeteringChartDemo from "../catalog/code/components/metering-chart/demo";
 import ModelPickerDemo from "../catalog/code/components/model-picker/demo";
 import ModelRouterDemo from "../catalog/code/components/model-router/demo";
-import { ModelUsage } from "../catalog/code/components/model-usage";
+import ModelUsageDemo from "../catalog/code/components/model-usage/demo";
 import ParallelAttemptsDemo from "../catalog/code/components/parallel-attempts/demo";
 import PermissionRequestDemo from "../catalog/code/components/permission-request/demo";
 import PetriNetDemo from "../catalog/code/components/petri-net/demo";
@@ -468,7 +468,7 @@ const examples: Record<string, ReactNode> = {
   "components/metering-chart": <MeteringChartDemo />,
   "components/model-picker": <ModelPickerDemo />,
   "components/model-router": <ModelRouterDemo />,
-  "components/model-usage": <ModelUsage />,
+  "components/model-usage": <ModelUsageDemo />,
   "components/parallel-attempts": <ParallelAttemptsDemo />,
   "components/permission-request": <PermissionRequestDemo />,
   "components/petri-net": <PetriNetDemo />,

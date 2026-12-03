@@ -33,7 +33,7 @@ import { RefreshIcon } from "../crm/icons";
 import { sampleChats } from "../agent-chat/chat";
 import { StartComposer } from "../assistant-home/start-composer";
 import { ChartLineData02Icon, ThumbsUpIcon } from "./icons";
-import { ScreenModelUsage } from "./model-usage";
+import { ModelUsage as ScreenModelUsage } from "../../components/model-usage";
 
 /*
  * The AI-chat layout upstream gives its data-chat screens (AI Chat / Revenue, AI Chat / Spend Planner): a chat in the

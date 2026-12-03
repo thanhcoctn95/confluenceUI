@@ -1358,7 +1358,13 @@
     "access": "pro",
     "status": "ready",
     "description": "How much each AI company's models were used – one stacked bar per company with a segment per model, switch between tokens, cost and requests, and see what it all went into",
-    "sourceFiles": ["/catalog/code/components/model-usage/index.tsx"]
+    "sourceFiles": [
+      "/catalog/code/components/model-usage/index.tsx",
+      "/catalog/code/components/model-usage/index.css",
+      "/catalog/code/components/model-usage/sample.tsx",
+      "/catalog/code/components/model-usage/demo.tsx",
+      "/catalog/code/components/model-usage/demo.css"
+    ]
   },
   {
     "id": "number-input",
@@ -2482,7 +2488,6 @@
       "/catalog/code/screens/ai-chat-revenue/index.css",
       "/catalog/code/screens/ai-chat-revenue/demo.tsx",
       "/catalog/code/screens/ai-chat-revenue/ai-chat.tsx",
-      "/catalog/code/screens/ai-chat-revenue/model-usage.tsx",
       "/catalog/code/screens/ai-chat-revenue/icons.ts"
     ]
   },

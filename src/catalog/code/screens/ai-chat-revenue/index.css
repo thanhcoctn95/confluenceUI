@@ -562,11 +562,6 @@
   }
 }
 
-/* Upstream's newer Model Usage chunk lets the bars rise (components/model-usage/index.css doesn't yet); scoped to this screen */
-.ui-rva .ui-muc__stack {
-  animation: ui-muc-rise 760ms var(--ui-muc-ease) both;
-}
-
 /* Browser defaults upstream relies on that Tailwind's preflight resets (zero specificity, scoped to this screen) */
 :where(h1.ui-rva-sr) {
   font-size: 2em;
