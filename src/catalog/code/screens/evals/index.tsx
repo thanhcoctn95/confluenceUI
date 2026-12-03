@@ -6,7 +6,7 @@ import "./index.css";
 import { useEffect, useRef, useState, type ComponentType, type CSSProperties } from "react";
 import { Button } from "../../components/button";
 import InlineDiffRaw from "../../components/inline-diff";
-import { KpiChart } from "./kpi-chart";
+import { KpiChart } from "../../components/kpi-chart";
 import { SegmentedControl } from "../../components/segmented-control";
 import {
   AnalyticsIcon,

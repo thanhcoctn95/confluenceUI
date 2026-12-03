@@ -188,7 +188,7 @@ import ToggleGroupDemo from "../catalog/code/components/toggle-group/demo";
 import ToolCallCardDemo from "../catalog/code/components/tool-call-card/demo";
 import TooltipDemo from "../catalog/code/components/tooltip/demo";
 import TreeViewDemo from "../catalog/code/components/tree-view/demo";
-import { KpiChart } from "../catalog/code/components/kpi-chart";
+import KpiChartDemo from "../catalog/code/components/kpi-chart/demo";
 import LatencyRangeDemo from "../catalog/code/components/latency-range/demo";
 import MemoryGraphDemo from "../catalog/code/components/memory-graph/demo";
 import MemoryPanelDemo from "../catalog/code/components/memory-panel/demo";
@@ -461,7 +461,7 @@ const examples: Record<string, ReactNode> = {
   "components/tool-call-card": <ToolCallCardDemo />,
   "components/tooltip": <TooltipDemo />,
   "components/tree-view": <TreeViewDemo />,
-  "components/kpi-chart": <KpiChart />,
+  "components/kpi-chart": <KpiChartDemo />,
   "components/latency-range": <LatencyRangeDemo />,
   "components/memory-graph": <MemoryGraphDemo />,
   "components/memory-panel": <MemoryPanelDemo />,

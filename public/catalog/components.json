@@ -1232,7 +1232,12 @@
     "access": "pro",
     "status": "ready",
     "description": "Metric card with a multi-line chart and a tooltip that follows the pointer",
-    "sourceFiles": ["/catalog/code/components/kpi-chart/index.tsx"]
+    "sourceFiles": [
+      "/catalog/code/components/kpi-chart/index.tsx",
+      "/catalog/code/components/kpi-chart/index.css",
+      "/catalog/code/components/kpi-chart/demo.tsx",
+      "/catalog/code/components/kpi-chart/demo.css"
+    ]
   },
   {
     "id": "latency-range",
@@ -2931,8 +2936,7 @@
       "/catalog/code/screens/evals/index.tsx",
       "/catalog/code/screens/evals/index.css",
       "/catalog/code/screens/evals/demo.tsx",
-      "/catalog/code/screens/evals/icons.ts",
-      "/catalog/code/screens/evals/kpi-chart.tsx"
+      "/catalog/code/screens/evals/icons.ts"
     ]
   },
   {
