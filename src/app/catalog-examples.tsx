@@ -6,6 +6,8 @@ import TestimonialWallDemo from "../catalog/code/blocks/testimonial-wall/demo";
 import PricingPlansDemo from "../catalog/code/blocks/pricing-plans/demo";
 import TaskBoardDemo from "../catalog/code/blocks/task-board/demo";
 import RunInspectorDemo from "../catalog/code/blocks/run-inspector/demo";
+import AppShellDemo from "../catalog/code/screens/app-shell/demo";
+import AppShellFlatDemo from "../catalog/code/screens/app-shell-flat/demo";
 import { AgentGallery } from "../catalog/code/blocks/agent-gallery";
 import AgentOverviewDemo from "../catalog/code/blocks/agent-overview";
 import { AppDirectory } from "../catalog/code/blocks/app-directory";
@@ -222,6 +224,8 @@ import WritingAssistantDemo from "../catalog/code/components/writing-assistant";
 const avatar = "/catalog/demo-avatar.svg";
 
 const examples: Record<string, ReactNode> = {
+  "screens/app-shell": <AppShellDemo />,
+  "screens/app-shell-flat": <AppShellFlatDemo />,
   "blocks/mission-control": <MissionControlDemo />,
   "blocks/mission-timeline": <MissionTimelineDemo />,
   "components/agent-checkpoints": <AgentCheckpoints />,

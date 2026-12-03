@@ -120,3 +120,10 @@ Measurements only cover the states the demo reaches. A review of the ported code
 - Dedupe refs that never resync when a controlled parent refuses a change.
 - Collapsed panels clipped with `0fr` + `overflow: hidden` but still focusable — add `inert`.
 - Ref maps keyed by id never pruned, so a reused id resumes an old timer.
+
+## Screens
+- `src/catalog/code/screens/app-shell/` exports the shell (`AppShell`, `layout="inset"|"flat"`), hooks (`useWorkArea`, `useShellWorkArea`, `useToast`), building blocks (`EmptyState`, `Spinner`, `Skeleton`, `Loading`, `WorkspacePanel`, `SectionHead`, `BarPick`, `SearchField`, `SortButton`, `ViewToggle`, `Tabs`, `FilterButton`, `MenuSelect`, `ShellMenu`, `ShellPopover`, `TemplateCard`, `Wireframe`, `Flag`, `Icon`), sample data and icons; `demo.tsx` exports `ScreenStage` and `useScreenNavigate`. Check what it already provides before building anything in a screen.
+- The shell's CSS loads after the free components' global CSS (catalog-styles.css), so equal-specificity ties resolve the other way round than upstream; compare computed styles, not just rules.
+- A broken import in one screen 500s the whole catalog for every agent — keep the folder compiling at all times (write new files before switching imports).
+- TAG prefixes collide (`app-shell-*` also matches `app-shell-flat-*`); clean up only exact file names.
+

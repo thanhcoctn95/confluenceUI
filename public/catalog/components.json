@@ -2296,7 +2296,13 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/app-shell-flat/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/app-shell-flat/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/app-shell-flat/index.tsx",
+      "/catalog/code/screens/app-shell-flat/index.css",
+      "/catalog/code/screens/app-shell-flat/demo.tsx"
+    ]
   },
   {
     "id": "app-shell",
@@ -2304,7 +2310,17 @@
     "section": "screens",
     "codePath": "/catalog/code/screens/app-shell/index.tsx",
     "access": "pro",
-    "status": "waiting"
+    "status": "waiting",
+    "stylePath": "/catalog/code/screens/app-shell/index.css",
+    "sourceFiles": [
+      "/catalog/code/screens/app-shell/index.tsx",
+      "/catalog/code/screens/app-shell/index.css",
+      "/catalog/code/screens/app-shell/demo.tsx",
+      "/catalog/code/screens/app-shell/demo.css",
+      "/catalog/code/screens/app-shell/shell.tsx",
+      "/catalog/code/screens/app-shell/icons.ts",
+      "/catalog/code/screens/app-shell/hugeicons.tsx"
+    ]
   },
   {
     "id": "assistant-home",
