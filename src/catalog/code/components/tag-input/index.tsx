@@ -131,6 +131,7 @@ export function TagInput({
   };
 
   const remove = (tag: string, focusInput = true) => {
+    if (disabled) return;
     set(tags.filter((t) => t !== tag));
     // A chip removed mid-flash never fires its animationend; without this, adding it again later flashes instead of
     // playing the entry animation. (Not in upstream.)
@@ -182,6 +183,8 @@ export function TagInput({
   };
 
   const onChipKey = (e: KeyboardEvent<HTMLElement>, i: number) => {
+    // A disabled field shows its chips but must not lose them to Backspace/Delete
+    if (disabled) return;
     const list = chips();
     if (e.key === "ArrowLeft") {
       e.preventDefault();

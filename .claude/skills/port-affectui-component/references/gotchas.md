@@ -32,6 +32,7 @@ Read this when a measurement or behavior check gives a surprising result — mos
 
 - Synthetic `pointerdown` makes `setPointerCapture` throw (no active pointer), silently aborting drag handlers partway. Stub `Element.prototype.setPointerCapture = () => {}` (and `releasePointerCapture`) before checking mid-drag state.
 - Upstream CSS may rely on browser default button padding (1px 6px) that Tailwind's preflight zeroes locally; restore it with a zero-specificity `:where(...)` rule when boxes are off by exactly that.
+- The React lint's `react-hooks/purity` rule rejects `Date.now()` even inside event handlers defined in the component body; use a counter ref for ids.
 - Upstream code sometimes breaks this repo's React lint rules (refs written during render, setState in effects). Fix with layout effects / state maps, then re-run the behavior checks after the change.
 
 - React `onMouseEnter`/`onMouseLeave` (not pointer) are built from `mouseover`/`mouseout` the same way: send `mouseover` without `relatedTarget`, and when moving between parts send the previous part's `mouseout` with `relatedTarget` = the next part.
@@ -40,6 +41,7 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - Components sized by ResizeObserver render nothing in a tab that stopped rendering (a reused Paseo tab can). Check `await new Promise(r => requestAnimationFrame(r))` resolves before measuring; otherwise open a new tab.
 
 ## Things that look like bugs but are environment
+- **Paseo `browser_new_tab` with a URL can time out**: open a tab without a URL, then `browser_navigate` it.
 - **The local catalog's theme is the visitor's choice** (`body.light`/`body.dark`, remembered across loads). measure.js now forces `.dark` on `<html>` for the dark pass; any ad-hoc probe must do the same, or "dark" is silently light.
 - **Fonts differ**: the local `/catalog/inter.woff2` isn't the file affectui.com serves, so text above ~14px measures 1–1.5px narrower locally. Confirm with a direct text measurement, then call it noise.
 - **Freezing a number roll mid-way**: replace `performance.now` and `requestAnimationFrame` with a hand-driven clock (same shim on both pages), hold the demo's loading timer, then advance in steps.
@@ -100,6 +102,7 @@ These were all found by measuring, not by looking:
 
 ## Bugs that measuring can't see (found by code review after ten "1:1" ports)
 Measurements only cover the states the demo reaches. A review of the ported code still found these — check for the same classes before calling a port done; fix them even if upstream has them, as long as the demo states stay identical, and say so:
+- Compact number formatting that rounds per unit ("1000", "10.0k", "1000k"): round once, then move up a unit when it reaches 1000.
 - Time formatting that floors minutes but rounds seconds separately ("1m 60s"). Round once, then split.
 - Index `- 1` on an empty/zero position producing `NaN` that flows into SVG paths (nothing renders).
 - Controlled number inputs that coerce `""` to the minimum on every keystroke, so a field can't be cleared and retyped. Keep a string draft; commit valid values.

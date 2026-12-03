@@ -1,0 +1,6 @@
+/* Affect UI preview styling (token-budget demo), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
+.tbg-demo { grid-template-columns: minmax(0, 500px); justify-content: center; width: 100%; display: grid }
+.stage .tbg-demo { align-self: center; padding-inline: 24px }
+@media (width <= 760px) {
+  .stage .tbg-demo { padding-inline: 0 }
+}

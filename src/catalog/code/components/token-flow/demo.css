@@ -1,0 +1,3 @@
+/* Affect UI preview styling (token-flow demo), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
+.tfl-demo { grid-template-columns:minmax(0,840px); justify-content:center; width:100%; transition:opacity .4s; display:grid }
+.tfl-demo[data-fading] { opacity:0 }

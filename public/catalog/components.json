@@ -280,7 +280,8 @@
     "sourceFiles": [
       "/catalog/code/components/tag-input/index.tsx",
       "/catalog/code/components/tag-input/index.css",
-      "/catalog/code/components/tag-input/demo.tsx"
+      "/catalog/code/components/tag-input/demo.tsx",
+      "/catalog/code/components/tag-input/demo.css"
     ]
   },
   {
@@ -1628,7 +1629,8 @@
     "sourceFiles": [
       "/catalog/code/components/tips-panel/index.tsx",
       "/catalog/code/components/tips-panel/index.css",
-      "/catalog/code/components/tips-panel/demo.tsx"
+      "/catalog/code/components/tips-panel/demo.tsx",
+      "/catalog/code/components/tips-panel/demo.css"
     ]
   },
   {
@@ -1643,7 +1645,8 @@
     "sourceFiles": [
       "/catalog/code/components/token-budget/index.tsx",
       "/catalog/code/components/token-budget/index.css",
-      "/catalog/code/components/token-budget/demo.tsx"
+      "/catalog/code/components/token-budget/demo.tsx",
+      "/catalog/code/components/token-budget/demo.css"
     ]
   },
   {
@@ -1658,7 +1661,8 @@
     "sourceFiles": [
       "/catalog/code/components/token-flow/index.tsx",
       "/catalog/code/components/token-flow/index.css",
-      "/catalog/code/components/token-flow/demo.tsx"
+      "/catalog/code/components/token-flow/demo.tsx",
+      "/catalog/code/components/token-flow/demo.css"
     ]
   },
   {
@@ -2151,7 +2155,8 @@
     "sourceFiles": [
       "/catalog/code/components/toggle-group/index.tsx",
       "/catalog/code/components/toggle-group/index.css",
-      "/catalog/code/components/toggle-group/demo.tsx"
+      "/catalog/code/components/toggle-group/demo.tsx",
+      "/catalog/code/components/toggle-group/demo.css"
     ]
   },
   {

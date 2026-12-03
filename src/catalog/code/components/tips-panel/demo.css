@@ -1,0 +1,10 @@
+/* Affect UI demo styling, MIT. The preview frame from the upstream page. See /catalog/AFFECTUI-LICENSE.txt. */
+
+.tips-demo { grid-template-columns: minmax(0, 720px); place-content: center; width: 100%; display: grid; }
+.tips-demo .ui-tpc { transition: opacity 0.26s, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+/* Upstream scopes this to its `.stage`; the local catalog preview is always the stage */
+.tips-demo .ui-tpc { --ui-tpc-max-height: 330px; }
+@media (width <= 760px) {
+  .tips-demo .ui-tpc { --ui-tpc-max-height: 256px; }
+}
+.tips-demo[data-closing] .ui-tpc { opacity: 0; transform: scale(0.98); }
