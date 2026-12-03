@@ -2648,7 +2648,10 @@
     "sourceFiles": [
       "/catalog/code/screens/brand-regions/index.tsx",
       "/catalog/code/screens/brand-regions/index.css",
-      "/catalog/code/screens/brand-regions/demo.tsx"
+      "/catalog/code/screens/brand-regions/demo.tsx",
+      "/catalog/code/screens/brand-regions/flag.tsx",
+      "/catalog/code/screens/brand-regions/icons.ts",
+      "/catalog/code/screens/brand-regions/map.ts"
     ]
   },
   {

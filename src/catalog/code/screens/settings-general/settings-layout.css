@@ -1,6 +1,7 @@
 /* Affect UI styling, MIT. See /catalog/AFFECTUI-LICENSE.txt. */
 /* Loading: the same cards and rows, gray shapes in place of the data – nothing moves when it lands */
-.ui-as [data-skel] { pointer-events: none; }
+/* scoped: an unscoped .ui-as [data-skel] reached other screens' loading states */
+.ui-as :is(.ui-sp-skel-ghost, .ui-sp-skel-area, [class$="-row"], [class*="-row "])[data-skel] { pointer-events: none; }
 .ui-sp-skel-line { display: flex; align-items: center; min-width: 0; max-width: 100%; }
 .ui-sp-skel-line--inline { display: inline-flex; vertical-align: top; }
 .ui-sp-skel-control { display: flex; flex: none; height: 32px; max-width: 100%; }

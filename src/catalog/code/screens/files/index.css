@@ -90,7 +90,8 @@
 .ui-as-files-empty {
   margin-top: 16px;
 }
-.ui-as [data-skel] {
+.ui-as-folder-card[data-skel],
+.ui-as-template[data-skel] {
   pointer-events: none;
 }
 .ui-as-folder-card__lines {

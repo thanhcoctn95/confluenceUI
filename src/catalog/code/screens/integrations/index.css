@@ -154,7 +154,7 @@
 .ui-as-int-empty {
   margin-top: 24px;
 }
-.ui-as [data-skel] {
+.ui-as-int-row[data-skel] {
   pointer-events: none;
 }
 .ui-as-int-skel-title {
