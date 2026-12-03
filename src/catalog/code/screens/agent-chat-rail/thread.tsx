@@ -32,7 +32,6 @@ import {
   SidebarLeftIcon_r as CancelIcon,
   Tick02Icon,
 } from "../app-shell/icons";
-import { refocusComposer, useComposerTrayOff } from "./composer";
 import {
   Alert02Icon,
   ArrowDown02Icon,
@@ -1513,7 +1512,6 @@ function AgentThread({
   onNavigate: O,
   ...k
 }) {
-  const noTrayRef = useComposerTrayOff();
   let A = {
       ...we,
       ...D,
@@ -2537,7 +2535,7 @@ function AgentThread({
               (K === null ? At && (e.preventDefault(), Pt()) : (e.preventDefault(), ln(false)));
           }}
         >
-          <div className="ui-th-foot__col" ref={noTrayRef}>
+          <div className="ui-th-foot__col">
             <DecisionDock
               decision={T ? null : Q}
               folded={pn}
@@ -2615,7 +2613,8 @@ function AgentThread({
             <ChatComposer
               placeholder={A.placeholder}
               models={oe}
-              onSend={(e) => (Nn(e), refocusComposer(Oe.current))}
+              tray={false}
+              onSend={(e) => Nn(e)}
               onAttach={() => Ne.current?.click()}
             />
             <input

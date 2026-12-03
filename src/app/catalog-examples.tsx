@@ -266,7 +266,7 @@ import GradientFloorDemo from "../catalog/code/motion/gradient-floor/demo";
 import GradientTextDemo from "../catalog/code/motion/gradient-text/demo";
 import TiltCardDemo from "../catalog/code/motion/tilt-card/demo";
 import AiAnswerDemo from "../catalog/code/components/ai-answer";
-import ChatComposerDemo from "../catalog/code/components/chat-composer";
+import ChatComposerDemo from "../catalog/code/components/chat-composer/demo";
 import ThinkingStateDemo from "../catalog/code/components/thinking-state/demo";
 import WritingAssistantDemo from "../catalog/code/components/writing-assistant";
 

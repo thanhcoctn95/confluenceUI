@@ -19,7 +19,11 @@
     "status": "done",
     "stylePath": "/catalog/code/components/chat-composer/index.css",
     "description": "Prompt composer with model picker, voice input, app connections and approval request",
-    "sourceFiles": ["/catalog/code/components/chat-composer/index.css"]
+    "sourceFiles": [
+      "/catalog/code/components/chat-composer/index.css",
+      "/catalog/code/components/chat-composer/demo.tsx",
+      "/catalog/code/components/chat-composer/demo.css"
+    ]
   },
   {
     "id": "thinking-state",
@@ -2395,7 +2399,6 @@
       "/catalog/code/screens/agent-chat-rail/index.css",
       "/catalog/code/screens/agent-chat-rail/demo.tsx",
       "/catalog/code/screens/agent-chat-rail/thread.tsx",
-      "/catalog/code/screens/agent-chat-rail/composer.tsx",
       "/catalog/code/screens/agent-chat-rail/icons.ts",
       "/catalog/code/screens/agent-chat-rail/logos.tsx"
     ]

@@ -161,3 +161,5 @@ Measurements only cover the states the demo reaches. A review of the ported code
 - Upstream's Data menu doesn't remount the screen, so reload before measuring Loading or Empty. Its buttons have aria-label "Loading state" and "Empty state".
 - Some upstream screens hoist a `<style>` tag, so their CSS loads before the catalog's. Locally, equal-specificity ties then go the other way. Fix them with `:where()` or a scoped selector. Also inline any `${}` constants the CSS strings use, and scope upstream's global `[data-faded]` rule.
 - With `@ts-nocheck`, a missing import compiles and only crashes at runtime. To catch it, remove the pragma on a temporary copy and grep tsc's output for TS2304.
+- Never run `git stash` while other agents work in the same tree, because it stashes their uncommitted changes too.
+- Screen menus clamp to the viewport, so they shift with the stage's x position. To compare them, pin `.screen-stage` to the same place on both sides. Locally, move it to `<body>`. Upstream, set `position: fixed` in place, because moving it breaks React's clicks.

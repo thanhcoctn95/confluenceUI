@@ -16,7 +16,7 @@ import {
   type HugeIcon,
 } from "../app-shell";
 import { File01Icon, Image01Icon } from "../app-shell/icons";
-import { StartComposer } from "./start-composer";
+import { ChatComposer } from "../../components/chat-composer";
 import { ChartColumnIcon, Database01Icon, DeepResearchIcon, PresentationBarChart01Icon } from "./icons";
 import { ChatMessages, sampleChats, useChat, type ChatReply } from "../agent-chat/chat";
 import { ComposerTray } from "./tray";
@@ -190,7 +190,7 @@ export function AssistantHomeScreen({ title, below, loading, ...shellProps }: As
           <h1 className="ui-as-start__title">{title ?? `${greeting()} What's next on your list?`}</h1>
         )}
         <div ref={composerRef} className="ui-as-start__composer">
-          <StartComposer
+          <ChatComposer
             onSend={(text) => !chat.busy && send(text)}
             placeholder={phase === "chat" ? "Reply…" : "Help me brainstorm ideas for…"}
             {...(phase === "chat" ? { tray: false } : { foot: <ComposerTray loading={loading} /> })}
