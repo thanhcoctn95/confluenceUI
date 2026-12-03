@@ -88,11 +88,20 @@ export type AiChatKpi = {
   goodWhenDown?: boolean;
 };
 
+/**
+ * A chart a screen draws itself in the chart slot of an answer (AI Chat / Spend Planner's plan). `render` gets the
+ * answer's caption and the screen's ask function; it isn't askable by drag or click.
+ */
+export type AiChatCustomChart = {
+  kind: "custom";
+  render: (props: { caption?: string; onAsk: AiChatAsk }) => ReactNode;
+};
+
 export type AiChatAnswer = {
   role: "assistant";
   text: string;
   kpis?: AiChatKpi[];
-  chart?: AiChatChart;
+  chart?: AiChatChart | AiChatCustomChart;
   caption?: string;
   sources?: string[];
   /** Follow-up questions under the answer */
@@ -201,7 +210,13 @@ export function AiChatMark({
 
 /* ── Charts ───────────────────────────────────────────────────────────────────────────────────────── */
 
-type Ask = (text: string, pick?: AiChatPick, quote?: string) => void;
+/** Asks a question: with a pick it is about that part of a chart; `quote` shows above the question instead */
+export type AiChatAsk = (
+  text: string,
+  pick?: AiChatPick,
+  quote?: string,
+) => void;
+type Ask = AiChatAsk;
 
 function seriesOf(
   chart: AiChatTrend | AiChatForecast,
@@ -700,14 +715,17 @@ export function AiChatAnswerCard({
                 ))}
               </div>
             )}
-            {turn.chart && (
-              <AiChatChartView
-                config={config}
-                chart={turn.chart}
-                caption={turn.caption}
-                onAsk={onAsk}
-              />
-            )}
+            {turn.chart &&
+              (turn.chart.kind === "custom" ? (
+                turn.chart.render({ caption: turn.caption, onAsk })
+              ) : (
+                <AiChatChartView
+                  config={config}
+                  chart={turn.chart}
+                  caption={turn.caption}
+                  onAsk={onAsk}
+                />
+              ))}
             <div className={`${p}-foot`}>
               {turn.sources && (
                 <span className={`${p}-sources`}>
