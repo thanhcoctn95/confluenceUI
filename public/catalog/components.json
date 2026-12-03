@@ -2474,7 +2474,10 @@
     "sourceFiles": [
       "/catalog/code/screens/ai-chat-revenue/index.tsx",
       "/catalog/code/screens/ai-chat-revenue/index.css",
-      "/catalog/code/screens/ai-chat-revenue/demo.tsx"
+      "/catalog/code/screens/ai-chat-revenue/demo.tsx",
+      "/catalog/code/screens/ai-chat-revenue/ai-chat.tsx",
+      "/catalog/code/screens/ai-chat-revenue/model-usage.tsx",
+      "/catalog/code/screens/ai-chat-revenue/icons.ts"
     ]
   },
   {
