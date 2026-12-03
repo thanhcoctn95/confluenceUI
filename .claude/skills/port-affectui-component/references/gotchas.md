@@ -159,3 +159,5 @@ Measurements only cover the states the demo reaches. A review of the ported code
 - Relative times come from Date.now(), so load both tabs within the same minute.
 - To freeze a self-playing upstream demo, clear its intervals right after mount. If you override `requestAnimationFrame`, Paseo screenshots fail with "not painted" until you `delete window.requestAnimationFrame`.
 - Upstream's Data menu doesn't remount the screen, so reload before measuring Loading or Empty. Its buttons have aria-label "Loading state" and "Empty state".
+- Some upstream screens hoist a `<style>` tag, so their CSS loads before the catalog's. Locally, equal-specificity ties then go the other way. Fix them with `:where()` or a scoped selector. Also inline any `${}` constants the CSS strings use, and scope upstream's global `[data-faded]` rule.
+- With `@ts-nocheck`, a missing import compiles and only crashes at runtime. To catch it, remove the pragma on a temporary copy and grep tsc's output for TS2304.

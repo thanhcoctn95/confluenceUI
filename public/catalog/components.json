@@ -2567,7 +2567,9 @@
     "sourceFiles": [
       "/catalog/code/screens/agent-orchestration/index.tsx",
       "/catalog/code/screens/agent-orchestration/index.css",
-      "/catalog/code/screens/agent-orchestration/demo.tsx"
+      "/catalog/code/screens/agent-orchestration/demo.tsx",
+      "/catalog/code/screens/agent-orchestration/orchestration.tsx",
+      "/catalog/code/screens/agent-orchestration/icons.ts"
     ]
   },
   {
@@ -2675,7 +2677,8 @@
     "sourceFiles": [
       "/catalog/code/screens/agent-analytics/index.tsx",
       "/catalog/code/screens/agent-analytics/index.css",
-      "/catalog/code/screens/agent-analytics/demo.tsx"
+      "/catalog/code/screens/agent-analytics/demo.tsx",
+      "/catalog/code/screens/agent-analytics/icons.ts"
     ]
   },
   {
@@ -2689,7 +2692,8 @@
     "sourceFiles": [
       "/catalog/code/screens/agent-handoffs/index.tsx",
       "/catalog/code/screens/agent-handoffs/index.css",
-      "/catalog/code/screens/agent-handoffs/demo.tsx"
+      "/catalog/code/screens/agent-handoffs/demo.tsx",
+      "/catalog/code/screens/agent-handoffs/icons.ts"
     ]
   },
   {
