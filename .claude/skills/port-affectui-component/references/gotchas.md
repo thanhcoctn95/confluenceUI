@@ -153,3 +153,4 @@ Measurements only cover the states the demo reaches. A review of the ported code
 - `prompt-explorer/ai-search.ts` holds the AI-Search shell setup (nav, workspace, plan) for AI-Search screens.
 
 - Upstream screens sometimes measure dark during measure.js's light pass. In the light pass, also set `data-theme="light"` on `<html>`.
+- Never write unscoped `.ui-as [data-skel]` rules. Every screen's CSS is loaded at once, so they leak into other screens' loading states. Target your own classes, e.g. `.ui-xx-row[data-skel]`.
