@@ -75,19 +75,25 @@ export function ScrollArea({
       const len = Math.max(Math.min(24, track), Math.round((track * size) / full));
       const at = full - size > 0 ? ((track - len) * Math.min(pos, full - size)) / (full - size) : 0;
       if (axis === "y") {
-        t.style.setProperty("--aui-tw-height", `${len}px`);
-        t.style.setProperty("--aui-tw-transform", `translate3d(0, ${at}px, 0)`);
+        t.style.height = `${len}px`;
+        t.style.transform = `translate3d(0, ${at}px, 0)`;
       } else {
-        t.style.setProperty("--aui-tw-width", `${len}px`);
-        t.style.setProperty("--aui-tw-transform", `translate3d(${rtl ? -at : at}px, 0, 0)`);
+        t.style.width = `${len}px`;
+        t.style.transform = `translate3d(${rtl ? -at : at}px, 0, 0)`;
       }
       // How far from each end, capped – the fades shrink as you reach an end
       const end = full - size - pos;
       r.style.setProperty(`--ui-sac-${axis}-start`, `${Math.min(pos, cap)}px`);
       r.style.setProperty(`--ui-sac-${axis}-end`, `${Math.min(Math.max(end, 0), cap)}px`);
     }
-    if (!has.y) r.style.setProperty("--ui-sac-y-start", "0px"), r.style.setProperty("--ui-sac-y-end", "0px");
-    if (!has.x) r.style.setProperty("--ui-sac-x-start", "0px"), r.style.setProperty("--ui-sac-x-end", "0px");
+    if (!has.y) {
+      r.style.setProperty("--ui-sac-y-start", "0px");
+      r.style.setProperty("--ui-sac-y-end", "0px");
+    }
+    if (!has.x) {
+      r.style.setProperty("--ui-sac-x-start", "0px");
+      r.style.setProperty("--ui-sac-x-end", "0px");
+    }
     setScrolls(has.x || has.y);
   }, [wantX, wantY]);
 
@@ -193,7 +199,7 @@ export function ScrollArea({
       data-orientation={orientation}
       data-type={type}
       data-fade={fade ? "" : undefined}
-      style={tailwindStyle(maxHeight != null ? ({ maxHeight, ...style } as CSSProperties) : style)}
+      style={maxHeight != null ? ({ maxHeight, ...style } as CSSProperties) : style}
       {...rest}
     >
       <div
@@ -222,18 +228,4 @@ export function ScrollArea({
 function assign<T>(ref: Ref<T> | undefined, el: T | null) {
   if (typeof ref === "function") ref(el);
   else if (ref) (ref as { current: T | null }).current = el;
-}
-
-// Only runtime values are set inline; Tailwind owns the declarations.
-function tailwindStyle(style: import("react").CSSProperties | undefined): import("react").CSSProperties | undefined {
-  if (!style) return style;
-  const bindings: Record<string, string | number> = {};
-  for (const [key, value] of Object.entries(style)) {
-    if (value == null) continue;
-    switch (key) {
-      case "maxHeight": bindings["--aui-tw-max-height"] = typeof value === "number" ? `${value}px` : value; break;
-      default: bindings[key] = value;
-    }
-  }
-  return bindings as import("react").CSSProperties;
 }

@@ -1,4 +1,5 @@
 /* Affect UI styling, MIT. Import after Tailwind CSS v4. See /catalog/AFFECTUI-LICENSE.txt. */
+/* Animatable custom properties: the equal segment width and the soft edges glide too */
 @property --ui-segc-min { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @property --ui-segc-fade-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --ui-segc-fade-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
@@ -190,6 +191,9 @@
   .ui-segc[data-variant="underline"] .ui-segc__opt:not([data-active]):not(:disabled):hover { @apply [background-color:transparent]; @apply [color:var(--ui-segc-hover-text)]; }
 }
 
+/* Plain @keyframes, not inside @theme: Tailwind drops theme keyframes only referenced via animation-name */
+@keyframes ui-segc-in { from { opacity: 0; transform: translateY(2px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+
 /* Touch screens: every option at least 40px tall */
 @media (hover: none) and (pointer: coarse) {
   .ui-segc[data-size] { @apply [--ui-segc-h:40px]; }
@@ -218,19 +222,3 @@
 }
 :where(.dark, [data-theme="dark"]) .ui-segc__icon { @apply [color:var(--aui-muted,_rgba(255,_255,_255,_0.46))]; }
 :where(.dark, [data-theme="dark"]) .ui-segc__opt[data-active] .ui-segc__icon { @apply [color:var(--ui-segc-ink)]; }
-@theme static {
-
-@keyframes ui-segc-in { from { opacity: 0; transform: translateY(2px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } } }
-[style*="--aui-tw-left:"] {
- @apply [left:var(--aui-tw-left)]!; }
-[style*="--aui-tw-opacity:"] {
- @apply [opacity:var(--aui-tw-opacity)]!; }
-[style*="--aui-tw-right:"] {
- @apply [right:var(--aui-tw-right)]!; }
-[style*="--aui-tw-transition:"] {
- @apply [transition:var(--aui-tw-transition)]!; }
-[style*="--aui-tw-visibility:"] {
- @apply [visibility:var(--aui-tw-visibility)]!; }
-[style*="--aui-tw-width:"] {
- @apply [width:var(--aui-tw-width)]!; }
-

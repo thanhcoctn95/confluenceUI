@@ -426,7 +426,8 @@
     "sourceFiles": [
       "/catalog/code/components/segmented-control/index.tsx",
       "/catalog/code/components/segmented-control/index.css",
-      "/catalog/code/components/segmented-control/demo.tsx"
+      "/catalog/code/components/segmented-control/demo.tsx",
+      "/catalog/code/components/segmented-control/demo.css"
     ]
   },
   {
@@ -1858,7 +1859,8 @@
     "sourceFiles": [
       "/catalog/code/components/skeleton/index.tsx",
       "/catalog/code/components/skeleton/index.css",
-      "/catalog/code/components/skeleton/demo.tsx"
+      "/catalog/code/components/skeleton/demo.tsx",
+      "/catalog/code/components/skeleton/demo.css"
     ]
   },
   {
@@ -2052,7 +2054,8 @@
     "sourceFiles": [
       "/catalog/code/components/separator/index.tsx",
       "/catalog/code/components/separator/index.css",
-      "/catalog/code/components/separator/demo.tsx"
+      "/catalog/code/components/separator/demo.tsx",
+      "/catalog/code/components/separator/demo.css"
     ]
   },
   {
@@ -2128,7 +2131,8 @@
     "sourceFiles": [
       "/catalog/code/components/scroll-area/index.tsx",
       "/catalog/code/components/scroll-area/index.css",
-      "/catalog/code/components/scroll-area/demo.tsx"
+      "/catalog/code/components/scroll-area/demo.tsx",
+      "/catalog/code/components/scroll-area/demo.css"
     ]
   },
   {

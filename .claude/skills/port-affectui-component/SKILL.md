@@ -51,6 +51,8 @@ Build these patterns in from the start — each one was a real bug in the first 
 | Mouse-only hover open/close (`pointerType === "mouse"`); touch opens via the toggle | Touch `pointerover` must not open hover UI |
 | Content below the head inside `inert` folds while closed; head controls `tabIndex={-1}` while closed | Matches upstream's accessibility contract |
 
+CSS loading differs by access level: **Pro** items `import "./index.css"` in index.tsx (like project-card). **Free** items must NOT — `src/app/catalog-styles.css` already `@import`s their index.css, and the registry route (`src/app/r/[file]/route.ts`) injects `import "./<id>.css"` into the installed file, so an extra `./index.css` import breaks installs. Demo-only styles go in `demo.css`, imported by demo.tsx.
+
 Register the item:
 - `public/catalog/components.json`: `stylePath`, `sourceFiles` (index.tsx, index.css, demo.tsx); `access` as upstream (Free/Pro). Free items also need `@apply` in index.css or `scripts/smoke-ui.sh` fails.
 - `src/app/catalog-examples.tsx`: `"<section>/<id>": <XDemo />`.

@@ -8,17 +8,21 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - React builds `onPointerEnter/Leave` from `pointerover`/`pointerout`. Dispatch `pointerover` **without** `relatedTarget`. With `relatedTarget: document.body` on a page where React renders `<body>` (this Next app does), React ignores the `over` and waits for an `out` from body — the hover silently doesn't happen locally while it does upstream.
 - To leave the whole component, dispatch `pointerout` with `relatedTarget: document.body` (that one React does honor).
 - Moving between parts: dispatch the part's `pointerout` with `relatedTarget: root`. With no `relatedTarget` React treats it as leaving the window and fires leave on every ancestor, closing hover-opened UI.
+- Dependent clicks need a render in between: ticking tasks back-to-back in one synchronous block leaves the next one still `disabled`, and the click silently does nothing. `await` a frame/timer between them.
 - `el.click()` works on controls even while CSS has `pointer-events: none` on them; don't conclude "clickable when closed" from it.
 
 ## Keyboard from the browser tool
 - The browser tool's keypress (at least Paseo's) sends synthetic `keydown`/`keyup`. They do not activate a native `<button>` (no `click`), and focus moved by its Tab is not `:focus-visible`. So "Enter does nothing" can be the tool. Run the same synthetic step on upstream: if upstream also does nothing, both rely on native button activation — that is a match.
 - To test focus-dependent behavior, call `el.focus()` and check `el.matches(':focus-visible')` on both sides before comparing.
 
+- measure.js doesn't snapshot `::before`/`::after` styles. For items whose look lives in pseudo-elements (Skeleton's sheen), add the pseudo styles to the snapshot and match keyframes by the component prefix.
 - A preview with several component roots (Rating: thumbs, stars, read-only stars): set `ROOT` to the preview wrapper. measure.js then also collects keyframes by the names actually used in the subtree.
 - A demo that remounts its component every round (`key={round}`) leaves a script holding a dead root. Re-query the root on each poll, or click/type the demo into a known state first so measurements don't depend on where the loop was.
 
 - Some demos stop self-playing only on trusted (real) input; synthetic events in the scripts don't stop them (Rate Limit Planner). Stop it with one real browser-tool click on a control, then reset state with the keyboard.
 - Paseo snapshots stop at 1500 nodes, so the catalog sidebar hides the component's refs. Hide the page's `<nav>` (`document.querySelectorAll('nav').forEach(n => n.style.display = 'none')`) before snapshotting to get click refs.
+- **Hover-only styles**: compare the live CSS rule text of the block on both pages, normalised per selector (minified hex colours, `ms` vs `s`). That proves `:hover` looks match where synthetic events can't trigger them.
+- **Static items** (no interaction): give behavior.js harmless selectors (no popover, no focus parts) and read roles/attributes in `observe`. Differences on wrapper elements that only inherit upstream's body styles (13px text, its font list) are noise as long as no text element differs.
 - Synthetic events can't trigger CSS `:hover`; hover-only styles stay "inferred" unless you use the browser tool's real hover (which scrolls the page and can leave the pointer parked on something).
 - Wide components: the local preview stage is narrower than upstream's (e.g. < 760px); pin the root width on both sides before measuring.
 - Ids from `Date.now()` / `useId` in added items differ between runs; the diff can't avoid them — explain them.
@@ -36,6 +40,7 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - **The local catalog's theme is the visitor's choice** (`body.light`/`body.dark`, remembered across loads). measure.js now forces `.dark` on `<html>` for the dark pass; any ad-hoc probe must do the same, or "dark" is silently light.
 - **Fonts differ**: the local `/catalog/inter.woff2` isn't the file affectui.com serves, so text above ~14px measures 1–1.5px narrower locally. Confirm with a direct text measurement, then call it noise.
 - **Driving an endless demo deterministically**: clear all intervals/timeouts, then set the demo's own `useState` hooks through the React fiber on the demo wrapper (Run Window: hook 0 = now, hook 1 = window). Or wait with a MutationObserver for a known tick, then clear timers once short crossfade timeouts (~360 ms) have finished.
+- A demo that stops on `onPointerDownCapture`/`onKeyDownCapture` can be stopped with a synthetic `keydown` on the demo card itself, without changing any control's state.
 - **Freezing a timer-driven demo at an exact state**: find its React component from the demo wrapper, run the effect cleanup that clears the timer, then set the state directly — identically on both pages.
 - **Background Paseo tabs never paint**: screenshots of them are blank, and focus doesn't take. Do the screenshot comparison in a tab brought to the front only at the end, or say it wasn't done.
 - **Background tabs stop painting once a newer tab exists**: no frames means ResizeObserver doesn't fire and CSS animations don't advance, so heights and animations come out wrong. Measure in a freshly opened tab and prove it paints (count `requestAnimationFrame` callbacks during the run).

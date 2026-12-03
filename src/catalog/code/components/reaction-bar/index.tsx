@@ -2,7 +2,6 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import "./index.css";
 
 /*
  * Reaction Bar (clean style) – like, comment, repost and share as a row of quiet chips, in a single self-contained file.
