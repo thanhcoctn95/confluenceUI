@@ -164,7 +164,7 @@
   "screens/agent-activity": "pending",
   "screens/agents": "pending",
   "screens/inbox": "pending",
-  "screens/agent-inbox-board": "pending",
+  "screens/agent-inbox-board": "ready",
   "screens/agent-memory": "pending",
   "screens/agent-analytics": "pending",
   "screens/agent-orchestration": "pending",

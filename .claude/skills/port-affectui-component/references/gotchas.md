@@ -152,5 +152,5 @@ Measurements only cover the states the demo reaches. A review of the ported code
 - Similar screen names don't mean shared code: check which chunks each screen loads before designing a shared file. Onboarding Website/Brand/Tone/Ready share upstream chunk `component-CsU2zNUK.js` (`ui-obw-*`, no AppShell); Onboarding itself doesn't.
 - `prompt-explorer/ai-search.ts` holds the AI-Search shell setup (nav, workspace, plan) for AI-Search screens.
 
-- Upstream screens sometimes measure dark during measure.js's light pass. In the light pass, also set `data-theme="light"` on `<html>`.
+- Upstream screens sometimes measured dark during measure.js's light pass. The cause: the dark pass added `dark` to an `<html>` that had no class attribute, and the light pass never removed it. measure.js now restores the saved class and sets `data-theme="light"` on `<html>`. Keep that if you copy the script.
 - Never write unscoped `.ui-as [data-skel]` rules. Every screen's CSS is loaded at once, so they leak into other screens' loading states. Target your own classes, e.g. `.ui-xx-row[data-skel]`.

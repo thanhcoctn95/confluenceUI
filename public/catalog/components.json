@@ -2634,7 +2634,8 @@
     "sourceFiles": [
       "/catalog/code/screens/agent-inbox-board/index.tsx",
       "/catalog/code/screens/agent-inbox-board/index.css",
-      "/catalog/code/screens/agent-inbox-board/demo.tsx"
+      "/catalog/code/screens/agent-inbox-board/demo.tsx",
+      "/catalog/code/screens/agent-inbox-board/icons.ts"
     ]
   },
   {
