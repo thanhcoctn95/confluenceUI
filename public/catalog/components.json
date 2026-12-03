@@ -2414,7 +2414,8 @@
     "sourceFiles": [
       "/catalog/code/screens/agent-run/index.tsx",
       "/catalog/code/screens/agent-run/index.css",
-      "/catalog/code/screens/agent-run/demo.tsx"
+      "/catalog/code/screens/agent-run/demo.tsx",
+      "/catalog/code/screens/agent-run/icons.ts"
     ]
   },
   {

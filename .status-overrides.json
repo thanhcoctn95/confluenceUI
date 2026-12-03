@@ -183,7 +183,7 @@
   "screens/assistant-overview": "ready",
   "screens/agent-chat-progress": "ready",
   "screens/ai-chat-revenue": "ready",
-  "screens/agent-run": "pending",
+  "screens/agent-run": "ready",
   "screens/ai-chat-spend": "pending",
   "screens/assistant-home": "ready",
   "screens/prompt-explorer": "ready",
