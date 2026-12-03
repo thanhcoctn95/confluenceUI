@@ -16,20 +16,19 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import {
-  AnalyticsIcon as AnalyticsIconRaw,
+  AnalyticsIcon,
   AppShell,
-  CheckListIcon as CheckListIconRaw,
+  CheckListIcon,
   EmptyState,
-  FilterIcon as FilterIconRaw,
+  FilterIcon,
   Icon,
   Loading,
-  SettingsIcon as SettingsIconRaw,
+  SettingsIcon,
   ShellMenu,
   Skeleton,
   useToast,
   useWorkArea,
   type AppShellProps,
-  type HugeIcon,
   type ShellNavGroup,
   type ShellNavItem,
 } from "../app-shell";
@@ -46,12 +45,6 @@ import { AiMagicIcon, BoardIcon, Task01Icon, Wrench01Icon } from "./icons";
  * then the cards glide to their new places. J / K step through the tasks. `loading` shows skeletons, `empty` the
  * "No tasks yet" state.
  */
-
-/** The shell exports its own icons untyped */
-const AnalyticsIcon = AnalyticsIconRaw as unknown as HugeIcon;
-const CheckListIcon = CheckListIconRaw as unknown as HugeIcon;
-const FilterIcon = FilterIconRaw as unknown as HugeIcon;
-const SettingsIcon = SettingsIconRaw as unknown as HugeIcon;
 
 export type AgentTaskStatus = "waiting" | "failed" | "running" | "done" | "stopped";
 export type AgentTaskStep = { label: string; time?: string };

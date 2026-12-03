@@ -7,14 +7,14 @@ import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { Button } from "../../components/button";
 import type { DropdownMenuItem } from "../../components/dropdown-menu";
 import {
-  CursorTextIcon as ShellCursorTextIcon,
+  CursorTextIcon,
   EmptyState,
   Icon,
   Loading,
-  Plug01Icon as ShellPlug01Icon,
+  Plug01Icon,
   ShellMenu,
   Skeleton,
-  UserMultiple02Icon as ShellUserMultiple02Icon,
+  UserMultiple02Icon,
   useWorkArea,
   type AppShellProps,
   type HugeIcon,
@@ -49,11 +49,6 @@ import {
   ShoppingCartIcon,
   Tag01Icon,
 } from "./icons";
-
-/* Shell icons come untyped from the shell chunk */
-const CursorTextIcon = ShellCursorTextIcon as unknown as HugeIcon;
-const Plug01Icon = ShellPlug01Icon as unknown as HugeIcon;
-const UserMultiple02Icon = ShellUserMultiple02Icon as unknown as HugeIcon;
 
 /*
  * Agent / Permissions – what the agent (and every agent it starts) may do without asking first. "How much it does on
@@ -464,13 +459,13 @@ export function AgentPermissionsScreen({
   const tabLook =
     !loading && app?.logo
       ? {
-          /* The shell types `label` as text; upstream passes the app's mark with its name */
+          /* Upstream passes the app's mark with its name */
           label: (
             <span className="ui-apm-tablabel">
               <AppMark app={app} tone={toneOf(app.id)} size={16} />
               <span>{app.name}</span>
             </span>
-          ) as unknown as string,
+          ),
         }
       : { icon: (!loading && app?.icon) || Shield01Icon };
 

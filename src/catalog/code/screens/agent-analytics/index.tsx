@@ -6,14 +6,14 @@ import "./index.css";
 import { useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { TrendChart, type TrendSeries } from "../../components/trend-chart";
 import {
-  AnalyticsIcon as ShellAnalyticsIcon,
+  AnalyticsIcon,
   AppShell,
   EmptyState,
   Icon,
   Loading,
   ShellMenu,
   Skeleton,
-  UserMultiple02Icon as ShellUserMultiple02Icon,
+  UserMultiple02Icon,
   rovingKey,
   useToast,
   type AppShellProps,
@@ -25,10 +25,6 @@ import { AiBrain01Icon, CheckmarkCircle02Icon, PlayCircleIcon, RepeatIcon } from
 import { DashboardSquare01Icon } from "../prompt-explorer/icons";
 import { Settings02Icon } from "../settings-profile/icons";
 import { Coins01Icon, ToolsIcon } from "./icons";
-
-/* Shell icons come untyped from the shell chunk */
-const AnalyticsIcon = ShellAnalyticsIcon as unknown as HugeIcon;
-const UserMultiple02Icon = ShellUserMultiple02Icon as unknown as HugeIcon;
 
 /*
  * Agent / Analytics – how a project's agents use their models. A project switcher (menu) above Overview · Agents ·

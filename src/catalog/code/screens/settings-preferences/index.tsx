@@ -131,9 +131,9 @@ const instructionFields: { key: InstructionKey; label: string; placeholder: stri
 ];
 
 const themeOptions = [
-  { value: "system", label: "System", icon: <Icon icon={ComputerIcon as unknown as HugeIcon} size={14} /> },
-  { value: "light", label: "Light", icon: <Icon icon={Sun03Icon as unknown as HugeIcon} size={14} /> },
-  { value: "dark", label: "Dark", icon: <Icon icon={Moon02Icon as unknown as HugeIcon} size={14} /> },
+  { value: "system", label: "System", icon: <Icon icon={ComputerIcon} size={14} /> },
+  { value: "light", label: "Light", icon: <Icon icon={Sun03Icon} size={14} /> },
+  { value: "dark", label: "Dark", icon: <Icon icon={Moon02Icon} size={14} /> },
 ];
 
 const nudgeText = (
@@ -544,7 +544,7 @@ export function SettingsPreferencesScreen({
                 <Button
                   variant="secondary"
                   size="sm"
-                  icon={<Icon icon={ChatsIcon as unknown as HugeIcon} size={15} />}
+                  icon={<Icon icon={ChatsIcon} size={15} />}
                   onClick={() => shellProps.onNavigate?.("Back to app")}
                 >
                   Start a chat

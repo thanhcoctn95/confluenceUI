@@ -9,20 +9,19 @@ import InlineDiffRaw from "../../components/inline-diff";
 import { KpiChart } from "./kpi-chart";
 import { SegmentedControl } from "../../components/segmented-control";
 import {
-  AnalyticsIcon as AnalyticsIconRaw,
+  AnalyticsIcon,
   AppShell,
-  ArrowLeft01Icon as ArrowLeft01IconRaw,
-  ChatsIcon as ChatsIconRaw,
+  ArrowLeft01Icon,
+  ChatsIcon,
   EmptyState,
-  FilterIcon as FilterIconRaw,
+  FilterIcon,
   Icon,
   Loading,
   ShellMenu,
   Skeleton,
-  UserAdd01Icon as UserAdd01IconRaw,
+  UserAdd01Icon,
   useToast,
   type AppShellProps,
-  type HugeIcon,
   type ShellNavGroup,
   type ShellNavItem,
 } from "../app-shell";
@@ -46,13 +45,6 @@ import {
  * diff, and the test cases table filtered by result. Run eval walks the cases one by one (queued → running →
  * scored) with a progress bar under the header, then toasts the result.
  */
-
-/* The shell exports these untyped */
-const AnalyticsIcon = AnalyticsIconRaw as unknown as HugeIcon;
-const ArrowLeft01Icon = ArrowLeft01IconRaw as unknown as HugeIcon;
-const ChatsIcon = ChatsIconRaw as unknown as HugeIcon;
-const FilterIcon = FilterIconRaw as unknown as HugeIcon;
-const UserAdd01Icon = UserAdd01IconRaw as unknown as HugeIcon;
 
 /* inline-diff is an untyped conversion of upstream's chunk */
 type InlineDiffProps = {

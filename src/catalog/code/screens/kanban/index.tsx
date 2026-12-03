@@ -21,17 +21,17 @@ import { TextArea } from "../../components/text-area";
 import { TextField } from "../../components/text-field";
 import {
   AppShell,
-  ArrowUp01Icon as ArrowUp01IconRaw,
-  ChatsIcon as ChatsIconRaw,
-  CheckListIcon as CheckListIconRaw,
-  CreditCardIcon as CreditCardIconRaw,
+  ArrowUp01Icon,
+  ChatsIcon,
+  CheckListIcon,
+  CreditCardIcon,
   EmptyState,
-  FilterIcon as FilterIconRaw,
+  FilterIcon,
   Icon,
   Loading,
   ShellMenu,
   Skeleton,
-  UserIcon as UserIconRaw,
+  UserIcon,
   useToast,
   type AppShellProps,
   type HugeIcon,
@@ -62,14 +62,6 @@ import {
  * status, priority (its column), assignee, labels and project; ↑ ↓ step through the issues, Escape goes back.
  * `loading` shows skeleton cards, `empty` the "No tasks yet" state.
  */
-
-/** The shell exports its own icons untyped */
-const ArrowUp01Icon = ArrowUp01IconRaw as unknown as HugeIcon;
-const ChatsIcon = ChatsIconRaw as unknown as HugeIcon;
-const CheckListIcon = CheckListIconRaw as unknown as HugeIcon;
-const CreditCardIcon = CreditCardIconRaw as unknown as HugeIcon;
-const FilterIcon = FilterIconRaw as unknown as HugeIcon;
-const UserIcon = UserIconRaw as unknown as HugeIcon;
 
 export type KanbanTone = "low" | "medium" | "high" | "done";
 export type KanbanStatus = "review" | "attention" | "progress" | "fixed";

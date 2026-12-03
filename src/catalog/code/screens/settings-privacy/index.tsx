@@ -120,9 +120,9 @@ export const defaultPrivacy: SettingsPrivacy = {
 const deviceIcons: Record<PrivacyDevice, HugeIcon> = {
   laptop: LaptopIcon,
   phone: SmartPhone01Icon,
-  desktop: ComputerIcon as unknown as HugeIcon,
+  desktop: ComputerIcon,
 };
-const chatsIcon = ChatsIcon as unknown as HugeIcon;
+const chatsIcon = ChatsIcon;
 
 const shareUrl = (id: string) => `https://app.workspace.ai/share/${id}`;
 const viewCount = new Intl.NumberFormat("en-US");

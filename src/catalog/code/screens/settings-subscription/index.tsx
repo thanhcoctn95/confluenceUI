@@ -45,8 +45,6 @@ import { MinusSignIcon, WorkflowsIcon } from "./icons";
  * Upstream injects the styles as <style href="ui-settings-subscription">; the ui-sb2-* prefix is upstream's.
  */
 
-/* Shell icons come untyped from the shell chunk */
-const shellIcon = (icon: unknown) => icon as HugeIcon;
 
 export type BillingPlan = { id: string; name: string; price: number; seats: number; renews: string };
 export type BillingFeature = { strong?: string; text: string; limited?: boolean };
@@ -122,7 +120,7 @@ export const billingRunTiers: BillingRunTier[] = [
 ];
 
 export const billingUsage: BillingUsage[] = [
-  { id: "seats", label: "Seats", icon: shellIcon(UserMultiple02Icon), used: 6, limit: 10, unit: "", add: true },
+  { id: "seats", label: "Seats", icon: UserMultiple02Icon, used: 6, limit: 10, unit: "", add: true },
   {
     id: "credits",
     label: "Credits",
@@ -727,7 +725,7 @@ export function SettingsSubscriptionScreen({ loading, empty, ...shellProps }: Se
               </div>
             )}
             <p className="ui-sb2-muted ui-sb2-box__note">
-              <Icon icon={shellIcon(CreditCardIcon)} size={14} />
+              <Icon icon={CreditCardIcon} size={14} />
               Cards are stored by our payment provider – never on our servers.
             </p>
           </BillingSection>

@@ -856,7 +856,8 @@ export function AiChatScreen({
   const ask: Ask = async (raw, pick, quote) => {
     const text = raw.trim();
     if (!text || thinking) return;
-    const userId = `u${nextId.current++}`;
+    /* "ask-" keeps them apart from the intro turns' ids (u1, a1, …) */
+    const userId = `ask-u${nextId.current++}`;
     setTurns((list) => [
       ...list,
       {
@@ -884,7 +885,7 @@ export function AiChatScreen({
         window.setTimeout(resolve, reduceMotion() ? 0 : 1400),
       ),
     ]);
-    const answerId = `a${nextId.current++}`;
+    const answerId = `ask-a${nextId.current++}`;
     setThinking(null);
     setLive(answerId);
     setTurns((list) => [...list, { id: answerId, ...answer }]);

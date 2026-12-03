@@ -33,11 +33,8 @@ const TableIcon: HugeIcon = [
   ["path", { d: "M12 21.5L12 9", stroke: "currentColor", strokeLinecap: "round", strokeWidth: "1.5", key: "4" }],
 ];
 
-/* The shell's own icons (its untyped chunk exports them) */
-const ChatsIcon = shell.ChatsIcon as unknown as HugeIcon;
-const CheckListIcon = shell.CheckListIcon as unknown as HugeIcon;
-const Plug01Icon = shell.Plug01Icon as unknown as HugeIcon;
-const SettingsIcon = shell.SettingsIcon as unknown as HugeIcon;
+/* The shell's own icons */
+const { ChatsIcon, CheckListIcon, Plug01Icon, SettingsIcon } = shell;
 
 const RAIL: { items: ShellNavItem[]; bottom: ShellNavItem[]; active: string } = {
   items: [

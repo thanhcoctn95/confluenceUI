@@ -143,15 +143,13 @@ export const sampleProviders: ModelProvider[] = [
   },
 ];
 
-/* Shell icons come untyped from the shell chunk */
-const shellIcon = (icon: unknown) => icon as HugeIcon;
 
 export const modelAccessOptions: { label: string; icon: HugeIcon }[] = [
-  { label: "Everyone", icon: shellIcon(UserMultiple02Icon) },
+  { label: "Everyone", icon: UserMultiple02Icon },
   { label: "Admins only", icon: Shield01Icon },
-  { label: "Engineering", icon: shellIcon(UserIcon) },
-  { label: "Design", icon: shellIcon(UserIcon) },
-  { label: "Sales", icon: shellIcon(UserIcon) },
+  { label: "Engineering", icon: UserIcon },
+  { label: "Design", icon: UserIcon },
+  { label: "Sales", icon: UserIcon },
 ];
 
 /* The Model Wheel mark of each provider */

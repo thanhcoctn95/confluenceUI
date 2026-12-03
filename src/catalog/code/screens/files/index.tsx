@@ -22,7 +22,6 @@ import {
   ViewToggle,
   fileKinds,
   type AppShellProps,
-  type HugeIcon,
 } from "../app-shell";
 import { File02Icon, Folder01Icon, PlusSignIcon } from "../app-shell/icons";
 import { FolderMark, SquareLock02Icon, sampleFolders, type FileType, type FolderItem } from "./folders";
@@ -64,7 +63,7 @@ const count = new Intl.NumberFormat("en-US");
 const matches = (name: string, query: string) => name.toLowerCase().includes(query.trim().toLowerCase());
 
 /* The shell chunk's icons come untyped */
-const SharedIcon = UserMultiple02Icon as unknown as HugeIcon;
+const SharedIcon = UserMultiple02Icon;
 
 export type FilesScreenProps = Partial<AppShellProps> & {
   folders?: FolderItem[];

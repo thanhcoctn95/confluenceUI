@@ -10,11 +10,11 @@ import { Switch } from "../../components/switch";
 import { TagInput } from "../../components/tag-input";
 import { TextField } from "../../components/text-field";
 import {
-  AnalyticsIcon as AnalyticsIconRaw,
+  AnalyticsIcon,
   AppShell,
-  ArrowLeft01Icon as ArrowLeft01IconRaw,
-  ChatsIcon as ChatsIconRaw,
-  DashboardSquare02Icon as DashboardSquare02IconRaw,
+  ArrowLeft01Icon,
+  ChatsIcon,
+  DashboardSquare02Icon,
   Icon,
   MenuSelect,
   useToast,
@@ -35,12 +35,6 @@ import {
   SlackLogo,
   UserSearch01Icon,
 } from "./icons";
-
-/* Shell icons come from the untyped shell chunk */
-const AnalyticsIcon = AnalyticsIconRaw as unknown as HugeIcon;
-const ArrowLeft01Icon = ArrowLeft01IconRaw as unknown as HugeIcon;
-const ChatsIcon = ChatsIconRaw as unknown as HugeIcon;
-const DashboardSquare02Icon = DashboardSquare02IconRaw as unknown as HugeIcon;
 
 /*
  * Onboarding – a four-step setup inside the app shell: name the workspace (its URL follows the name until you edit

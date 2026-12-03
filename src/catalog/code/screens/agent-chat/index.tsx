@@ -10,12 +10,12 @@ import { Switch } from "../../components/switch";
 import {
   AppShell,
   ArtifactChips,
-  CheckListIcon as CheckListIconRaw,
-  CurrencyIcon as CurrencyIconRaw,
+  CheckListIcon,
+  CurrencyIcon,
   EmptyState,
   Icon,
   Loading,
-  PaintBoardIcon as PaintBoardIconRaw,
+  PaintBoardIcon,
   ShellMenu,
   Skeleton,
   fileGlyph,
@@ -24,6 +24,7 @@ import {
   type AppShellProps,
   type HugeIcon,
   type ShellArtifact,
+  type WireBlock,
   type ShellChat,
   type WorkspaceSource,
 } from "../app-shell";
@@ -60,11 +61,6 @@ import {
  * stream in. The work area holds the Brief: Brief (product, selling angle, audience, channels, palette, formats,
  * details, files, Generate ads), Assets (the ads once generated) and Activity.
  */
-
-/* The shell exports these untyped */
-const CheckListIcon = CheckListIconRaw as unknown as HugeIcon;
-const CurrencyIcon = CurrencyIconRaw as unknown as HugeIcon;
-const PaintBoardIcon = PaintBoardIconRaw as unknown as HugeIcon;
 
 const chats: ShellChat[] = [{ id: "c-creative", title: "Generate on-brand creative" }, ...sampleChats];
 
@@ -126,13 +122,11 @@ const BRIEF_TITLE = "Summer launch";
 const product = { name: "Linen Overshirt", price: 89, sold: 412, tag: "Bestseller" };
 const files = ["brand-guide.md", "launch-budget.csv", "product-photos"];
 
-const productShot = (dx: number) => ({
-  blocks: [
-    { x: 0, y: 0, w: 120, h: 80, r: 6, tone: "soft" },
-    { x: 38 + dx, y: 14, w: 44, h: 54, r: 8, tone: "mid" },
-    { x: 52 + dx, y: 14, w: 16, h: 10, r: 3, tone: "ink" },
-  ],
-});
+const productShot = (dx: number): WireBlock[] => [
+  { x: 0, y: 0, w: 120, h: 80, r: 6, tone: "soft" },
+  { x: 38 + dx, y: 14, w: 44, h: 54, r: 8, tone: "mid" },
+  { x: 52 + dx, y: 14, w: 16, h: 10, r: 3, tone: "ink" },
+];
 
 /* The files in the brief, opened as artifacts in the work area */
 const artifacts: Record<string, ShellArtifact> = {
@@ -176,7 +170,7 @@ const artifacts: Record<string, ShellArtifact> = {
       { name: "overshirt-front.png", size: 412e3, modified: "2026-11-04T10:12:00Z" },
       { name: "overshirt-back.png", size: 398e3, modified: "2026-11-04T10:14:00Z" },
       { name: "overshirt-detail.png", size: 276e3, modified: "2026-11-04T10:20:00Z" },
-    ] as unknown as ShellArtifact["files"],
+    ],
   },
   "overshirt-front.png": { updated: "2 days ago", image: productShot(0) },
   "overshirt-back.png": { updated: "2 days ago", image: productShot(-12) },
@@ -189,8 +183,7 @@ const sources: WorkspaceSource[] = files.map((name) => ({
   id: name,
   title: name,
   source: BRIEF_TITLE,
-  // The shell renders mark as a node; its type says string
-  mark: fileGlyph(name) as unknown as string,
+  mark: fileGlyph(name),
   artifact: name,
 }));
 

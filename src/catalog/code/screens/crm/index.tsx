@@ -7,17 +7,17 @@ import { useState, type ComponentType, type KeyboardEvent, type MouseEvent, type
 import { Button } from "../../components/button";
 import DataTableImpl from "../../components/data-table";
 import {
-  AnalyticsIcon as AnalyticsIconRaw,
+  AnalyticsIcon,
   AppShell,
-  CurrencyIcon as CurrencyIconRaw,
+  CurrencyIcon,
   EmptyState,
-  GridViewIcon as GridViewIconRaw,
+  GridViewIcon,
   Icon,
   Loading,
   ShellMenu,
   Skeleton,
-  Table01Icon as Table01IconRaw,
-  UserIcon as UserIconRaw,
+  Table01Icon,
+  UserIcon,
   useToast,
   type AppShellProps,
   type HugeIcon,
@@ -38,13 +38,6 @@ import {
   UserGroupIcon,
   UserMultipleIcon,
 } from "./icons";
-
-/* Icons from the shell's untyped chunk */
-const AnalyticsIcon = AnalyticsIconRaw as unknown as HugeIcon;
-const CurrencyIcon = CurrencyIconRaw as unknown as HugeIcon;
-const GridViewIcon = GridViewIconRaw as unknown as HugeIcon;
-const Table01Icon = Table01IconRaw as unknown as HugeIcon;
-const UserIcon = UserIconRaw as unknown as HugeIcon;
 
 /*
  * CRM – a Sales workspace on the app shell: a "Sales / Head of Sales ▾" path with a view menu and a favorite star,

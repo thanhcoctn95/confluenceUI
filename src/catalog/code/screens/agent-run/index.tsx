@@ -64,8 +64,6 @@ import {
  * Run again and Retry on a failed step drive it by hand. `loading` shows skeletons, `empty` the "No runs yet" state.
  */
 
-/* Shell icons come untyped from the shell chunk */
-const shellIcon = (icon: unknown) => icon as HugeIcon;
 
 /* inline-diff is an untyped conversion of upstream's chunk */
 type InlineDiffProps = { original?: string; suggested?: string; label?: string; className?: string; onDone?: () => void };
@@ -127,9 +125,9 @@ export type AgentRunScreenProps = Omit<AppShellProps, "children"> & {
 
 const nav: ShellNavItem[] = [
   { label: "Home", icon: Home01Icon },
-  { label: "Chat", icon: shellIcon(ChatsIcon) },
+  { label: "Chat", icon: ChatsIcon },
   { label: "Runs", icon: PlayCircleIcon, count: 3 },
-  { label: "Analytics", icon: shellIcon(AnalyticsIcon) },
+  { label: "Analytics", icon: AnalyticsIcon },
   { label: "Deliverables", icon: Folder01Icon },
 ];
 
@@ -138,7 +136,7 @@ const groups: ShellNavGroup[] = [
     label: "Agents",
     items: [
       { label: "Board prep", icon: PresentationBarChart01Icon },
-      { label: "Revenue ops", icon: shellIcon(CurrencyIcon) },
+      { label: "Revenue ops", icon: CurrencyIcon },
       { label: "Inbox triage", icon: Mail01Icon },
       { label: "Workflows", icon: WorkflowIcon },
     ],
@@ -263,7 +261,7 @@ const sampleDraft: RunDraft = {
 };
 
 /* Upstream passes the chart's blocks as the image itself (the shell draws `image` as Wireframe blocks) */
-const sampleFiles = {
+const sampleFiles: Record<string, ShellArtifact> = {
   "board-memo-q3.md": {
     updated: "Drafted by the agent",
     doc: {
@@ -306,12 +304,12 @@ const sampleFiles = {
       { x: 86, y: 24, w: 12, h: 46, tone: "ink" },
     ],
   },
-} as unknown as Record<string, ShellArtifact>;
+};
 
 /* A glyph for a tool name – used when a call has no brand logo */
 const toolIcon = (name: string): HugeIcon =>
   name.startsWith("stripe")
-    ? shellIcon(CurrencyIcon)
+    ? CurrencyIcon
     : name.startsWith("search")
       ? Search01Icon
       : name.startsWith("docs")
@@ -699,7 +697,7 @@ export function AgentRunScreen({
         id: file,
         title: file,
         source: name,
-        mark: fileGlyph(file) as unknown as string,
+        mark: fileGlyph(file),
         artifact: file,
       })),
     },
@@ -768,7 +766,7 @@ export function AgentRunScreen({
                   items={[
                     { label: "Copy run link", icon: Copy01Icon },
                     { label: "Share", icon: Share08Icon },
-                    { label: "View in Chat", icon: shellIcon(ChatsIcon), onSelect: () => shell.onNavigate?.("Chat") },
+                    { label: "View in Chat", icon: ChatsIcon, onSelect: () => shell.onNavigate?.("Chat") },
                   ]}
                   trigger={({ open, toggle }) => (
                     <button
@@ -799,7 +797,7 @@ export function AgentRunScreen({
                     <Button
                       variant="secondary"
                       size="sm"
-                      icon={<Icon icon={shellIcon(ChatsIcon)} size={15} />}
+                      icon={<Icon icon={ChatsIcon} size={15} />}
                       onClick={() => shell.onNavigate?.("Chat")}
                     >
                       New run
@@ -845,7 +843,7 @@ export function AgentRunScreen({
                   </section>
                   <section className="ui-ar__block" aria-label="Plan">
                     <span className="ui-ar__head">
-                      <Icon icon={shellIcon(CheckListIcon)} size={15} />
+                      <Icon icon={CheckListIcon} size={15} />
                       Plan
                       <span>
                         {steps.length} {steps.length === 1 ? "step" : "steps"}
@@ -863,7 +861,7 @@ export function AgentRunScreen({
                     </span>
                     {steps.length === 0 && (
                       <EmptyState
-                        icon={shellIcon(CheckListIcon)}
+                        icon={CheckListIcon}
                         title="No steps yet"
                         text="The plan's steps and their tool calls show up here as the run works through them."
                       />
@@ -888,7 +886,7 @@ export function AgentRunScreen({
                           </span>
                           {asked.has(s) && (
                             <span className="ui-ar__note" data-state={decisions[s] ?? "pending"}>
-                              <Icon icon={shellIcon(CheckListIcon)} size={14} />
+                              <Icon icon={CheckListIcon} size={14} />
                               {decisions[s] === "approved"
                                 ? "You approved this step"
                                 : decisions[s] === "denied"
@@ -1014,7 +1012,7 @@ function MainSkeleton({ figures }: { figures: string[] }) {
       </Loading>
       <section className="ui-ar__block" aria-label="Plan">
         <span className="ui-ar__head">
-          <Icon icon={shellIcon(CheckListIcon)} size={15} />
+          <Icon icon={CheckListIcon} size={15} />
           Plan
         </span>
         <Loading label="Loading the plan" className="ui-ar-skel-plan">

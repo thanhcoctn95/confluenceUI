@@ -9,13 +9,13 @@ import { ChatComposer } from "../../components/chat-composer";
 import { ToolCallCard, type ToolCallCardProps } from "../../components/tool-call-card";
 import {
   AppShell,
-  CheckListIcon as CheckListIconUntyped,
+  CheckListIcon,
   EmptyState,
   Icon,
   Loading,
-  Plug01Icon as Plug01IconUntyped,
+  Plug01Icon,
   Skeleton,
-  UserMultiple02Icon as UserMultiple02IconUntyped,
+  UserMultiple02Icon,
   type AppShellProps,
   type HugeIcon,
   type ShellChat,
@@ -39,11 +39,6 @@ import {
  * (a toggle with the output count) and, below 720px of page width, slides over the chat instead of sitting beside
  * it. Sending a reply adds a running search step that finishes after 1.8s.
  */
-
-/* The shell's re-exported icons are plain arrays; give them the icon type */
-const CheckListIcon = CheckListIconUntyped as unknown as HugeIcon;
-const Plug01Icon = Plug01IconUntyped as unknown as HugeIcon;
-const UserMultiple02Icon = UserMultiple02IconUntyped as unknown as HugeIcon;
 
 /* ---------- Icons upstream loads from Hugeicons that the shell doesn't share ---------- */
 

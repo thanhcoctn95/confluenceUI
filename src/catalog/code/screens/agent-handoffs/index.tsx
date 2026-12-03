@@ -20,10 +20,9 @@ import {
   Loading,
   ShellMenu,
   Skeleton,
-  UserMultiple02Icon as ShellUserMultiple02Icon,
+  UserMultiple02Icon,
   useToast,
   type AppShellProps,
-  type HugeIcon,
   type ShellNavItem,
 } from "../app-shell";
 import {
@@ -55,9 +54,6 @@ const HandoffSwimlanes = UntypedSwimlanes as unknown as ComponentType<{
   laneHeight?: number;
   fitHeight?: number;
 }>;
-
-/* Shell icons come untyped from the shell chunk */
-const UserMultiple02Icon = ShellUserMultiple02Icon as unknown as HugeIcon;
 
 /*
  * Agent Run / Handoffs – one agent run as swimlanes: a lane per person, agent and tool, every task in the lane of whoever

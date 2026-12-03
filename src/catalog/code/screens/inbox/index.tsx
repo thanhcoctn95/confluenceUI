@@ -12,19 +12,18 @@ import {
   useState,
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
-  type ReactNode,
   type RefObject,
 } from "react";
 import { Button } from "../../components/button";
 import {
   AppShell,
-  ArrowLeft01Icon as ArrowLeft01IconRaw,
+  ArrowLeft01Icon,
   ArtifactChips,
-  CheckListIcon as CheckListIconRaw,
+  CheckListIcon,
   EmptyState,
   Icon,
   Loading,
-  SettingsIcon as SettingsIconRaw,
+  SettingsIcon,
   Skeleton,
   Wireframe,
   fileGlyph,
@@ -66,11 +65,6 @@ export * from "./data";
  * Below 640px the list and the item take turns (Back returns). `loading` shows skeletons, `empty` the empty inbox.
  */
 
-/** The shell exports its own icons untyped */
-const ArrowLeft01Icon = ArrowLeft01IconRaw as unknown as HugeIcon;
-const CheckListIcon = CheckListIconRaw as unknown as HugeIcon;
-const SettingsIcon = SettingsIconRaw as unknown as HugeIcon;
-
 export type InboxLabels = Partial<{
   inbox: string;
   open: string;
@@ -93,7 +87,7 @@ export type InboxLabels = Partial<{
 }>;
 
 /** A start option of a New tab in the work area; mark is the file glyph */
-export type InboxSource = Omit<WorkspaceSource, "mark"> & { mark?: ReactNode };
+export type InboxSource = WorkspaceSource;
 
 export type InboxScreenProps = Omit<AppShellProps, "children"> & {
   workspace?: string;
@@ -348,7 +342,7 @@ export function InboxScreen({
     ],
     defaultTabs: ["task"],
     initialTabs: ["task", ...openArtifacts.map((a) => a.name)],
-    artifacts: artifacts as Record<string, ShellArtifact>,
+    artifacts,
     onOpenArtifact: (name, from) => onOpenArtifact?.(from ?? taskName, name),
     onArtifactChange,
     newTab: {
@@ -357,7 +351,7 @@ export function InboxScreen({
           ? sampleSuggested
           : Object.keys(artifacts)
               .slice(0, 3)
-              .map((name) => source(name, "Artifact")))) as unknown as WorkspaceSource[],
+              .map((name) => source(name, "Artifact")))),
     },
   });
 

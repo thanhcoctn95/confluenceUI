@@ -64,7 +64,7 @@ export type SettingsProfileScreenProps = Omit<SettingsShellProps, "active" | "ch
 
 const roleIcons: Record<string, HugeIcon> = {
   Engineering: CodeIcon,
-  Design: PaintBoardIcon as unknown as HugeIcon,
+  Design: PaintBoardIcon,
   Product: PackageIcon,
   Marketing: Megaphone01Icon,
   Sales: ChartIncreaseIcon,

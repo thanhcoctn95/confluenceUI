@@ -96,8 +96,8 @@ export const notificationEveningTimes = ["20:00", "21:00", "22:00", "23:00", "00
 const skeletonTitleWidths = [72, 56, 76, 92, 80, 108, 104, 88];
 const skeletonNoteWidths = [232, 152, 248, 160, 264, 216, 256, 240];
 
-const sunIcon = Sun03Icon as unknown as HugeIcon;
-const moonIcon = Moon02Icon as unknown as HugeIcon;
+const sunIcon = Sun03Icon;
+const moonIcon = Moon02Icon;
 
 export function SettingsNotificationsScreen({
   notifications = defaultNotifications,

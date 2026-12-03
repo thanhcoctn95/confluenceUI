@@ -149,7 +149,7 @@ export function SettingsSelect<T extends string = string>({
       options={options.map((option) => ({
         value: option,
         label: option,
-        icon: <Icon icon={icon?.(option) ?? (UserIcon as unknown as HugeIcon)} size={16} />,
+        icon: <Icon icon={icon?.(option) ?? (UserIcon)} size={16} />,
       }))}
       onChange={(next) => onChange?.(next as T)}
     />

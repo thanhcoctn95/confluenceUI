@@ -18,15 +18,14 @@ import { createPortal } from "react-dom";
 import {
   AppShell,
   EmptyState,
-  GridViewIcon as GridViewIconRaw,
+  GridViewIcon,
   Icon,
   Loading,
   Skeleton,
-  UserMultiple02Icon as UserMultiple02IconRaw,
+  UserMultiple02Icon,
   useToast,
   useWorkArea,
   type AppShellProps,
-  type HugeIcon,
   type ShellNavItem,
 } from "../app-shell";
 import { ArrowRight01Icon, LeftToRightListBulletIcon, PlusSignIcon, SidebarLeftIcon_r } from "../app-shell/icons";
@@ -44,10 +43,6 @@ import { PauseIcon } from "./icons";
  * reports to, a 14-day runs chart, its instructions (Show all), skills, apps (links to Skills and Permissions) and
  * recent tasks, with Message and Pause/Resume. "New agent" opens a dialog (name, job, model, colour) that adds it.
  */
-
-/* Shell icons come untyped from the shell chunk */
-const GridViewIcon = GridViewIconRaw as unknown as HugeIcon;
-const UserMultiple02Icon = UserMultiple02IconRaw as unknown as HugeIcon;
 
 export type AgentStatus = "working" | "idle" | "paused";
 export type AgentTaskState = "running" | "done" | "failed";

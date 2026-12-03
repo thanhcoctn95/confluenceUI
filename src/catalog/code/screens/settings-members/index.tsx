@@ -107,11 +107,11 @@ const sampleTeams: WorkspaceTeam[] = [
 
 const roleIcons: Record<MemberRole, HugeIcon> = {
   Admin: Shield01Icon,
-  Member: UserIcon as unknown as HugeIcon,
+  Member: UserIcon,
   Viewer: ViewIcon,
 };
-const InviteIcon = UserAdd01Icon as unknown as HugeIcon;
-const TeamsIcon = UserMultiple02Icon as unknown as HugeIcon;
+const InviteIcon = UserAdd01Icon;
+const TeamsIcon = UserMultiple02Icon;
 const SEATS = 10;
 const numbers = new Intl.NumberFormat("en-US");
 

@@ -175,7 +175,7 @@ const HUBSPOT: AgentRunBlock = {
       id: "connect",
       label: "Connect HubSpot",
       short: "Connect",
-      icon: Plug01Icon as unknown as HugeIcon,
+      icon: Plug01Icon,
       primary: true,
     },
     { id: "skip", label: "Skip the pipeline", short: "Skip" },

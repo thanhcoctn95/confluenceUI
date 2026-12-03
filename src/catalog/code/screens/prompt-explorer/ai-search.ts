@@ -1,5 +1,5 @@
 /* Adapted from Affect UI (screens/prompt-explorer), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
-import { ChatsIcon, type HugeIcon, type ShellNavItem } from "../app-shell";
+import { ChatsIcon, type ShellNavItem } from "../app-shell";
 import { Globe02Icon } from "../app-shell/icons";
 import { Target02Icon } from "../crm/icons";
 import { DashboardSquare01Icon, FlashIcon } from "./icons";
@@ -12,7 +12,7 @@ export const aiSearchNav: ShellNavItem[] = [
   { label: "Overview", icon: DashboardSquare01Icon },
   { label: "Answer Engine Insights", icon: FlashIcon },
   { label: "My Website", icon: Globe02Icon },
-  { label: "Conversations", icon: ChatsIcon as unknown as HugeIcon },
+  { label: "Conversations", icon: ChatsIcon },
   { label: "Actions", icon: Target02Icon },
 ];
 

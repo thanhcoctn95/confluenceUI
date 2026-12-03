@@ -17,7 +17,6 @@ import {
   fileKinds,
   useToast,
   type AppShellProps,
-  type HugeIcon,
 } from "../app-shell";
 import { Delete02Icon, Folder01Icon, Link01Icon, MoreHorizontalIcon, PencilEdit02Icon } from "../app-shell/icons";
 import { FolderMark, sampleFolders, type FileType, type FolderFile, type FolderItem } from "../files/folders";
@@ -41,8 +40,7 @@ export type FolderScreenProps = Partial<AppShellProps> & {
   empty?: boolean;
 };
 
-/* The shell chunk's icons come untyped */
-const ShareIcon = UserMultiple02Icon as unknown as HugeIcon;
+const ShareIcon = UserMultiple02Icon;
 
 const typeOf = (fileName: string): FileType =>
   /\.(xlsx?|csv|numbers)$/i.test(fileName) ? "XLS" : /\.pdf$/i.test(fileName) ? "PDF" : "DOC";

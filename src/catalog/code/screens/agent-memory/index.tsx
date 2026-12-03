@@ -44,7 +44,7 @@ import { EarthIcon, UserIcon } from "./icons";
  * Forget and Don't keep show an Undo bar for five seconds. A memory whose use count goes up gets a short sheen.
  */
 
-const ChecklistIcon = CheckListIcon as unknown as HugeIcon;
+const ChecklistIcon = CheckListIcon;
 
 export type MemorySourceKind = "thread" | "decision" | "told" | "file";
 export type MemorySource = {

@@ -22,7 +22,6 @@ import {
   useToast,
   useWorkArea,
   type AppShellProps,
-  type HugeIcon,
   type ShellNavItem,
 } from "../app-shell";
 import { Copy01Icon } from "../app-shell/icons";
@@ -41,8 +40,6 @@ import { BrainChipIcon, StopIcon } from "./icons";
  * "No steps yet" state.
  */
 
-/* Shell icons come untyped from the shell chunk */
-const shellIcon = (icon: unknown) => icon as HugeIcon;
 
 export type RunStepKind = "llm" | "tool" | "agent";
 
@@ -597,7 +594,7 @@ export function AgentRunDetailScreen({
   const nav: ShellNavItem[] = [
     thread,
     inbox,
-    { label: "Agents", icon: shellIcon(UserMultiple02Icon) },
+    { label: "Agents", icon: UserMultiple02Icon },
     tasks,
     memory,
     { label: "Skills", icon: AiMagicIcon },

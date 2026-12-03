@@ -3,7 +3,7 @@
 
 import "./index.css";
 
-import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type RefObject } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type RefObject } from "react";
 import {
   CheckListIcon,
   EmptyState,
@@ -17,7 +17,6 @@ import {
   useToast,
   useWorkArea,
   type AppShellProps,
-  type HugeIcon,
   type ShellArtifact,
   type WorkArea,
   type WorkspaceSource,
@@ -37,8 +36,7 @@ import type { InboxArtifact } from "../inbox/data";
  * a "Planning" task at the top of its project. The tree is a roving-tabindex tree: ↑/↓, Home/End, ←/→ fold, J/K.
  */
 
-const shellIcon = (icon: unknown) => icon as HugeIcon;
-const ChecklistIcon = shellIcon(CheckListIcon);
+const ChecklistIcon = CheckListIcon;
 
 export type TaskAsk = { id: string; kind: "decision" | "pick" | "approval" | "question"; question: string };
 export type TaskStep = { label: string; done?: boolean };
@@ -104,7 +102,7 @@ export type AgentTasksScreenProps = Omit<AppShellProps, "children" | "onNavigate
 };
 
 /** A suggestion on a New tab: like the shell's source, with a file glyph as its mark */
-export type TaskSource = Omit<WorkspaceSource, "mark"> & { mark?: ReactNode };
+export type TaskSource = WorkspaceSource;
 
 const MIN = 6e4;
 const ago = (minutes: number) => Date.now() - minutes * MIN;
@@ -734,7 +732,7 @@ export function AgentTasksScreen({
       },
     ],
     defaultTabs: ["task"],
-    artifacts: artifacts as Record<string, ShellArtifact>,
+    artifacts,
     onOpenArtifact: (name, from) => onOpenArtifact?.(from ?? current?.title ?? "", name),
     onArtifactChange,
     newTab: {
@@ -743,7 +741,7 @@ export function AgentTasksScreen({
           ? sampleSuggested
           : Object.keys(artifacts)
               .slice(0, 3)
-              .map((name) => source(name, "Artifact")))) as unknown as WorkspaceSource[],
+              .map((name) => source(name, "Artifact")))),
     },
   });
 

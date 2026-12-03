@@ -13,7 +13,6 @@ import {
   UserIcon,
   UserMultiple02Icon,
   type AppShellProps,
-  type HugeIcon,
   type ShellNavGroup,
 } from "../app-shell";
 import { CpuIcon, Notification01Icon, PreferenceHorizontalIcon, Shield01Icon, SquareLock02Icon } from "./settings-icons";
@@ -28,15 +27,13 @@ import { CpuIcon, Notification01Icon, PreferenceHorizontalIcon, Shield01Icon, Sq
  * Import from "../settings-general/settings-layout".
  */
 
-/* Shell icons come untyped from the shell chunk */
-const shellIcon = (icon: unknown) => icon as HugeIcon;
 
 /** The settings sidebar: Personal and Workspace sections (labels match the catalog's screen navigation) */
 export const settingsGroups: ShellNavGroup[] = [
   {
     label: "Personal",
     items: [
-      { label: "Profile", icon: shellIcon(UserIcon) },
+      { label: "Profile", icon: UserIcon },
       { label: "Preferences", icon: PreferenceHorizontalIcon },
       { label: "Notifications", icon: Notification01Icon },
       { label: "Privacy", icon: Shield01Icon },
@@ -45,11 +42,11 @@ export const settingsGroups: ShellNavGroup[] = [
   {
     label: "Workspace",
     items: [
-      { label: "General", icon: shellIcon(SettingsIcon) },
-      { label: "Members", icon: shellIcon(UserMultiple02Icon) },
+      { label: "General", icon: SettingsIcon },
+      { label: "Members", icon: UserMultiple02Icon },
       { label: "Models", icon: CpuIcon },
       { label: "Security", icon: SquareLock02Icon },
-      { label: "Billing", icon: shellIcon(CreditCardIcon) },
+      { label: "Billing", icon: CreditCardIcon },
     ],
   },
 ];

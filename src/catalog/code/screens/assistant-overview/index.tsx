@@ -5,7 +5,7 @@ import "./index.css";
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { Button } from "../../components/button";
-import { ChatsIcon as ShellChatsIcon, EmptyState, Icon, Loading, Skeleton, fileGlyph, type AppShellProps, type HugeIcon } from "../app-shell";
+import { ChatsIcon, EmptyState, Icon, Loading, Skeleton, fileGlyph, type AppShellProps } from "../app-shell";
 import { Activity01Icon, Calendar03Icon, Clock01Icon, File01Icon } from "../app-shell/icons";
 import { ChatEdit01Icon } from "./icons";
 import { sampleChats } from "../agent-chat/chat";
@@ -32,9 +32,6 @@ const dayDate = (i: number) => new Date(LAST_DAY.getFullYear(), LAST_DAY.getMont
 const dayFormat = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" });
 const chatsLabel = (n: number) => (n === 0 ? "No chats" : n === 1 ? "1 chat" : `${n} chats`);
 const level = (n: number) => (n <= 0 ? 0 : n <= 2 ? 1 : n <= 4 ? 2 : n <= 6 ? 3 : 4);
-
-/** The shell exports its own icons untyped */
-const ChatsIcon = ShellChatsIcon as unknown as HugeIcon;
 
 const RECENT = [
   { title: sampleChats[0]?.title ?? "Q3 launch messaging", at: "2 hours ago" },

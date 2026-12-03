@@ -28,8 +28,6 @@ import { Brain02Icon, InboxIcon, Message01Icon, Shield01Icon, Task01Icon } from 
  *     Web) with their brand logos; a logo is drawn on a white tile, `tile` gives a coloured tile instead, `icon` a glyph.
  */
 
-/* Shell icons come untyped from the shell chunk */
-const shellIcon = (icon: unknown) => icon as HugeIcon;
 
 /** Labels of the agent sidebar items (they match the catalog's screen navigation) */
 export type AgentPage = "Thread" | "Inbox" | "Agents" | "Skills" | "Tasks" | "Memory" | "Schedules" | "Activity" | "Usage" | "Permissions" | "Settings";
@@ -39,7 +37,7 @@ export function agentNav(inbox: number | undefined = 5): ShellNavItem[] {
   return [
     { label: "Thread", icon: Message01Icon },
     { label: "Inbox", icon: InboxIcon, count: inbox || undefined },
-    { label: "Tasks", icon: shellIcon(CheckListIcon) },
+    { label: "Tasks", icon: CheckListIcon },
     { label: "Memory", icon: Brain02Icon },
   ];
 }
@@ -47,9 +45,9 @@ export function agentNav(inbox: number | undefined = 5): ShellNavItem[] {
 const workspaceIcons = {
   Schedules: Calendar03Icon,
   Activity: Task01Icon,
-  Usage: shellIcon(AnalyticsIcon),
+  Usage: AnalyticsIcon,
   Permissions: Shield01Icon,
-  Settings: shellIcon(SettingsIcon),
+  Settings: SettingsIcon,
 } satisfies Record<string, HugeIcon>;
 
 export type AgentWorkspacePage = keyof typeof workspaceIcons;

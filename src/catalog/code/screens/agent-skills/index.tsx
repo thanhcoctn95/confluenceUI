@@ -72,8 +72,6 @@ import {
  * Upstream's nav is the agent menu (Thread, Inbox, Tasks, Memory) plus Skills; it has no Agents entry.
  */
 
-/* Shell icons come untyped from the shell chunk */
-const shellIcon = (icon: unknown) => icon as HugeIcon;
 
 export type SkillTone = "purple" | "orange" | "teal" | "blue" | "amber" | "pink" | "green";
 export type SkillSource = "builtin" | "yours" | "community";
@@ -129,7 +127,7 @@ const DAY = 1440;
 export const skillsNav = (inbox = 5): ShellNavItem[] => [
   { label: "Thread", icon: Message01Icon },
   { label: "Inbox", icon: InboxIcon, count: inbox || undefined },
-  { label: "Tasks", icon: shellIcon(CheckListIcon) },
+  { label: "Tasks", icon: CheckListIcon },
   { label: "Memory", icon: Brain02Icon },
   { label: "Skills", icon: AiMagicIcon },
 ];
@@ -140,9 +138,9 @@ const skillsGroups: ShellNavGroup[] = [
     items: [
       { label: "Schedules", icon: Calendar03Icon },
       { label: "Activity", icon: Task01Icon },
-      { label: "Usage", icon: shellIcon(AnalyticsIcon) },
+      { label: "Usage", icon: AnalyticsIcon },
       { label: "Permissions", icon: Shield01Icon },
-      { label: "Settings", icon: shellIcon(SettingsIcon) },
+      { label: "Settings", icon: SettingsIcon },
     ],
   },
 ];
@@ -294,7 +292,7 @@ export const sampleSkills = (now = Date.now()): Skill[] => [
     name: "Spreadsheet analysis",
     description: "Cleans a sheet, finds the trend and says it in a sentence",
     category: "Data",
-    icon: shellIcon(Table01Icon),
+    icon: Table01Icon,
     tone: "green",
     source: "builtin",
     installed: true,
@@ -385,7 +383,7 @@ export const sampleSkills = (now = Date.now()): Skill[] => [
     name: "Interview synthesis",
     description: "Finds the patterns across customer interviews",
     category: "Research",
-    icon: shellIcon(UserMultiple02Icon),
+    icon: UserMultiple02Icon,
     tone: "pink",
     source: "community",
     author: "nora",
@@ -1144,7 +1142,7 @@ const CATEGORY_ICONS: Record<string, HugeIcon> = {
   Writing: WriteIcon,
   Research: GlobalSearchIcon,
   Engineering: CodeIcon,
-  Data: shellIcon(Table01Icon),
+  Data: Table01Icon,
   Documents: Note01Icon,
 };
 const CATEGORY_TONES: Record<string, SkillTone> = {
@@ -1398,7 +1396,7 @@ function NewSkill({
               onClick={back}
               disabled={step === "writing"}
             >
-              <Icon icon={shellIcon(ArrowLeft01Icon)} size={15} />
+              <Icon icon={ArrowLeft01Icon} size={15} />
             </button>
           ) : null}
           <span className="ui-agk-modal__heading">

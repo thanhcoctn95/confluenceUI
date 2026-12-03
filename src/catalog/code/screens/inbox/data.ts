@@ -1,10 +1,10 @@
 /* Adapted from Affect UI (screens/inbox), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
 /* Sample data of upstream's Agent Inbox preview: the items, the tasks behind them and the artifacts they open. */
 import type { ReactNode } from "react";
-import type { ShellArtifact } from "../app-shell";
+import type { ShellArtifact, ShellFile, WireBlock } from "../app-shell";
 
 /** A gray block on the 120 × 80 wireframe grid (r: corner radius) */
-export type InboxWireBlock = { x: number; y: number; w: number; h: number; r?: number; tone?: string };
+export type InboxWireBlock = WireBlock;
 
 export type InboxOption = {
   id: string;
@@ -50,11 +50,8 @@ export type InboxTask = {
 };
 
 /** A file the work area opens – the shell's artifact; images are wireframe blocks and folder files carry bytes / times */
-export type InboxArtifact = Omit<ShellArtifact, "image" | "files"> & {
-  image?: InboxWireBlock[];
-  files?: (string | InboxFile)[];
-};
-export type InboxFile = { name: string; size?: number; modified?: number; files?: (string | InboxFile)[] };
+export type InboxArtifact = ShellArtifact;
+export type InboxFile = ShellFile;
 
 /** A time `minutes` before the page loaded */
 const ago = (minutes: number) => Date.now() - minutes * 6e4;

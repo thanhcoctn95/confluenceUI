@@ -19,7 +19,6 @@ import {
   Tabs,
   useToast,
   type AppShellProps,
-  type HugeIcon,
 } from "../app-shell";
 import { ArrowRight01Icon, PlusSignIcon, Search01Icon, Tick02Icon } from "../app-shell/icons";
 import { sampleSections, type IntegrationApp, type IntegrationSection } from "./apps";
@@ -37,7 +36,7 @@ export { sampleApps, sampleSections, type IntegrationApp, type IntegrationSectio
  */
 
 /** The shell exports its own icons untyped */
-const PlugIcon = ShellPlugIcon as unknown as HugeIcon;
+const PlugIcon = ShellPlugIcon;
 
 const NO_SECTIONS: IntegrationSection[] = [];
 const FILTERS = ["All", "Connected", "Available"];

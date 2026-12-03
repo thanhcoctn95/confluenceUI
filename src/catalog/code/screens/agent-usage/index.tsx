@@ -16,7 +16,7 @@ import {
   type ReactNode,
 } from "react";
 import {
-  AnalyticsIcon as ShellAnalyticsIcon,
+  AnalyticsIcon,
   EmptyState,
   Icon,
   Loading,
@@ -29,9 +29,6 @@ import {
 import { ArrowRight01Icon, Folder01Icon } from "../app-shell/icons";
 import { AgentShell } from "../agent-activity/agent-layout";
 import { Add01Icon, Alert02Icon, ChartIncreaseIcon, CpuIcon } from "./icons";
-
-/* Shell icons come untyped from the shell chunk */
-const AnalyticsIcon = ShellAnalyticsIcon as unknown as HugeIcon;
 
 /*
  * Agent / Usage – what the agent spent this month. A card with the month's total (digits roll when it changes), the

@@ -35,7 +35,7 @@ const SUGGESTIONS: { label: string; icon: HugeIcon }[][] = [
     { label: "Company knowledge", icon: Database01Icon },
     { label: "Create document", icon: File01Icon },
     { label: "Create presentation", icon: PresentationBarChart01Icon },
-    { label: "Create table", icon: Table01Icon as unknown as HugeIcon },
+    { label: "Create table", icon: Table01Icon },
   ],
   [
     { label: "Generate image", icon: Image01Icon },

@@ -8,7 +8,7 @@ import { Button } from "../../components/button";
 import { StatCard } from "../../components/stat-card";
 import { TrendChart, type TrendSeries } from "../../components/trend-chart";
 import {
-  AnalyticsIcon as ShellAnalyticsIcon,
+  AnalyticsIcon,
   AppShell,
   EmptyState,
   Icon,
@@ -17,7 +17,6 @@ import {
   Skeleton,
   useToast,
   type AppShellProps,
-  type HugeIcon,
   type ShellNavGroup,
   type ShellNavItem,
 } from "../app-shell";
@@ -38,9 +37,6 @@ import {
  * average order value. The period menu (7 / 30 / 90 days) rescales the sample numbers; Export and Save as report
  * confirm with a toast. `loading` shows skeletons in the same layout, `empty` a "No revenue yet" state.
  */
-
-/** The shell exports its own icons untyped */
-const AnalyticsIcon = ShellAnalyticsIcon as unknown as HugeIcon;
 
 export type AnalyticsStat = {
   label: string;

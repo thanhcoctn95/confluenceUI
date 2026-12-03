@@ -50,22 +50,25 @@ export type ShellArtifact = {
     styles?: Record<string, { bold?: boolean; format?: "general" | "number" | "percent" | "currency" }>;
   };
   code?: string;
-  /** Gray blocks on a 120 × 80 grid */
-  image?: { blocks: WireBlock[] };
+  /** Gray blocks on a 120 × 80 grid, drawn by Wireframe */
+  image?: WireBlock[];
   /** A folder you browse like Finder; a name without an extension is a subfolder */
   files?: (string | ShellFile)[];
   preview?: ReactNode;
 };
-export type ShellFile = { name: string; size?: string; modified?: string; kind?: string; files?: (string | ShellFile)[] };
-export type WireBlock = { x: number; y: number; w: number; h: number; tone?: string };
+/** size: bytes, or text shown as is · modified: ms or a date string · kind overrides the type column */
+export type ShellFile = { name: string; size?: number | string; modified?: number | string; kind?: string; files?: (string | ShellFile)[] };
+/** r: corner radius (default 2) */
+export type WireBlock = { x: number; y: number; w: number; h: number; r?: number; tone?: string };
 
 /** A tab of the work area: your own page ({ id, title, content }) or an artifact by file name */
 export type WorkAreaTab =
-  | { id: string; title: string; label?: string; icon?: HugeIcon; count?: number; content: ReactNode; artifact?: undefined }
+  | { id: string; title: string; label?: ReactNode; icon?: HugeIcon; count?: number; content: ReactNode; artifact?: undefined }
   | { id?: string; artifact: string; from?: string };
 
 export type WorkspaceTool = { id: string; label: string; icon: HugeIcon; shortcut?: string };
-export type WorkspaceSource = { id: string; title: string; source: string; mark?: string; artifact?: string };
+/** mark: the tile's content (default the title's first letter) */
+export type WorkspaceSource = { id: string; title: string; source: string; mark?: ReactNode; artifact?: string };
 
 export type WorkAreaOptions = {
   tabs?: WorkAreaTab[];
@@ -221,30 +224,28 @@ export const sampleSources = impl.sampleSources as WorkspaceSource[];
 
 export type IconProps = ComponentProps<typeof Icon>;
 
-/* Icons the upstream chunk shares with the screens */
-export {
-  AnalyticsIcon,
-  ChatsIcon,
-  CreditCardIcon,
-  CurrencyIcon,
-  SettingsIcon,
-  ArrowLeft01Icon,
-  ArrowUp01Icon,
-  Book02Icon,
-  CheckListIcon,
-  ComputerIcon,
-  CursorTextIcon,
-  DashboardSquare02Icon,
-  FilterIcon,
-  GridViewIcon,
-  Moon02Icon,
-  PaintBoardIcon,
-  Plug01Icon,
-  QuoteDownIcon,
-  Sun03Icon,
-  Table01Icon,
-  TextFontIcon,
-  UserAdd01Icon,
-  UserIcon,
-  UserMultiple02Icon,
-} from "./shell";
+/* Icons the upstream chunk shares with the screens (typed here: the untyped chunk infers loose arrays) */
+export const AnalyticsIcon = impl.AnalyticsIcon as unknown as HugeIcon;
+export const ChatsIcon = impl.ChatsIcon as unknown as HugeIcon;
+export const CreditCardIcon = impl.CreditCardIcon as unknown as HugeIcon;
+export const CurrencyIcon = impl.CurrencyIcon as unknown as HugeIcon;
+export const SettingsIcon = impl.SettingsIcon as unknown as HugeIcon;
+export const ArrowLeft01Icon = impl.ArrowLeft01Icon as unknown as HugeIcon;
+export const ArrowUp01Icon = impl.ArrowUp01Icon as unknown as HugeIcon;
+export const Book02Icon = impl.Book02Icon as unknown as HugeIcon;
+export const CheckListIcon = impl.CheckListIcon as unknown as HugeIcon;
+export const ComputerIcon = impl.ComputerIcon as unknown as HugeIcon;
+export const CursorTextIcon = impl.CursorTextIcon as unknown as HugeIcon;
+export const DashboardSquare02Icon = impl.DashboardSquare02Icon as unknown as HugeIcon;
+export const FilterIcon = impl.FilterIcon as unknown as HugeIcon;
+export const GridViewIcon = impl.GridViewIcon as unknown as HugeIcon;
+export const Moon02Icon = impl.Moon02Icon as unknown as HugeIcon;
+export const PaintBoardIcon = impl.PaintBoardIcon as unknown as HugeIcon;
+export const Plug01Icon = impl.Plug01Icon as unknown as HugeIcon;
+export const QuoteDownIcon = impl.QuoteDownIcon as unknown as HugeIcon;
+export const Sun03Icon = impl.Sun03Icon as unknown as HugeIcon;
+export const Table01Icon = impl.Table01Icon as unknown as HugeIcon;
+export const TextFontIcon = impl.TextFontIcon as unknown as HugeIcon;
+export const UserAdd01Icon = impl.UserAdd01Icon as unknown as HugeIcon;
+export const UserIcon = impl.UserIcon as unknown as HugeIcon;
+export const UserMultiple02Icon = impl.UserMultiple02Icon as unknown as HugeIcon;
