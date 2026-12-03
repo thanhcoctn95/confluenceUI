@@ -189,8 +189,6 @@
 }
 :where(.dark, [data-theme="dark"]) .ui-tfc[data-readonly] .ui-tfc__box,
 :where(.dark, [data-theme="dark"]) .ui-tfc[data-disabled] .ui-tfc__box { @apply [box-shadow:0_0_0_0.5px_rgba(255,_255,_255,_0.12)]; }
-@theme static {
-
 @keyframes ui-tfc-nudge {
   30% { transform: translateX(-3px); }
   65% { transform: translateX(2px); }
@@ -210,6 +208,5 @@
 @keyframes ui-tfc-draw {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
-}
 }
 

@@ -53,11 +53,12 @@
     "codePath": "/catalog/code/components/thinking-loader/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/thinking-loader/index.css",
     "description": "A small working pill for AI replies",
+    "stylePath": "/catalog/code/components/thinking-loader/index.css",
     "sourceFiles": [
       "/catalog/code/components/thinking-loader/index.tsx",
-      "/catalog/code/components/thinking-loader/index.css"
+      "/catalog/code/components/thinking-loader/index.css",
+      "/catalog/code/components/thinking-loader/demo.tsx"
     ]
   },
   {
@@ -258,11 +259,13 @@
     "codePath": "/catalog/code/components/switch/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/switch/index.css",
     "description": "On or off for things that apply right away",
+    "stylePath": "/catalog/code/components/switch/index.css",
     "sourceFiles": [
       "/catalog/code/components/switch/index.tsx",
-      "/catalog/code/components/switch/index.css"
+      "/catalog/code/components/switch/index.css",
+      "/catalog/code/components/switch/demo.tsx",
+      "/catalog/code/components/switch/demo.css"
     ]
   },
   {
@@ -272,11 +275,12 @@
     "codePath": "/catalog/code/components/tag-input/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/tag-input/index.css",
     "description": "Several values in one field as chips",
+    "stylePath": "/catalog/code/components/tag-input/index.css",
     "sourceFiles": [
       "/catalog/code/components/tag-input/index.tsx",
-      "/catalog/code/components/tag-input/index.css"
+      "/catalog/code/components/tag-input/index.css",
+      "/catalog/code/components/tag-input/demo.tsx"
     ]
   },
   {
@@ -286,11 +290,13 @@
     "codePath": "/catalog/code/components/text-area/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/text-area/index.css",
     "description": "The multi-line twin of the Text Field",
+    "stylePath": "/catalog/code/components/text-area/index.css",
     "sourceFiles": [
       "/catalog/code/components/text-area/index.tsx",
-      "/catalog/code/components/text-area/index.css"
+      "/catalog/code/components/text-area/index.css",
+      "/catalog/code/components/text-area/demo.tsx",
+      "/catalog/code/components/text-area/demo.css"
     ]
   },
   {
@@ -300,11 +306,13 @@
     "codePath": "/catalog/code/components/text-field/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/text-field/index.css",
     "description": "One input for every form",
+    "stylePath": "/catalog/code/components/text-field/index.css",
     "sourceFiles": [
       "/catalog/code/components/text-field/index.tsx",
-      "/catalog/code/components/text-field/index.css"
+      "/catalog/code/components/text-field/index.css",
+      "/catalog/code/components/text-field/demo.tsx",
+      "/catalog/code/components/text-field/demo.css"
     ]
   },
   {
@@ -314,11 +322,13 @@
     "codePath": "/catalog/code/components/time-picker/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/time-picker/index.css",
     "description": "A time of day you type or pick",
+    "stylePath": "/catalog/code/components/time-picker/index.css",
     "sourceFiles": [
       "/catalog/code/components/time-picker/index.tsx",
-      "/catalog/code/components/time-picker/index.css"
+      "/catalog/code/components/time-picker/index.css",
+      "/catalog/code/components/time-picker/demo.tsx",
+      "/catalog/code/components/time-picker/demo.css"
     ]
   },
   {
@@ -455,7 +465,12 @@
     "access": "pro",
     "status": "ready",
     "description": "Calm toasts from anywhere – a stack that fans out on hover, promise toasts that morph from spinner to check, swipe to dismiss",
-    "sourceFiles": ["/catalog/code/components/toaster/index.tsx"]
+    "stylePath": "/catalog/code/components/toaster/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/toaster/index.tsx",
+      "/catalog/code/components/toaster/index.css",
+      "/catalog/code/components/toaster/demo.tsx"
+    ]
   },
   {
     "id": "usage-meter",
@@ -1608,11 +1623,12 @@
     "codePath": "/catalog/code/components/tips-panel/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/tips-panel/index.css",
     "description": "Grid of short tips with one action each",
+    "stylePath": "/catalog/code/components/tips-panel/index.css",
     "sourceFiles": [
       "/catalog/code/components/tips-panel/index.tsx",
-      "/catalog/code/components/tips-panel/index.css"
+      "/catalog/code/components/tips-panel/index.css",
+      "/catalog/code/components/tips-panel/demo.tsx"
     ]
   },
   {
@@ -1623,7 +1639,12 @@
     "access": "pro",
     "status": "ready",
     "description": "How many tokens an agent's runs take against a limit – the average per run large, every run as a bar in its model's color, the part above the limit in pink",
-    "sourceFiles": ["/catalog/code/components/token-budget/index.tsx"]
+    "stylePath": "/catalog/code/components/token-budget/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/token-budget/index.tsx",
+      "/catalog/code/components/token-budget/index.css",
+      "/catalog/code/components/token-budget/demo.tsx"
+    ]
   },
   {
     "id": "token-flow",
@@ -1633,7 +1654,12 @@
     "access": "pro",
     "status": "ready",
     "description": "Where an agent's tokens and cost go, as a Sankey diagram of cards – system prompt, tool results and memory flow into the models and on into answered, retried or cancelled",
-    "sourceFiles": ["/catalog/code/components/token-flow/index.tsx"]
+    "stylePath": "/catalog/code/components/token-flow/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/token-flow/index.tsx",
+      "/catalog/code/components/token-flow/index.css",
+      "/catalog/code/components/token-flow/demo.tsx"
+    ]
   },
   {
     "id": "tool-access-map",
@@ -1643,7 +1669,12 @@
     "access": "pro",
     "status": "ready",
     "description": "An agent in the middle with every tool it can reach around it – which ones it used, which failed and which it calls right now; open a tool for its calls and replay one on its own",
-    "sourceFiles": ["/catalog/code/components/tool-access-map/index.tsx"]
+    "stylePath": "/catalog/code/components/tool-access-map/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/tool-access-map/index.tsx",
+      "/catalog/code/components/tool-access-map/index.css",
+      "/catalog/code/components/tool-access-map/demo.tsx"
+    ]
   },
   {
     "id": "tool-activity",
@@ -1653,7 +1684,12 @@
     "access": "pro",
     "status": "ready",
     "description": "Which tools an agent used, day by day, as a field of dots – each lights up in its tool's color, the stronger the busier, with today's calls and the total on top",
-    "sourceFiles": ["/catalog/code/components/tool-activity/index.tsx"]
+    "stylePath": "/catalog/code/components/tool-activity/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/tool-activity/index.tsx",
+      "/catalog/code/components/tool-activity/index.css",
+      "/catalog/code/components/tool-activity/demo.tsx"
+    ]
   },
   {
     "id": "tool-call-card",
@@ -1662,11 +1698,12 @@
     "codePath": "/catalog/code/components/tool-call-card/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/tool-call-card/index.css",
     "description": "An agent's tool call in one line",
+    "stylePath": "/catalog/code/components/tool-call-card/index.css",
     "sourceFiles": [
       "/catalog/code/components/tool-call-card/index.tsx",
-      "/catalog/code/components/tool-call-card/index.css"
+      "/catalog/code/components/tool-call-card/index.css",
+      "/catalog/code/components/tool-call-card/demo.tsx"
     ]
   },
   {
@@ -1677,7 +1714,12 @@
     "access": "pro",
     "status": "ready",
     "description": "Every LLM and tool call of an agent run as rows, like the Network tab of DevTools – a waterfall per call, filters, sorting, and each call's request, response and retries as JSON",
-    "sourceFiles": ["/catalog/code/components/tool-calls-network/index.tsx"]
+    "stylePath": "/catalog/code/components/tool-calls-network/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/tool-calls-network/index.tsx",
+      "/catalog/code/components/tool-calls-network/index.css",
+      "/catalog/code/components/tool-calls-network/demo.tsx"
+    ]
   },
   {
     "id": "tooltip",
@@ -1686,11 +1728,12 @@
     "codePath": "/catalog/code/components/tooltip/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/tooltip/index.css",
     "description": "A small dark label for one control",
+    "stylePath": "/catalog/code/components/tooltip/index.css",
     "sourceFiles": [
       "/catalog/code/components/tooltip/index.tsx",
-      "/catalog/code/components/tooltip/index.css"
+      "/catalog/code/components/tooltip/index.css",
+      "/catalog/code/components/tooltip/demo.tsx"
     ]
   },
   {
@@ -1701,7 +1744,12 @@
     "access": "pro",
     "status": "ready",
     "description": "Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with cost per step and the slowest call marked",
-    "sourceFiles": ["/catalog/code/components/trace-waterfall/index.tsx"]
+    "stylePath": "/catalog/code/components/trace-waterfall/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/trace-waterfall/index.tsx",
+      "/catalog/code/components/trace-waterfall/index.css",
+      "/catalog/code/components/trace-waterfall/demo.tsx"
+    ]
   },
   {
     "id": "trend-chart",
@@ -1711,7 +1759,12 @@
     "access": "pro",
     "status": "ready",
     "description": "The chart on its own for any card or layout – line, area, bars or a sparkline from the same data, with a tooltip and this period against the last",
-    "sourceFiles": ["/catalog/code/components/trend-chart/index.tsx"]
+    "stylePath": "/catalog/code/components/trend-chart/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/trend-chart/index.tsx",
+      "/catalog/code/components/trend-chart/index.css",
+      "/catalog/code/components/trend-chart/demo.tsx"
+    ]
   },
   {
     "id": "voice-session",
@@ -1721,7 +1774,12 @@
     "access": "pro",
     "status": "ready",
     "description": "A live voice call with an agent – both voices as audio waves with the pause between them measured, the words as they are spoken, voice-to-voice latency split up against a budget",
-    "sourceFiles": ["/catalog/code/components/voice-session/index.tsx"]
+    "stylePath": "/catalog/code/components/voice-session/index.css",
+    "sourceFiles": [
+      "/catalog/code/components/voice-session/index.tsx",
+      "/catalog/code/components/voice-session/index.css",
+      "/catalog/code/components/voice-session/demo.tsx"
+    ]
   },
   {
     "id": "approval-card",
@@ -2012,11 +2070,12 @@
     "codePath": "/catalog/code/components/tree-view/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/tree-view/index.css",
     "description": "A nested list of folders and files or any hierarchy",
+    "stylePath": "/catalog/code/components/tree-view/index.css",
     "sourceFiles": [
       "/catalog/code/components/tree-view/index.tsx",
-      "/catalog/code/components/tree-view/index.css"
+      "/catalog/code/components/tree-view/index.css",
+      "/catalog/code/components/tree-view/demo.tsx"
     ]
   },
   {
@@ -2087,11 +2146,12 @@
     "codePath": "/catalog/code/components/toggle-group/index.tsx",
     "access": "free",
     "status": "ready",
-    "stylePath": "/catalog/code/components/toggle-group/index.css",
     "description": "A row of toggle buttons",
+    "stylePath": "/catalog/code/components/toggle-group/index.css",
     "sourceFiles": [
       "/catalog/code/components/toggle-group/index.tsx",
-      "/catalog/code/components/toggle-group/index.css"
+      "/catalog/code/components/toggle-group/index.css",
+      "/catalog/code/components/toggle-group/demo.tsx"
     ]
   },
   {

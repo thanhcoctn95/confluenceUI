@@ -216,16 +216,9 @@
   @apply [color-scheme:dark];
 }
 :where(.dark, [data-theme="dark"]) .ui-tpc__btn:not(.ui-tpc__btn--primary) { @apply [background:var(--aui-surface,_#232326)]; }
-@theme static {
-
 @keyframes ui-tpc-in {
   from { opacity: 0; transform: translateY(4px); }
 }
 @keyframes ui-tpc-pop {
   from { opacity: 0; transform: scale(0.94); }
 }
-}
-[style*="--aui-tw-animation-delay:"] {
-  @apply [animation-delay:var(--aui-tw-animation-delay)]!;
-}
-

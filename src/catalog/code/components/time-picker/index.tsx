@@ -9,8 +9,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type Keyb
  * list of times every few minutes – the chosen one has a check, a soft highlight glides to where the pointer or the
  * arrow keys are. 12 or 24 hours follow the locale unless you set them. Times outside min / max aren't offered, and
  * anything that isn't a time puts the last good one back. The value is "HH:mm" (24 h), like a native time input.
- * The list sits in the top layer, so a card's overflow never cuts it. The styles are injected below, so no extra
- * files are needed.
+ * The list sits in the top layer, so a card's overflow never cuts it. The styles live in index.css.
  */
 
 export type TimePickerProps = {
@@ -442,7 +441,7 @@ export function TimePicker({
           aria-label={label == null ? ariaLabel ?? "Times" : undefined}
           popover="manual"
         >
-          {glow && <span className="ui-tpkc__glow" aria-hidden="true" style={tailwindStyle({ transform: `translateY(${glow.top}px)`, height: glow.height })} />}
+          {glow && <span className="ui-tpkc__glow" aria-hidden="true" style={{ transform: `translateY(${glow.top}px)`, height: glow.height }} />}
           {times.map((t, i) => (
             <div
               key={t}
@@ -488,17 +487,21 @@ function place(el: HTMLElement, field: HTMLElement) {
   const vw = document.documentElement.clientWidth || window.innerWidth;
   const vh = window.innerHeight;
   const width = Math.min(Math.max(r.width, 120), vw - 2 * edge);
-  el.style.setProperty("--aui-tw-width", `${width}px`);
+  el.style.width = `${width}px`;
   const want = Math.min(el.scrollHeight, 264);
   const below = vh - r.bottom - gap - edge;
   const above = r.top - gap - edge;
   const up = below < Math.min(want, 160) && above > below;
-  const room = Math.max(120, Math.min(264, up ? above : below));
-  el.style.setProperty("--aui-tw-max-height", `${room}px`);
+  // Never taller than the window (a landscape phone with the keyboard up can be shorter than 120 + edges)
+  const room = Math.min(Math.max(120, Math.min(264, up ? above : below)), Math.max(0, vh - 2 * edge));
+  el.style.maxHeight = `${room}px`;
   const h = Math.min(want, room);
-  el.style.setProperty("--aui-tw-left", `${Math.round(Math.min(Math.max(edge, r.left), vw - edge - width))}px`);
-  el.style.setProperty("--aui-tw-top", `${Math.round(up ? r.top - gap - h : r.bottom + gap)}px`);
-  el.toggleAttribute("data-up", up);
+  el.style.left = `${Math.round(Math.min(Math.max(edge, r.left), vw - edge - width))}px`;
+  // Kept inside the window when neither side has 120px: it then overlaps the field rather than leaving the screen
+  const top = Math.round(Math.max(edge, Math.min(up ? r.top - gap - h : r.bottom + gap, vh - edge - h)));
+  el.style.top = `${top}px`;
+  // Animate from where the list really ended up, not from the side it was meant for
+  el.toggleAttribute("data-up", top + h <= r.top + r.height / 2);
 }
 
 /* Icons: Hugeicons Free (MIT, © Hugeicons, hugeicons.com) – Clock 01, Arrow Down 01, Tick 02 */
@@ -523,19 +526,4 @@ function CheckIcon() {
       <path className="ui-tpkc__tick" d="M5 14L8.5 17.5L19 6.5" pathLength={1} />
     </svg>
   );
-}
-
-// Only runtime values are set inline; Tailwind owns the declarations.
-function tailwindStyle(style: import("react").CSSProperties | undefined): import("react").CSSProperties | undefined {
-  if (!style) return style;
-  const bindings: Record<string, string | number> = {};
-  for (const [key, value] of Object.entries(style)) {
-    if (value == null) continue;
-    switch (key) {
-      case "height": bindings["--aui-tw-height"] = typeof value === "number" ? `${value}px` : value; break;
-      case "transform": bindings["--aui-tw-transform"] = value; break;
-      default: bindings[key] = value;
-    }
-  }
-  return bindings as import("react").CSSProperties;
 }

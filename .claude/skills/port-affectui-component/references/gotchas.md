@@ -9,6 +9,8 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - To leave the whole component, dispatch `pointerout` with `relatedTarget: document.body` (that one React does honor).
 - Moving between parts: dispatch the part's `pointerout` with `relatedTarget: root`. With no `relatedTarget` React treats it as leaving the window and fires leave on every ancestor, closing hover-opened UI.
 - behavior.js's narrow-width step leaves the popover open; steps added after it must close it first, or the next trigger click closes it and the script crashes without writing a result.
+- Never start a second run on a tab while one is still going (an evaluate that "timed out" is still running): both type into the same fields and the result is garbage. Store the run as `window.__run = (async () => …)()` and poll it instead of re-running.
+- measure.js runs the state list twice (dark, then light): a demo with several fields needs a reset step at the start of `STATES`, or the light pass starts from the dark pass's end state.
 - Dependent clicks need a render in between: ticking tasks back-to-back in one synchronous block leaves the next one still `disabled`, and the click silently does nothing. `await` a frame/timer between them.
 - `el.click()` works on controls even while CSS has `pointer-events: none` on them; don't conclude "clickable when closed" from it.
 
@@ -67,6 +69,7 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - **`location.reload()` then evaluate immediately** can run the script on the old document, which the reload then kills — no result file. Use the browser tool's navigate for a fresh load, then evaluate.
 
 ## Extraction
+- Diff the existing draft against the upstream file before rewriting: some drafts (Switch, Separator) are already exact and only need the demo rebuilt.
 - Free items' **demos** are not in the `/r/<id>-clean.json` file; they live in the page's `assets/demo.clean-*.js` like Pro ones. Grep the loaded scripts for a demo class name.
 - When walking `document.styleSheets`, recurse only into grouping rules (`@media`, `@container`, `@supports`, `@layer`): with CSS nesting support a plain style rule also has `cssRules`, and treating it as a group skips the rule itself.
 - Converting the minified preview script (jsx-runtime calls) with Babel: rename components to PascalCase **before** turning `jsx(...)` calls into JSX, or lowercase names like `<ge>` become HTML tags.
@@ -103,6 +106,7 @@ Measurements only cover the states the demo reaches. A review of the ported code
 - Clamping with `min > max` silently returning `max` (a run moved into the past).
 - "Copied" shown and `onCopy` fired when the clipboard write failed or `navigator.clipboard` is missing; un-awaited promises inside try/catch.
 - A capture-phase window `scroll` listener that re-measures a popover also fires when the popover itself scrolls, and can snap it back to the highlighted row, undoing the user's wheel scroll. Test: set `scrollTop`, dispatch `scroll`, read `scrollTop` back.
+- **Testing popover edge placement**: don't move the demo with `position: fixed` (ancestors and window sizes differ between the pages). Stub the trigger's `getBoundingClientRect`, `documentElement.clientWidth` and `innerHeight` identically on both sides. Very short windows (< ~140px) push some upstream popovers off-screen.
 - Clamps for popover position with `min > max` on narrow viewports (list wider than the screen) push it off-screen; also narrow it to fit.
 - Normalising one side of a comparison only (file paths vs agent paths).
 - Dedupe refs that never resync when a controlled parent refuses a change.

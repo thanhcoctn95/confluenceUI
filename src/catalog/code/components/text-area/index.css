@@ -150,8 +150,7 @@
 }
 :where(.dark, [data-theme="dark"]) .ui-tac[data-readonly] .ui-tac__box,
 :where(.dark, [data-theme="dark"]) .ui-tac[data-disabled] .ui-tac__box { @apply [box-shadow:0_0_0_0.5px_rgba(255,_255,_255,_0.12)]; }
-@theme static {
-
+/* Plain @keyframes, not inside @theme: Tailwind drops theme keyframes only referenced via animation-name */
 @keyframes ui-tac-nudge {
   30% { transform: translateX(-3px); }
   65% { transform: translateX(2px); }
@@ -162,11 +161,3 @@
 @keyframes ui-tac-swap {
   from { opacity: 0; transform: scale(0.6); filter: blur(2px); }
 }
-}
-[style*="--aui-tw-height:"] {
-  @apply [height:var(--aui-tw-height)]!;
-}
-[style*="--aui-tw-overflow-y:"] {
-  @apply [overflow-y:var(--aui-tw-overflow-y)]!;
-}
-

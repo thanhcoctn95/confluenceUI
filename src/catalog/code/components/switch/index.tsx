@@ -3,6 +3,9 @@
 
 import { useId, type ComponentPropsWithRef, type ReactNode } from "react";
 
+/** Text or elements count; `false` from `{cond && "…"}` and "" don't leave an empty line. */
+const shows = (v: ReactNode) => v != null && typeof v !== "boolean" && v !== "";
+
 /*
  * Switch – a single self-contained file, clean style.
  * On or off for something that takes effect right away: a real checkbox with role="switch", a label and a quiet
@@ -43,16 +46,16 @@ export function Switch({ label, description, placement = "start", size = "md", c
             role="switch"
             className="ui-swc__input"
             disabled={disabled}
-            aria-describedby={[describedBy, description ? descId : null].filter(Boolean).join(" ") || undefined}
+            aria-describedby={[describedBy, shows(description) ? descId : null].filter(Boolean).join(" ") || undefined}
           />
           <span className="ui-swc__track" aria-hidden="true">
             <span className="ui-swc__thumb" />
           </span>
         </span>
-        {(label != null || description != null) && (
+        {(shows(label) || shows(description)) && (
           <span className="ui-swc__text">
-            {label != null && <span className="ui-swc__label">{label}</span>}
-            {description != null && (
+            {shows(label) && <span className="ui-swc__label">{label}</span>}
+            {shows(description) && (
               <span className="ui-swc__desc" id={descId}>
                 {description}
               </span>

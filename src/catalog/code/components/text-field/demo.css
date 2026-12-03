@@ -1,0 +1,18 @@
+/* Affect UI preview styling, MIT. See /catalog/AFFECTUI-LICENSE.txt. */
+.tf-demo { @apply [display:grid]; @apply [grid-template-columns:minmax(0,_360px)]; @apply [place-content:center]; @apply [width:100%]; }
+.tf-democ {
+  @apply [box-sizing:border-box];
+  @apply [display:grid];
+  @apply [gap:16px];
+  @apply [min-width:0];
+  @apply [margin:0];
+  @apply [padding:20px];
+  @apply [border-radius:10px];
+  @apply [background:#fff];
+  @apply [box-shadow:0_0_0_0.5px_#0000000f,_0_1px_1px_-1px_#0000001a,_0_1px_2px_#0000000d];
+}
+.tf-democ__mono { @apply [letter-spacing:-0.01em]; @apply [font-family:ui-monospace,_"SF_Mono",_Menlo,_monospace]; @apply [font-size:12.5px]; }
+:where(.dark, [data-theme="dark"]) .tf-democ { @apply [background:#141416]; @apply [box-shadow:0_0_0_0.5px_#ffffff1a,_0_1px_2px_#0006]; }
+@media (width <= 560px) {
+  .tf-democ { @apply [padding:16px]; }
+}
