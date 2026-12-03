@@ -147,4 +147,5 @@ Measurements only cover the states the demo reaches. A review of the ported code
 - Read a screen's `?state=` / `?folder=` with `useSearchParams` inside `<Suspense>`; a `useSyncExternalStore` with a no-op subscribe misses Next soft navigation (`router.push`).
 - Upstream's stage toolbar "Data" menu (Sample · Loading · Empty) sits outside `.ui-as`; click it to reach those states upstream.
 - A stray `}` in an upstream CSS string silently drops the next rule there; compare against the live stylesheet, not the string.
+- Before importing a `done` component into a screen, diff it against the screen's own `component.clean-*.js` chunk: some are older than what upstream's screens load (chat-composer, dropdown-menu, kpi-chart). Keep a typed copy in the screen folder that reuses the component's CSS, and report it.
 

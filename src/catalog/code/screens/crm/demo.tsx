@@ -1,29 +1,29 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { ScreenStage, useScreenNavigate } from "../app-shell/demo";
 import { CrmScreen } from "./index";
 
 /*
  * Upstream's preview: the CRM on the 1440 × 900 screen canvas with its sample companies; nothing plays by itself.
  * affectui.com's stage toolbar switches Data (Sample · Loading · Empty); the catalog has no such toolbar, so the same
- * states open with ?state=loading / ?state=empty (and follow history.pushState + popstate without a remount).
+ * states open with ?state=loading / ?state=empty.
  * Sidebar items open the catalog page of the screen they stand for.
+ * The query is read with useSearchParams (inside Suspense, which the statically rendered catalog page needs), so
+ * router.push and history.pushState/replaceState switch the state in place without a remount.
  */
-type DemoState = "data" | "loading" | "empty";
-
-const readState = (): DemoState => {
-  const value = new URLSearchParams(window.location.search).get("state");
-  return value === "loading" || value === "empty" ? value : "data";
-};
-const subscribe = (onChange: () => void) => {
-  window.addEventListener("popstate", onChange);
-  return () => window.removeEventListener("popstate", onChange);
-};
-
 export default function CrmScreenDemo() {
+  return (
+    <Suspense fallback={null}>
+      <CrmPreview />
+    </Suspense>
+  );
+}
+
+function CrmPreview() {
   const navigate = useScreenNavigate();
-  const state = useSyncExternalStore(subscribe, readState, () => "data" as DemoState);
+  const state = useSearchParams().get("state");
   return (
     <ScreenStage>
       <CrmScreen loading={state === "loading"} empty={state === "empty"} onNavigate={navigate} />

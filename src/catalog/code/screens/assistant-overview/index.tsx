@@ -8,12 +8,13 @@ import { Button } from "../../components/button";
 import { ChatsIcon as ShellChatsIcon, EmptyState, Icon, Loading, Skeleton, fileGlyph, type AppShellProps, type HugeIcon } from "../app-shell";
 import { Activity01Icon, Calendar03Icon, Clock01Icon, File01Icon } from "../app-shell/icons";
 import { ChatEdit01Icon } from "./icons";
-import { AssistantStart, sampleChats } from "./start";
+import { sampleChats } from "../agent-chat/chat";
+import { AssistantHomeScreen } from "../assistant-home";
 
 /*
  * AI Chat / Overview – the AI workspace start page with your numbers under the composer: a 40-week activity heatmap
  * (hover, tap or arrow keys show the day), recent chats, credits used this month, the files made for you and this
- * month against the last. It is the Start page (App Shell, composer, tray) with the brand as title and these cards
+ * month against the last. It is the Start page (screens/assistant-home: App Shell, composer, tray) with the brand as title and these cards
  * in place of the suggestion chips. `loading` shows skeletons, `empty` an empty state that focuses the composer.
  */
 
@@ -126,7 +127,7 @@ export function AssistantOverviewScreen({ loading, empty, ...props }: AssistantO
   };
 
   return (
-    <AssistantStart
+    <AssistantHomeScreen
       {...props}
       title={<Brand />}
       below={

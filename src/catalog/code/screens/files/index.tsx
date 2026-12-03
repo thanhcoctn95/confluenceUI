@@ -73,9 +73,18 @@ export type FilesScreenProps = Partial<AppShellProps> & {
   loading?: boolean;
   /** Start with no folders and no templates */
   empty?: boolean;
+  /** Called with a folder's name when its card is clicked (any folder, created ones too); default `onNavigate(name)` */
+  onOpenFolder?: (name: string) => void;
 };
 
-export function FilesScreen({ folders = sampleFolders, templates = sampleTemplates, loading, empty, ...shell }: FilesScreenProps) {
+export function FilesScreen({
+  folders = sampleFolders,
+  templates = sampleTemplates,
+  loading,
+  empty,
+  onOpenFolder,
+  ...shell
+}: FilesScreenProps) {
   const me = shell.user?.name ?? "Alex Morgan";
   const isEmpty = !!empty && !loading;
 
@@ -172,7 +181,7 @@ export function FilesScreen({ folders = sampleFolders, templates = sampleTemplat
                 type="button"
                 className="ui-as-folder-card ui-as-rise"
                 style={{ "--i": i } as CSSProperties}
-                onClick={() => shell.onNavigate?.(folder.name)}
+                onClick={() => (onOpenFolder ? onOpenFolder(folder.name) : shell.onNavigate?.(folder.name))}
               >
                 <FolderMark className="ui-as-folder-card__mark" />
                 <span className="ui-as-folder-card__text">

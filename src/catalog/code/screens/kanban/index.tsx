@@ -357,8 +357,14 @@ export function KanbanScreen({ columns = sampleColumns, cards: initialCards = sa
     (column) => !hidden.includes(column.id) && (scope === "all" || (scope === "done" ? column.tone === "done" : column.tone !== "done")),
   );
 
-  const move = (column: string, before: string | null) => {
+  const move = (column: string, drop: string | null) => {
     if (!dragging) return;
+    /* Dropped on (the upper half of) the dragged card itself: it stays put, i.e. goes before the card after it */
+    let before = drop;
+    if (before === dragging) {
+      const list = inColumn(column);
+      before = list[list.findIndex((c) => c.id === dragging) + 1]?.id ?? null;
+    }
     setCards((list) => {
       const card = list.find((c) => c.id === dragging);
       if (!card) return list;
@@ -447,7 +453,9 @@ export function KanbanScreen({ columns = sampleColumns, cards: initialCards = sa
 
   const tools = () => {
     if (openCard) {
-      const order = columns.flatMap((column) => inColumn(column.id));
+      /* Step through the cards on the board (shown columns); an issue moved out of them counts among all columns */
+      const visible = shown.flatMap((column) => inColumn(column.id));
+      const order = visible.some((card) => card.id === openCard.id) ? visible : columns.flatMap((column) => inColumn(column.id));
       const at = order.findIndex((card) => card.id === openCard.id);
       return (
         <span className="ui-kbn__tools">

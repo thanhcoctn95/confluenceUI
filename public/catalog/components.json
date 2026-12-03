@@ -2334,7 +2334,7 @@
       "/catalog/code/screens/assistant-home/index.tsx",
       "/catalog/code/screens/assistant-home/index.css",
       "/catalog/code/screens/assistant-home/demo.tsx",
-      "/catalog/code/screens/assistant-home/composer.tsx",
+      "/catalog/code/screens/assistant-home/start-composer.tsx",
       "/catalog/code/screens/assistant-home/tray.tsx",
       "/catalog/code/screens/assistant-home/logos.tsx",
       "/catalog/code/screens/assistant-home/icons.ts"
@@ -2352,8 +2352,6 @@
       "/catalog/code/screens/assistant-overview/index.tsx",
       "/catalog/code/screens/assistant-overview/index.css",
       "/catalog/code/screens/assistant-overview/demo.tsx",
-      "/catalog/code/screens/assistant-overview/composer.tsx",
-      "/catalog/code/screens/assistant-overview/start.tsx",
       "/catalog/code/screens/assistant-overview/icons.ts"
     ]
   },
@@ -2899,7 +2897,9 @@
     "sourceFiles": [
       "/catalog/code/screens/evals/index.tsx",
       "/catalog/code/screens/evals/index.css",
-      "/catalog/code/screens/evals/demo.tsx"
+      "/catalog/code/screens/evals/demo.tsx",
+      "/catalog/code/screens/evals/icons.ts",
+      "/catalog/code/screens/evals/kpi-chart.tsx"
     ]
   },
   {

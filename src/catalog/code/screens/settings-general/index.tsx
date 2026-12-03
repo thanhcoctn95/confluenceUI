@@ -3,7 +3,7 @@
 
 import "./index.css";
 
-import { useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Button } from "../../components/button";
 import { TextArea } from "../../components/text-area";
 import { TextField } from "../../components/text-field";
@@ -52,14 +52,16 @@ const URL_PREFIX = "app.workspace.ai/";
 const CONTEXT_MAX = 2000;
 const ICON_MAX_BYTES = 512 * 1024;
 
-const slugify = (text: string) =>
+/* While typing: lower-case and turn anything outside a–z, 0–9 into "-" without trimming, so "acme corp" can be
+   typed; slugify (on blur) also trims the ends. */
+const slugDraft = (text: string) =>
   text
     .toLowerCase()
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
     .slice(0, 40);
+const slugify = (text: string) => slugDraft(text).replace(/^-+|-+$/g, "");
 const initial = (name: string) => Array.from(name.trim())[0]?.toUpperCase() ?? "";
 
 const CONTEXT_HINT =
@@ -83,6 +85,19 @@ export function SettingsGeneralScreen({
   const [confirmText, setConfirmText] = useState("");
   const deleteRef = useRef<HTMLButtonElement>(null);
   const uploadRef = useRef<HTMLButtonElement>(null);
+  /* The object URL made for the uploaded icon: revoked when it's replaced or removed, and on unmount */
+  const iconUrlRef = useRef<string | null>(null);
+  const setIconUrl = (url: string | null) => {
+    if (iconUrlRef.current) URL.revokeObjectURL(iconUrlRef.current);
+    iconUrlRef.current = url;
+  };
+  useEffect(
+    () => () => {
+      if (iconUrlRef.current) URL.revokeObjectURL(iconUrlRef.current);
+      iconUrlRef.current = null;
+    },
+    [],
+  );
 
   const closeConfirm = () => {
     setConfirming(false);
@@ -111,11 +126,14 @@ export function SettingsGeneralScreen({
       showToast("Pick an image under 512 KB");
       return;
     }
-    const next = { ...draft, icon: URL.createObjectURL(file) };
+    const url = URL.createObjectURL(file);
+    setIconUrl(url);
+    const next = { ...draft, icon: url };
     setDraft(next);
     save(next, "Icon updated");
   };
   const removeIcon = () => {
+    setIconUrl(null);
     const next = { ...draft, icon: undefined };
     setDraft(next);
     save(next, "Icon removed");
@@ -210,10 +228,10 @@ export function SettingsGeneralScreen({
                 value={draft.slug}
                 aria-label="Workspace URL"
                 spellCheck={false}
-                onChange={(e) => set("slug", slugify(e.target.value) || "")}
+                onChange={(e) => set("slug", slugDraft(e.target.value))}
                 onBlur={() => {
                   /* An emptied address falls back to the name's slug (upstream saved it but left the field empty) */
-                  const next = { ...draft, slug: draft.slug || slugify(draft.name) || "workspace" };
+                  const next = { ...draft, slug: slugify(draft.slug) || slugify(draft.name) || "workspace" };
                   if (next.slug !== draft.slug) setDraft(next);
                   save(next, "Address updated");
                 }}

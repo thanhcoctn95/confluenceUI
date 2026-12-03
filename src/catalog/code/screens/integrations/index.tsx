@@ -57,13 +57,23 @@ export type IntegrationsScreenProps = Omit<AppShellProps, "children"> & {
   empty?: boolean;
 };
 
+const appsOf = (sections: IntegrationSection[]) => sections.flatMap((section) => [...section.items, ...section.more]);
+
 export function IntegrationsScreen({ sections = sampleSections, loading, empty, ...shell }: IntegrationsScreenProps) {
   const all = empty ? NO_SECTIONS : sections;
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
-  const [connected, setConnected] = useState(
-    () => new Set(all.flatMap((section) => [...section.items, ...section.more]).filter((app) => app.connected).map((app) => app.id)),
-  );
+  const [connected, setConnected] = useState(() => new Set(appsOf(all).filter((app) => app.connected).map((app) => app.id)));
+  /* When the app list changes (e.g. `empty` turns off), apps new to the list start from their own `connected` flag;
+     apps already listed keep what was toggled */
+  const [listed, setListed] = useState(all);
+  if (listed !== all) {
+    const known = new Set(appsOf(listed).map((app) => app.id));
+    setListed(all);
+    setConnected(
+      (prev) => new Set(appsOf(all).filter((app) => (known.has(app.id) ? prev.has(app.id) : app.connected)).map((app) => app.id)),
+    );
+  }
   const [busy, setBusy] = useState(() => new Set<string>());
   const [expanded, setExpanded] = useState(() => new Set<string>());
   const [requestOpen, setRequestOpen] = useState(false);

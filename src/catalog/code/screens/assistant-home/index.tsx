@@ -3,9 +3,7 @@
 
 import "./index.css";
 
-import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { createPortal } from "react-dom";
-import { ChatComposer } from "../../components/chat-composer";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import {
   AppShell,
   Icon,
@@ -18,7 +16,7 @@ import {
   type HugeIcon,
 } from "../app-shell";
 import { File01Icon, Image01Icon } from "../app-shell/icons";
-import { useComposerFoot } from "./composer";
+import { StartComposer } from "./start-composer";
 import { ChartColumnIcon, Database01Icon, DeepResearchIcon, PresentationBarChart01Icon } from "./icons";
 import { ChatMessages, sampleChats, useChat, type ChatReply } from "../agent-chat/chat";
 import { ComposerTray } from "./tray";
@@ -139,21 +137,18 @@ export function AssistantHomeScreen({ title, below, loading, ...shellProps }: As
   const composerRef = useRef<HTMLDivElement | null>(null);
   const startRect = useRef<DOMRect | null>(null);
   const threadRef = useRef<HTMLDivElement>(null);
-  const { hostRef, foot } = useComposerFoot(phase === "chat" ? "off" : "custom");
-  const setComposer = useCallback(
-    (el: HTMLDivElement | null) => {
-      composerRef.current = el;
-      hostRef(el);
-    },
-    [hostRef],
-  );
 
+  /* Set on the first send from the start page: a second send (double-click on a chip, Enter twice) during the 180 ms
+     "leaving" fade is dropped instead of queueing a second message */
+  const leaving = useRef(false);
   const send = (text: string) => {
-    if (loading) return;
+    if (loading || phase === "leaving" || leaving.current) return;
     if (phase !== "start") return chat.send(text);
+    leaving.current = true;
     startRect.current = composerRef.current?.getBoundingClientRect() ?? null;
     setPhase("leaving");
     window.setTimeout(() => {
+      leaving.current = false;
       setPhase("chat");
       chat.send(text);
     }, 180);
@@ -194,12 +189,12 @@ export function AssistantHomeScreen({ title, below, loading, ...shellProps }: As
         {phase !== "chat" && title !== false && (
           <h1 className="ui-as-start__title">{title ?? `${greeting()} What's next on your list?`}</h1>
         )}
-        <div ref={setComposer} className="ui-as-start__composer">
-          <ChatComposer
+        <div ref={composerRef} className="ui-as-start__composer">
+          <StartComposer
             onSend={(text) => !chat.busy && send(text)}
             placeholder={phase === "chat" ? "Reply…" : "Help me brainstorm ideas for…"}
+            {...(phase === "chat" ? { tray: false } : { foot: <ComposerTray loading={loading} /> })}
           />
-          {foot && createPortal(<ComposerTray loading={loading} />, foot)}
         </div>
         {phase !== "chat" && below && <div className="ui-as-start__below">{below}</div>}
         {phase !== "chat" && !below && loading && (
