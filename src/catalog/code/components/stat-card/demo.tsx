@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { StatCard } from "./index";
-import { TrendChart } from "./trend-chart";
+import { TrendChart } from "../trend-chart";
 import "./demo.css";
 
 // Upstream's preview: a "Usage" row of four cards (spend, tokens, latency, error rate) with a 7D / 30D switch.

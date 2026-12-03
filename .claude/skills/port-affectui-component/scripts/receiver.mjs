@@ -39,9 +39,11 @@ createServer((req, res) => {
     res.setHeader("Content-Type", "text/javascript; charset=utf-8");
     return res.end(readFileSync(path, "utf8"));
   }
-  let body = "";
-  req.on("data", (chunk) => (body += chunk));
+  // Collect bytes, decode once: joining chunks as strings garbles a multi-byte character split across two chunks.
+  const chunks = [];
+  req.on("data", (chunk) => chunks.push(chunk));
   req.on("end", () => {
+    const body = Buffer.concat(chunks).toString("utf8");
     const name = (url.searchParams.get("name") ?? "out").replace(/[^a-z0-9-]/gi, "");
     writeFileSync(`${dir}/${name}.json`, body, { mode: 0o600 });
     console.log(`saved ${dir}/${name}.json (${body.length} bytes)`);

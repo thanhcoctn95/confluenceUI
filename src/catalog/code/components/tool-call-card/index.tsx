@@ -329,7 +329,7 @@ function CodeSection({ label, value, cap }: { label: string; value: unknown; cap
         data-capped={(capped && !full) || undefined}
         data-scroll={(capped && full && height > OPEN_MAX) || undefined}
         // Open, a very long block stops at a few screens and scrolls inside – no 200,000px card
-        style={tailwindStyle(capped ? { maxHeight: full ? Math.min(height, OPEN_MAX) : cap } : undefined)}
+        style={capped ? { maxHeight: full ? Math.min(height, OPEN_MAX) : cap } : undefined}
       >
         <code>{json ? highlight(text) : text}</code>
       </pre>
@@ -432,7 +432,9 @@ function useStopwatch(running: boolean, startedAt: number | undefined, accumulat
 
 /** 0.4s, 12.3s, 2m 05s, 3h 12m, 2d 4h – the live timer always shows tenths below a minute */
 function formatMs(ms: number, live: boolean) {
-  if (!live && ms < 1000) return `${Math.max(1, Math.round(ms))}ms`;
+  // Rounded once before choosing the unit (upstream printed 999.6 as "1000ms"); never negative
+  ms = Math.max(0, live ? ms : Math.round(ms));
+  if (!live && ms < 1000) return `${Math.max(1, ms)}ms`;
   if (ms < 60_000) return `${(Math.floor(ms / 100) / 10).toFixed(1)}s`;
   const s = Math.floor(ms / 1000);
   if (s < 3600) return `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s`;
@@ -498,27 +500,18 @@ async function copyText(text: string) {
     return true;
   } catch {
     // Older browsers and non-secure contexts
+    // execCommand can throw too – then report failure instead of rejecting (no "Copied" without a copy)
     const area = document.createElement("textarea");
     area.value = text;
-    area.className = "fixed opacity-0";
+    area.style.cssText = "position:fixed;opacity:0";
     document.body.appendChild(area);
-    area.select();
-    const ok = document.execCommand("copy");
-    area.remove();
-    return ok;
-  }
-}
-
-// Only runtime values are set inline; Tailwind owns the declarations.
-function tailwindStyle(style: import("react").CSSProperties | undefined): import("react").CSSProperties | undefined {
-  if (!style) return style;
-  const bindings: Record<string, string | number> = {};
-  for (const [key, value] of Object.entries(style)) {
-    if (value == null) continue;
-    switch (key) {
-      case "maxHeight": bindings["--aui-tw-max-height"] = typeof value === "number" ? `${value}px` : value; break;
-      default: bindings[key] = value;
+    try {
+      area.select();
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      area.remove();
     }
   }
-  return bindings as import("react").CSSProperties;
 }

@@ -1,0 +1,50 @@
+/* Affect UI demo styling, MIT. The stage around Tooltip. See /catalog/AFFECTUI-LICENSE.txt. */
+.tip-demo { @apply [--tip-demo-focus:#0060e2b3]; @apply [display:grid]; @apply [grid-template-columns:minmax(0,_400px)]; @apply [place-content:center]; @apply [width:100%]; }
+:where(.dark, [data-theme="dark"]) .tip-demo { @apply [--tip-demo-focus:#4d8dffcc]; }
+.tip-demo__card {
+  @apply [box-sizing:border-box];
+  @apply [-webkit-font-smoothing:antialiased];
+  @apply [display:grid];
+  @apply [grid-template-columns:minmax(0,_1fr)];
+  @apply [min-width:0];
+  @apply [border-radius:10px];
+  @apply [background:#fff];
+  @apply [font-family:Inter,_ui-sans-serif,_system-ui,_sans-serif];
+  @apply [box-shadow:0_0_0_0.5px_#0000000f,_0_1px_1px_-1px_#0000001a,_0_1px_2px_#0000000d];
+}
+.tip-demo__head { @apply [display:flex]; @apply [align-items:center]; @apply [gap:12px]; @apply [height:52px]; @apply [padding:0_12px_0_16px]; @apply [box-shadow:inset_0_-0.5px_#0000000f]; }
+.tip-demo__title {
+  @apply [flex:auto];
+  @apply [min-width:0];
+  @apply [margin:0];
+  @apply [padding:0];
+  @apply [border:0];
+  @apply [border-radius:4px];
+  @apply [background:0_0];
+  @apply [font:inherit];
+  @apply [font-size:13px];
+  @apply [font-weight:500];
+  @apply [line-height:20px];
+  @apply [color:#000];
+  @apply [text-align:start];
+  @apply [white-space:nowrap];
+  @apply [text-overflow:ellipsis];
+  @apply [overflow:hidden];
+  @apply [cursor:pointer];
+}
+.tip-demo__title:focus-visible { @apply [outline:2px_solid_var(--tip-demo-focus)]; @apply [outline-offset:2px]; }
+.tip-demo__tools { @apply [display:flex]; @apply [flex:none]; @apply [align-items:center]; @apply [gap:6px]; }
+.tip-demo__reply { @apply [padding:14px_16px_10px]; }
+.tip-demo__text { @apply [margin:0]; @apply [font-size:13px]; @apply [line-height:20px]; @apply [color:#000000e0]; }
+.tip-demo__actions { @apply [display:flex]; @apply [gap:2px]; @apply [margin:8px_0_0_-4px]; }
+:where(.dark, [data-theme="dark"]) .tip-demo__card { @apply [background:#141416]; @apply [box-shadow:0_0_0_0.5px_#ffffff1a,_0_1px_2px_#0006]; }
+:where(.dark, [data-theme="dark"]) .tip-demo__head { @apply [box-shadow:inset_0_-0.5px_#ffffff14]; }
+:where(.dark, [data-theme="dark"]) .tip-demo__title { @apply [color:#fff]; }
+:where(.dark, [data-theme="dark"]) .tip-demo__text { @apply [color:#ffffffe6]; }
+
+/* The preview stage */
+.stage:has(.tip-demo) { height: 480px; padding: 40px 24px; }
+@media (width <= 560px) {
+  .stage:has(.tip-demo) { height: auto; min-height: 480px; padding: 120px 12px 24px; }
+}
+.card__preview .tip-demo { zoom: 0.62; grid-template-columns: 400px; }

@@ -58,7 +58,8 @@
     "sourceFiles": [
       "/catalog/code/components/thinking-loader/index.tsx",
       "/catalog/code/components/thinking-loader/index.css",
-      "/catalog/code/components/thinking-loader/demo.tsx"
+      "/catalog/code/components/thinking-loader/demo.tsx",
+      "/catalog/code/components/thinking-loader/demo.css"
     ]
   },
   {
@@ -470,7 +471,8 @@
     "sourceFiles": [
       "/catalog/code/components/toaster/index.tsx",
       "/catalog/code/components/toaster/index.css",
-      "/catalog/code/components/toaster/demo.tsx"
+      "/catalog/code/components/toaster/demo.tsx",
+      "/catalog/code/components/toaster/demo.css"
     ]
   },
   {
@@ -1612,9 +1614,7 @@
       "/catalog/code/components/stat-card/index.tsx",
       "/catalog/code/components/stat-card/index.css",
       "/catalog/code/components/stat-card/demo.tsx",
-      "/catalog/code/components/stat-card/demo.css",
-      "/catalog/code/components/stat-card/trend-chart.tsx",
-      "/catalog/code/components/stat-card/trend-chart.css"
+      "/catalog/code/components/stat-card/demo.css"
     ]
   },
   {
@@ -1677,7 +1677,8 @@
     "sourceFiles": [
       "/catalog/code/components/tool-access-map/index.tsx",
       "/catalog/code/components/tool-access-map/index.css",
-      "/catalog/code/components/tool-access-map/demo.tsx"
+      "/catalog/code/components/tool-access-map/demo.tsx",
+      "/catalog/code/components/tool-access-map/demo.css"
     ]
   },
   {
@@ -1692,7 +1693,8 @@
     "sourceFiles": [
       "/catalog/code/components/tool-activity/index.tsx",
       "/catalog/code/components/tool-activity/index.css",
-      "/catalog/code/components/tool-activity/demo.tsx"
+      "/catalog/code/components/tool-activity/demo.tsx",
+      "/catalog/code/components/tool-activity/demo.css"
     ]
   },
   {
@@ -1707,7 +1709,8 @@
     "sourceFiles": [
       "/catalog/code/components/tool-call-card/index.tsx",
       "/catalog/code/components/tool-call-card/index.css",
-      "/catalog/code/components/tool-call-card/demo.tsx"
+      "/catalog/code/components/tool-call-card/demo.tsx",
+      "/catalog/code/components/tool-call-card/demo.css"
     ]
   },
   {
@@ -1737,7 +1740,8 @@
     "sourceFiles": [
       "/catalog/code/components/tooltip/index.tsx",
       "/catalog/code/components/tooltip/index.css",
-      "/catalog/code/components/tooltip/demo.tsx"
+      "/catalog/code/components/tooltip/demo.tsx",
+      "/catalog/code/components/tooltip/demo.css"
     ]
   },
   {
@@ -1767,7 +1771,8 @@
     "sourceFiles": [
       "/catalog/code/components/trend-chart/index.tsx",
       "/catalog/code/components/trend-chart/index.css",
-      "/catalog/code/components/trend-chart/demo.tsx"
+      "/catalog/code/components/trend-chart/demo.tsx",
+      "/catalog/code/components/trend-chart/demo.css"
     ]
   },
   {

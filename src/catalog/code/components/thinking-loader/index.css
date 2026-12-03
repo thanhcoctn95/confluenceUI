@@ -45,6 +45,7 @@
   @apply [background:none];
   @apply [box-shadow:none];
 }
+/* Spinner and check share one square and swap with a little scale */
 .ui-tlc__icon {
   @apply [position:relative];
   @apply [flex:none];
@@ -59,6 +60,7 @@
   @apply [overflow:visible];
   @apply [transition:opacity_240ms_ease,_transform_420ms_var(--ui-tlc-ease)];
 }
+/* Thin rays in the accent blue – they fade one after another, so the spinner turns without rotating */
 .ui-tlc__spinner line {
   @apply [stroke:var(--ui-tlc-accent)];
   @apply [stroke-width:1.1];
@@ -90,6 +92,8 @@
 .ui-tlc[data-done] .ui-tlc__check path {
   @apply [animation:ui-tlc-draw_360ms_var(--ui-tlc-ease)_120ms_forwards];
 }
+/* The text box glides to the width of the incoming label; labels roll through it */
+/* min-width 0: in a narrow container the box gives way and the label ends in "…" */
 .ui-tlc__text {
   @apply [position:relative];
   @apply [display:block];
@@ -105,6 +109,18 @@
   @apply [line-height:var(--ui-tlc-lh)];
   @apply [white-space:nowrap];
 }
+/* Finished from the start: the label sits in the flow and CSS cuts it with "…" – no measuring */
+.ui-tlc[data-still] .ui-tlc__text {
+  @apply [width:auto];
+  @apply [transition:none];
+}
+.ui-tlc[data-still] .ui-tlc__label {
+  @apply [position:static];
+  @apply [display:block];
+  @apply [max-width:100%];
+  @apply [overflow:hidden];
+  @apply [text-overflow:ellipsis];
+}
 .ui-tlc[data-cut] .ui-tlc__label {
   @apply [max-width:100%];
   @apply [overflow:hidden];
@@ -119,6 +135,7 @@
 .ui-tlc__label--out {
   @apply [animation:ui-tlc-out_320ms_var(--ui-tlc-ease)_both];
 }
+/* A darker band sweeping through the gray label while it works */
 .ui-tlc__shine::after {
   @apply [content:attr(data-text)];
   @apply [content:attr(data-text)_/_""];
@@ -132,28 +149,6 @@
   @apply [animation:ui-tlc-sweep_1.6s_linear_infinite];
   @apply [pointer-events:none];
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .ui-tlc *,
-  .ui-tlc *::after {
-    @apply [animation-duration:1ms]!;
-    @apply [animation-delay:0ms]!;
-    @apply [animation-iteration-count:1]!;
-    @apply [transition-duration:1ms]!;
-  }
-  .ui-tlc__spinner line { @apply [opacity:0.6]; }
-  .ui-tlc__shine::after { @apply [display:none]; }
-  .ui-tlc__check path { @apply [stroke-dashoffset:0]; }
-}
-:where(.dark, [data-theme="dark"]) .ui-tlc {
-  @apply [--ui-tlc-ink:var(--aui-ink,_rgba(255,_255,_255,_0.9))];
-  @apply [--ui-tlc-text:var(--aui-muted,_rgba(255,_255,_255,_0.62))];
-  @apply [--ui-tlc-accent:var(--aui-blue,_#4fb0fe)];
-  @apply [--ui-tlc-bg:var(--aui-surface,_#1c1c1e)];
-  @apply [--ui-tlc-shadow:var(--aui-shadow-card,_0_0_0_0.5px_rgba(255,_255,_255,_0.1),_0_1px_2px_rgba(0,_0,_0,_0.4))];
-  @apply [--ui-tlc-shine:#ffffff];
-}
-@theme static {
 
 @keyframes ui-tlc-ray {
   0% { opacity: 1; }
@@ -174,14 +169,25 @@
   from { background-position: 100% 0; }
   to { background-position: 0% 0; }
 }
-}
-[style*="--aui-tw-animation-delay:"] {
-  @apply [animation-delay:var(--aui-tw-animation-delay)]!;
-}
-[style*="--aui-tw-transition:"] {
-  @apply [transition:var(--aui-tw-transition)]!;
-}
-[style*="--aui-tw-width:"] {
-  @apply [width:var(--aui-tw-width)]!;
-}
 
+@media (prefers-reduced-motion: reduce) {
+  .ui-tlc *,
+  .ui-tlc *::after {
+    @apply [animation-duration:1ms]!;
+    @apply [animation-delay:0ms]!;
+    @apply [animation-iteration-count:1]!;
+    @apply [transition-duration:1ms]!;
+  }
+  .ui-tlc__spinner line { @apply [opacity:0.6]; }
+  .ui-tlc__shine::after { @apply [display:none]; }
+  .ui-tlc__check path { @apply [stroke-dashoffset:0]; }
+}
+/* Dark mode: follows a .dark class or data-theme="dark" on any ancestor, e.g. <html> */
+:where(.dark, [data-theme="dark"]) .ui-tlc {
+  @apply [--ui-tlc-ink:var(--aui-ink,_rgba(255,_255,_255,_0.9))];
+  @apply [--ui-tlc-text:var(--aui-muted,_rgba(255,_255,_255,_0.62))];
+  @apply [--ui-tlc-accent:var(--aui-blue,_#4fb0fe)];
+  @apply [--ui-tlc-bg:var(--aui-surface,_#1c1c1e)];
+  @apply [--ui-tlc-shadow:var(--aui-shadow-card,_0_0_0_0.5px_rgba(255,_255,_255,_0.1),_0_1px_2px_rgba(0,_0,_0,_0.4))];
+  @apply [--ui-tlc-shine:#ffffff];
+}

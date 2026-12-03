@@ -1,7 +1,7 @@
 /* Adapted from Affect UI (components/thinking-loader-clean.tsx), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 /*
  * Thinking Loader (clean style) – a small "the model is working" chip, in a single self-contained file.
@@ -61,10 +61,12 @@ export function ThinkingLoader({
   const [seconds, setSeconds] = useState<number | null>(null);
 
   // Read the clock in the same render that turns done on – and restart it when work starts again
+  // eslint-disable-next-line react-hooks/purity -- upstream reads the clock in the render that turns done on
   const elapsed = seconds ?? Math.max(1, Math.round((Date.now() - started) / 1000));
   if (done && seconds === null) setSeconds(elapsed);
   if (!done && seconds !== null) {
     setSeconds(null);
+    // eslint-disable-next-line react-hooks/purity -- restart the clock in the same render that leaves done
     setStarted(Date.now());
     setStep(0);
   }
@@ -95,9 +97,12 @@ export function ThinkingLoader({
   const box = useRef<HTMLSpanElement>(null);
   const current = useRef<HTMLSpanElement>(null);
   const measured = useRef(false);
+  // Finished from its first render (a "Thought for 12s" line in a chat's history): it never glides, so CSS sizes it and
+  // nothing is measured or observed – hundreds of them in a long thread cost no layout. Any change of label leaves this.
+  const [doneAtMount] = useState(done);
+  const still = doneAtMount && done && shown.key === 0;
   // Width of the label, capped by the room next to the spinner – a label that doesn't fit ends in "…"
-  const fit = useRef(() => {});
-  fit.current = () => {
+  const fit = useCallback(() => {
     const r = root.current;
     const b = box.current;
     const c = current.current;
@@ -107,38 +112,38 @@ export function ThinkingLoader({
     const parent = r.parentElement;
     // Measured with the box at the label's full width – a parent that wraps around the pill grows with it, so only a
     // container that's really too narrow cuts the label. Without a transition, so the pill still glides from where it was.
-    const was = { width: b.style.getPropertyValue("--aui-tw-width"), transition: b.style.getPropertyValue("--aui-tw-transition") };
-    b.style.setProperty("--aui-tw-transition", "none");
-    b.style.setProperty("--aui-tw-width", `${full}px`);
+    const was = { width: b.style.width, transition: b.style.transition };
+    b.style.transition = "none";
+    b.style.width = `${full}px`;
     const pad = parent ? getComputedStyle(parent) : null;
     const inner = parent && pad ? parent.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight) : 0;
     const room = parent ? Math.floor(inner - (r.offsetWidth - b.offsetWidth)) : full;
-    b.style.setProperty("--aui-tw-width", was.width);
+    b.style.width = was.width;
     b.getBoundingClientRect();
-    b.style.setProperty("--aui-tw-transition", was.transition);
+    b.style.transition = was.transition;
     const cut = room > 0 && full > room;
     r.toggleAttribute("data-cut", cut);
-    b.style.setProperty("--aui-tw-width", `${cut ? room : full}px`);
-  };
+    b.style.width = `${cut ? room : full}px`;
+  }, []);
   useLayoutEffect(() => {
     const b = box.current;
-    if (!b) return;
-    if (!measured.current) b.style.setProperty("--aui-tw-transition", "none");
-    fit.current();
+    if (!b || still) return;
+    if (!measured.current) b.style.transition = "none";
+    fit();
     if (!measured.current) {
       b.getBoundingClientRect();
-      b.style.setProperty("--aui-tw-transition", "");
+      b.style.transition = "";
       measured.current = true;
     }
-  }, [shown.key]);
+  }, [shown.key, still, fit]);
   // A container that narrows or widens gets the label fitted again
   useEffect(() => {
     const parent = root.current?.parentElement;
-    if (!parent || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => fit.current());
+    if (still || !parent || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => fit());
     ro.observe(parent);
     return () => ro.disconnect();
-  }, []);
+  }, [still, fit]);
 
   return (
     <span
@@ -147,6 +152,7 @@ export function ThinkingLoader({
       data-size={size}
       data-variant={variant}
       data-done={done || undefined}
+      data-still={still || undefined}
       role="status"
       aria-live="polite"
     >
@@ -161,7 +167,7 @@ export function ThinkingLoader({
               x2="8"
               y2="4.75"
               transform={`rotate(${i * 45} 8 8)`}
-              style={tailwindStyle({ animationDelay: `${(i - 8) * 100}ms` })}
+              style={{ animationDelay: `${(i - 8) * 100}ms` }}
             />
           ))}
         </svg>
@@ -195,18 +201,4 @@ export function ThinkingLoader({
       </span>
     </span>
   );
-}
-
-// Only runtime values are set inline; Tailwind owns the declarations.
-function tailwindStyle(style: import("react").CSSProperties | undefined): import("react").CSSProperties | undefined {
-  if (!style) return style;
-  const bindings: Record<string, string | number> = {};
-  for (const [key, value] of Object.entries(style)) {
-    if (value == null) continue;
-    switch (key) {
-      case "animationDelay": bindings["--aui-tw-animation-delay"] = value; break;
-      default: bindings[key] = value;
-    }
-  }
-  return bindings as import("react").CSSProperties;
 }
