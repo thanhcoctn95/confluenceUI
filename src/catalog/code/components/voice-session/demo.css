@@ -1,0 +1,34 @@
+/* Affect UI preview styling (voice-session demo), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
+.vsn-demo {
+  grid-template-columns: minmax(0, 480px);
+  justify-content: center;
+  width: 100%;
+  display: grid;
+}
+.card__preview:has(.vsn-demo) {
+  container-type: inline-size;
+}
+.card__preview .vsn-demo {
+  zoom: 0.62;
+  grid-template-columns: 480px;
+  align-content: start;
+  padding-top: 52px;
+  position: absolute;
+  inset: 0;
+  -webkit-mask: linear-gradient(#000 84%, #0000 99%);
+  mask: linear-gradient(#000 84%, #0000 99%);
+}
+@container (width<=300px) {
+  .card__preview .vsn-demo {
+    zoom: 0.52;
+  }
+}
+@container (width<=240px) {
+  .card__preview .vsn-demo {
+    zoom: 0.44;
+  }
+}
+.stage:has(.vsn-demo) {
+  height: auto;
+  min-height: 640px;
+}

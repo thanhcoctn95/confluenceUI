@@ -31,6 +31,7 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - Ids from `Date.now()` / `useId` in added items differ between runs; the diff can't avoid them — explain them.
 
 - Synthetic `pointerdown` makes `setPointerCapture` throw (no active pointer), silently aborting drag handlers partway. Stub `Element.prototype.setPointerCapture = () => {}` (and `releasePointerCapture`) before checking mid-drag state.
+- Tailwind's preflight also gives `<code>`/`<kbd>`/`<pre>` a monospace font stack; when upstream lets them inherit, add `code { font: inherit }` (scoped to the block).
 - Upstream CSS may rely on browser default button padding (1px 6px) that Tailwind's preflight zeroes locally; restore it with a zero-specificity `:where(...)` rule when boxes are off by exactly that.
 - The React lint's `react-hooks/purity` rule rejects `Date.now()` even inside event handlers defined in the component body; use a counter ref for ids.
 - Upstream code sometimes breaks this repo's React lint rules (refs written during render, setState in effects). Fix with layout effects / state maps, then re-run the behavior checks after the change.
@@ -41,7 +42,7 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - Components sized by ResizeObserver render nothing in a tab that stopped rendering (a reused Paseo tab can). Check `await new Promise(r => requestAnimationFrame(r))` resolves before measuring; otherwise open a new tab.
 
 ## Things that look like bugs but are environment
-- **Paseo `browser_new_tab` with a URL can time out**: open a tab without a URL, then `browser_navigate` it.
+- **Paseo `browser_new_tab` with a URL can time out**: open a tab without a URL, then `browser_navigate` it. Under heavy parallel load it can time out for minutes; wait ~2–3 minutes and retry.
 - **The local catalog's theme is the visitor's choice** (`body.light`/`body.dark`, remembered across loads). measure.js now forces `.dark` on `<html>` for the dark pass; any ad-hoc probe must do the same, or "dark" is silently light.
 - **Fonts differ**: the local `/catalog/inter.woff2` isn't the file affectui.com serves, so text above ~14px measures 1–1.5px narrower locally. Confirm with a direct text measurement, then call it noise.
 - **Freezing a number roll mid-way**: replace `performance.now` and `requestAnimationFrame` with a hand-driven clock (same shim on both pages), hold the demo's loading timer, then advance in steps.
@@ -49,6 +50,7 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - **Mount-time animations upstream**: affectui.com refuses iframes (`X-Frame-Options: DENY`), so to catch something that plays right after mount, run the evaluate immediately after navigate and poll every ~5 ms.
 - **Driving an endless demo deterministically**: clear all intervals/timeouts, then set the demo's own `useState` hooks through the React fiber on the demo wrapper (Run Window: hook 0 = now, hook 1 = window). Or wait with a MutationObserver for a known tick, then clear timers once short crossfade timeouts (~360 ms) have finished.
 - A demo that stops on `onPointerDownCapture`/`onKeyDownCapture` can be stopped with a synthetic `keydown` on the demo card itself, without changing any control's state.
+- With a fake clock (timers, rAF, `performance.now`, `Date.now` all hand-driven), align frame timing and wall clock at a chosen point on both pages, or canvas bars and call timers drift. Compare canvas draw calls (patch the 2D context), not pixels.
 - When patching `setTimeout` to hold a demo's timers, keep a reference to the real one for the harness's own `sleep()`, or the run never finishes.
 - **Freezing a timer-driven demo at an exact state**: find its React component from the demo wrapper, run the effect cleanup that clears the timer, then set the state directly — identically on both pages.
 - **Background Paseo tabs never paint**: screenshots of them are blank, and focus doesn't take. Do the screenshot comparison in a tab brought to the front only at the end, or say it wasn't done.
@@ -56,6 +58,7 @@ Read this when a measurement or behavior check gives a surprising result — mos
 - **Background tabs throttle timers to ~1 tick/s** and a non-painting tab freezes `document.timeline` (CSS animations/transitions stay at their start). For timer-driven demos, hold the demo's timers (patch `setTimeout`) and release them one at a time until the wanted state shows — same on both sides; a navigation in an old tab can take 55 s+ to mount, so prefer new tabs.
 - **Timers and rAF in background tabs** run ~1/s, later ~1/min, and rAF not at all. Running the page's timers and rAF from a `MessageChannel` loop (same shim on both pages) keeps runs short and comparable.
 - **The local "Support the project" modal** (FundingPrompt) can open in your tab and make the page inert, so `.focus()` silently fails. Close it first.
+- **Silent reloads**: a page reloaded by another agent's edit drops a running script with no error. Check `performance.getEntriesByType("navigation")[0].type === "reload"` (or a `window.__run` that vanished) and re-run.
 - **A 500 / full reload caused by another agent's half-written file** kills a running script. Check the page returns 200 and re-run.
 - **One broken demo stalls the whole catalog** ("Loading component…" on every page) while another agent's file is mid-edit; a tab that loaded during that stays frozen after the fix — open a new tab instead of reloading.
 - **Parallel ports hot-reload each other**: another agent's CSS edit triggers Fast Refresh of shared styles and restarts every CSS animation on the page mid-measurement. Re-run once before chasing an animation difference.

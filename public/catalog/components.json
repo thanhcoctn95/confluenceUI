@@ -1725,7 +1725,8 @@
     "sourceFiles": [
       "/catalog/code/components/tool-calls-network/index.tsx",
       "/catalog/code/components/tool-calls-network/index.css",
-      "/catalog/code/components/tool-calls-network/demo.tsx"
+      "/catalog/code/components/tool-calls-network/demo.tsx",
+      "/catalog/code/components/tool-calls-network/demo.css"
     ]
   },
   {
@@ -1756,7 +1757,8 @@
     "sourceFiles": [
       "/catalog/code/components/trace-waterfall/index.tsx",
       "/catalog/code/components/trace-waterfall/index.css",
-      "/catalog/code/components/trace-waterfall/demo.tsx"
+      "/catalog/code/components/trace-waterfall/demo.tsx",
+      "/catalog/code/components/trace-waterfall/demo.css"
     ]
   },
   {
@@ -1787,7 +1789,8 @@
     "sourceFiles": [
       "/catalog/code/components/voice-session/index.tsx",
       "/catalog/code/components/voice-session/index.css",
-      "/catalog/code/components/voice-session/demo.tsx"
+      "/catalog/code/components/voice-session/demo.tsx",
+      "/catalog/code/components/voice-session/demo.css"
     ]
   },
   {
@@ -2084,7 +2087,8 @@
     "sourceFiles": [
       "/catalog/code/components/tree-view/index.tsx",
       "/catalog/code/components/tree-view/index.css",
-      "/catalog/code/components/tree-view/demo.tsx"
+      "/catalog/code/components/tree-view/demo.tsx",
+      "/catalog/code/components/tree-view/demo.css"
     ]
   },
   {
