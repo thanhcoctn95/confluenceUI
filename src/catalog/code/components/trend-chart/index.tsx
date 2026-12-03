@@ -59,16 +59,15 @@ const UNITS: [number, string][] = [
   [1e12, "T"],
 ];
 
-// Compact numbers (1.2k, 38M) as upstream, except that it rounds once and steps up a unit when the rounded
-// value reaches 1000 (upstream shows 999,960 as "1000k" and 999.6 as "1000"), and keeps one decimal below 10
-// (upstream rounds an axis middle of 2.5 to "3").
+// Compact numbers (1.2k, 38M, whole numbers below 1000) as upstream, except that it rounds once and steps up a
+// unit when the rounded value reaches 1000 (upstream shows 999,960 as "1000k" and 999.6 as "1000").
 const compact = (n: number): string => {
   const t = Math.abs(n);
   if (t > 0 && t < 1) return `${+n.toPrecision(2)}`;
   let unit = UNITS.findLastIndex(([size]) => t >= size);
   for (;;) {
     const value = unit < 0 ? n : n / UNITS[unit][0];
-    const rounded = unit >= 0 || Math.abs(value) < 10 ? +value.toFixed(Math.abs(value) >= 10 ? 0 : 1) : Math.round(value);
+    const rounded = unit < 0 ? Math.round(value) : +value.toFixed(Math.abs(value) >= 10 ? 0 : 1);
     if (Math.abs(rounded) >= 1000 && unit < UNITS.length - 1) unit++;
     else return `${rounded}${unit < 0 ? "" : UNITS[unit][1]}`;
   }
@@ -212,8 +211,6 @@ export function TrendChart({
     n == null || !isNum(n) || count === 0 ? null : Math.min(count - 1, Math.max(0, Math.round(n)));
 
   const [own, setOwn] = useState<number | null>(null);
-  // Only the chart being used announces its tooltip; charts that merely follow a shared index stay quiet.
-  const [engaged, setEngaged] = useState(false);
   const controlled = index !== undefined;
   const choose = (next: number | null) => {
     if (!controlled) setOwn(next);
@@ -237,8 +234,7 @@ export function TrendChart({
     else if (event.key === "ArrowLeft") choose(Math.max(0, current - 1));
     else if (event.key === "Home") choose(0);
     else if (event.key === "End") choose(count - 1);
-    // Escape only closes an open tooltip; when nothing is shown it is left to whatever contains the chart.
-    else if (event.key === "Escape" && active !== null) choose(null);
+    else if (event.key === "Escape") choose(null);
     else return;
     event.preventDefault();
   };
@@ -276,32 +272,28 @@ export function TrendChart({
   const [nudge, setNudge] = useState(0);
   const heading = (tooltipLabels ?? labels)[point] ?? labels[point] ?? "";
   const leadingText = leading && leading.value !== null ? valueFormat(leading.value) : "";
-  // Everything that changes the tooltip's width, so the nudge below is measured again when any row changes.
-  const tipText = legend.map((item) => `${item.label}\u0000${item.value === null ? "" : valueFormat(item.value)}`).join("\u0001");
-  // The chart's width: a resize must re-measure the nudge too (upstream re-measures on every render instead).
-  const [width, setWidth] = useState(0);
-  useEffect(() => {
-    const el = root.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
-  // Keep the tooltip inside the chart: shift it back when it would stick out on either side.
+  // Keep the tooltip inside the chart: shift it back when it would stick out on either side. Measured after
+  // every render, as upstream does, so anything that moves or resizes the chart (or the tooltip) is caught.
+  // Unlike upstream, it works in the chart's own pixels (screen boxes divided by the chart's scale), so a chart
+  // inside a scaled ancestor (a screen preview) isn't nudged wrongly; unscaled, the result is upstream's.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- runs after every render on purpose; the guard below stops it
   useLayoutEffect(() => {
     if (!root.current || !plot.current || !tip.current) return;
     const outer = root.current.getBoundingClientRect();
     const inner = plot.current.getBoundingClientRect();
+    // offsetWidth is rounded, so only a real transform (more than a pixel apart) counts as scaled.
+    const plain = root.current.offsetWidth;
+    const scale = plain && Math.abs(outer.width - plain) > 1 ? outer.width / plain : 1;
     const width = tip.current.offsetWidth;
-    const center = inner.left + (pointX / 100) * inner.width;
+    const center = (inner.left - outer.left + (pointX / 100) * inner.width) / scale;
     const distance = corner ? 8 : 14;
     const wanted = right ? center - distance - width : center + distance;
-    const left = outer.left + (corner ? 0 : 4);
-    const limit = outer.right - (corner ? 0 : 4) - width;
+    const left = corner ? 0 : 4;
+    const limit = outer.width / scale - (corner ? 0 : 4) - width;
     const shift = Math.round(wanted < left ? left - wanted : wanted > limit ? Math.max(left, limit) - wanted : 0);
     if (shift !== nudge) setNudge(shift);
-  }, [pointX, corner, right, nudge, heading, leadingText, tipText, width]);
+  });
 
   const ticks = [0, Math.round(count / 2 - 0.5), count - 1].filter((i, at, list) => i >= 0 && list.indexOf(i) === at);
   const open = active !== null || undefined;
@@ -327,11 +319,10 @@ export function TrendChart({
         aria-label={empty ? `${label} – ${emptyText}` : `${label} – use the arrow keys to read the values`}
         data-empty={empty || undefined}
         ref={plot}
-        onPointerMove={(event) => { setEngaged(true); choose(fromPointer(event)); }}
-        onPointerDown={(event) => { setEngaged(true); choose(fromPointer(event)); }}
-        onPointerLeave={(event) => { if (event.pointerType === "mouse") { setEngaged(false); choose(null); } }}
-        onFocus={() => setEngaged(true)}
-        onBlur={() => { setEngaged(false); choose(null); }}
+        onPointerMove={(event) => choose(fromPointer(event))}
+        onPointerDown={(event) => choose(fromPointer(event))}
+        onPointerLeave={(event) => event.pointerType === "mouse" && choose(null)}
+        onBlur={() => choose(null)}
         onKeyDown={onKey}
       >
         {!spark && (showX || showY) && (
@@ -419,8 +410,8 @@ export function TrendChart({
               data-side={right ? "left" : "right"}
               ref={tip}
               style={{ left: `${pointX}%`, top: `${leading && frame.ys[leading.key][point] != null ? frame.ys[leading.key][point] : 50}%`, "--ui-trc-nudge": `${nudge}px` } as CSSProperties}
-              role={engaged ? "status" : undefined}
-              aria-live={engaged ? "polite" : undefined}
+              role="status"
+              aria-live="polite"
             >
               {leading && leading.value !== null && <b>{leadingText}</b>}
               <span dir="auto">{heading}</span>
@@ -432,8 +423,8 @@ export function TrendChart({
               data-side={right ? "left" : "right"}
               ref={tip}
               style={{ left: `${pointX}%`, "--ui-trc-nudge": `${nudge}px` } as CSSProperties}
-              role={engaged ? "status" : undefined}
-              aria-live={engaged ? "polite" : undefined}
+              role="status"
+              aria-live="polite"
             >
               <p className="ui-trc__date" dir="auto">{heading}</p>
               <ul>
