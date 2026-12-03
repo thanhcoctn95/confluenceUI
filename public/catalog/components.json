@@ -2743,7 +2743,8 @@
     "sourceFiles": [
       "/catalog/code/screens/agent-memory/index.tsx",
       "/catalog/code/screens/agent-memory/index.css",
-      "/catalog/code/screens/agent-memory/demo.tsx"
+      "/catalog/code/screens/agent-memory/demo.tsx",
+      "/catalog/code/screens/agent-memory/icons.ts"
     ]
   },
   {
