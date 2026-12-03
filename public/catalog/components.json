@@ -2780,7 +2780,9 @@
     "sourceFiles": [
       "/catalog/code/screens/agent-activity/index.tsx",
       "/catalog/code/screens/agent-activity/index.css",
-      "/catalog/code/screens/agent-activity/demo.tsx"
+      "/catalog/code/screens/agent-activity/demo.tsx",
+      "/catalog/code/screens/agent-activity/agent-layout.tsx",
+      "/catalog/code/screens/agent-activity/icons.ts"
     ]
   },
   {

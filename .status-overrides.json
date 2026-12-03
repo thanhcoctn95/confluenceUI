@@ -161,7 +161,7 @@
   "components/agent-router": "done",
   "components/ai-answer": "done",
   "components/thinking-state": "done",
-  "screens/agent-activity": "pending",
+  "screens/agent-activity": "ready",
   "screens/agents": "pending",
   "screens/inbox": "ready",
   "screens/agent-inbox-board": "ready",
