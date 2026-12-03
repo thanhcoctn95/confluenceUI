@@ -2595,7 +2595,9 @@
     "sourceFiles": [
       "/catalog/code/screens/agent-tool-calls/index.tsx",
       "/catalog/code/screens/agent-tool-calls/index.css",
-      "/catalog/code/screens/agent-tool-calls/demo.tsx"
+      "/catalog/code/screens/agent-tool-calls/demo.tsx",
+      "/catalog/code/screens/agent-tool-calls/tool-calls.tsx",
+      "/catalog/code/screens/agent-tool-calls/integration-picker.tsx"
     ]
   },
   {
@@ -2716,7 +2718,8 @@
     "sourceFiles": [
       "/catalog/code/screens/agent-run-detail/index.tsx",
       "/catalog/code/screens/agent-run-detail/index.css",
-      "/catalog/code/screens/agent-run-detail/demo.tsx"
+      "/catalog/code/screens/agent-run-detail/demo.tsx",
+      "/catalog/code/screens/agent-run-detail/icons.ts"
     ]
   },
   {
