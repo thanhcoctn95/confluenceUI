@@ -4,7 +4,7 @@
 import "./index.css";
 
 import type { ComponentProps, KeyboardEvent, ReactElement, ReactNode } from "react";
-import type { DropdownMenuItem } from "../../components/dropdown-menu";
+import type { DropdownMenuProps } from "../../components/dropdown-menu";
 import type { FilterGroup, FilterValue } from "../../components/filter-menu";
 import type { HugeIcon } from "./hugeicons";
 import * as impl from "./shell";
@@ -189,15 +189,12 @@ export const MenuSelect = impl.MenuSelect as C<{
   align?: "start" | "end";
   className?: string;
 }>;
-export const ShellMenu = impl.ShellMenu as C<{
-  trigger: (props: { open: boolean; toggle: () => void }) => ReactNode;
-  items: DropdownMenuItem[];
-  align?: "start" | "end";
-  side?: "bottom" | "top";
-  title?: string;
-  header?: ReactNode;
-  className?: string;
-}>;
+/** Dropdown Menu in the shell's popover look; its trigger only gets the open state and a toggle */
+export const ShellMenu = impl.ShellMenu as C<
+  Pick<DropdownMenuProps, "items" | "align" | "side" | "title" | "header" | "className"> & {
+    trigger: (props: { open: boolean; toggle: () => void }) => ReactNode;
+  }
+>;
 export const ShellPopover = impl.ShellPopover as C<{
   open: boolean;
   onClose: () => void;
