@@ -157,3 +157,5 @@ Measurements only cover the states the demo reaches. A review of the ported code
 - affectui.com can put `.dark` back on the page during measure.js's light pass. After `setTheme("light")`, check `document.documentElement.classList`. If `dark` comes back, remove it again before each snapshot.
 - The "Agent / …" screens share nav and apps through `../agent-activity/agent-layout`, which exports AgentShell({active, inbox, ...AppShellProps}), agentNav, agentGroups (Tasks and Memory pass ["Settings"]), agentApps, AgentApp and AgentPage. Upstream has no shared chunk; each screen copies the same nav.
 - Relative times come from Date.now(), so load both tabs within the same minute.
+- To freeze a self-playing upstream demo, clear its intervals right after mount. If you override `requestAnimationFrame`, Paseo screenshots fail with "not painted" until you `delete window.requestAnimationFrame`.
+- Upstream's Data menu doesn't remount the screen, so reload before measuring Loading or Empty. Its buttons have aria-label "Loading state" and "Empty state".

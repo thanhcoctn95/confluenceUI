@@ -2817,7 +2817,8 @@
     "sourceFiles": [
       "/catalog/code/screens/agent-skills/index.tsx",
       "/catalog/code/screens/agent-skills/index.css",
-      "/catalog/code/screens/agent-skills/demo.tsx"
+      "/catalog/code/screens/agent-skills/demo.tsx",
+      "/catalog/code/screens/agent-skills/icons.ts"
     ]
   },
   {
