@@ -3130,9 +3130,7 @@
       "/catalog/code/blocks/metrics-dashboard/demo.tsx",
       "/catalog/code/blocks/metrics-dashboard/demo.css",
       "/catalog/code/blocks/metrics-dashboard/stat-card.tsx",
-      "/catalog/code/blocks/metrics-dashboard/stat-card.css",
-      "/catalog/code/blocks/metrics-dashboard/trend-chart.tsx",
-      "/catalog/code/blocks/metrics-dashboard/trend-chart.css"
+      "/catalog/code/blocks/metrics-dashboard/stat-card.css"
     ]
   },
   {
@@ -3203,7 +3201,7 @@
     "status": "pending",
     "stylePath": "/catalog/code/blocks/kpi-board/index.css",
     "description": "The top of a dashboard – three trend cards, an overview chart that compares this period with the last, and a focus card; every number rolls when the range changes.",
-    "sourceFiles": ["/catalog/code/blocks/kpi-board/index.css", "/catalog/code/blocks/kpi-board/demo.css", "/catalog/code/blocks/kpi-board/stat-card.tsx", "/catalog/code/blocks/kpi-board/stat-card.css", "/catalog/code/blocks/kpi-board/trend-chart.tsx", "/catalog/code/blocks/kpi-board/trend-chart.css"]
+    "sourceFiles": ["/catalog/code/blocks/kpi-board/index.css", "/catalog/code/blocks/kpi-board/demo.css", "/catalog/code/blocks/kpi-board/stat-card.tsx", "/catalog/code/blocks/kpi-board/stat-card.css"]
   },
   {
     "id": "run-inspector",
