@@ -163,7 +163,7 @@
   "components/thinking-state": "done",
   "screens/agent-activity": "pending",
   "screens/agents": "pending",
-  "screens/inbox": "pending",
+  "screens/inbox": "ready",
   "screens/agent-inbox-board": "ready",
   "screens/agent-memory": "pending",
   "screens/agent-analytics": "pending",

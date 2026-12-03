@@ -2604,7 +2604,9 @@
     "sourceFiles": [
       "/catalog/code/screens/inbox/index.tsx",
       "/catalog/code/screens/inbox/index.css",
-      "/catalog/code/screens/inbox/demo.tsx"
+      "/catalog/code/screens/inbox/demo.tsx",
+      "/catalog/code/screens/inbox/data.ts",
+      "/catalog/code/screens/inbox/icons.ts"
     ]
   },
   {

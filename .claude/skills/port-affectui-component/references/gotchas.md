@@ -154,3 +154,4 @@ Measurements only cover the states the demo reaches. A review of the ported code
 
 - Upstream screens sometimes measured dark during measure.js's light pass. The cause: the dark pass added `dark` to an `<html>` that had no class attribute, and the light pass never removed it. measure.js now restores the saved class and sets `data-theme="light"` on `<html>`. Keep that if you copy the script.
 - Never write unscoped `.ui-as [data-skel]` rules. Every screen's CSS is loaded at once, so they leak into other screens' loading states. Target your own classes, e.g. `.ui-xx-row[data-skel]`.
+- affectui.com can put `.dark` back on the page during measure.js's light pass. After `setTheme("light")`, check `document.documentElement.classList`. If `dark` comes back, remove it again before each snapshot.
