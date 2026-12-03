@@ -162,7 +162,7 @@
   "components/ai-answer": "done",
   "components/thinking-state": "done",
   "screens/agent-activity": "ready",
-  "screens/agents": "pending",
+  "screens/agents": "ready",
   "screens/inbox": "ready",
   "screens/agent-inbox-board": "ready",
   "screens/agent-memory": "pending",

@@ -32,7 +32,7 @@ import { Brain02Icon, InboxIcon, Message01Icon, Shield01Icon, Task01Icon } from 
 const shellIcon = (icon: unknown) => icon as HugeIcon;
 
 /** Labels of the agent sidebar items (they match the catalog's screen navigation) */
-export type AgentPage = "Thread" | "Inbox" | "Tasks" | "Memory" | "Schedules" | "Activity" | "Usage" | "Permissions" | "Settings";
+export type AgentPage = "Thread" | "Inbox" | "Agents" | "Skills" | "Tasks" | "Memory" | "Schedules" | "Activity" | "Usage" | "Permissions" | "Settings";
 
 /** The agent menu; `inbox` is the Inbox count (default 5, 0 or undefined hides it) */
 export function agentNav(inbox: number | undefined = 5): ShellNavItem[] {

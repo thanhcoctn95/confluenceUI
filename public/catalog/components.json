@@ -2696,7 +2696,8 @@
     "sourceFiles": [
       "/catalog/code/screens/agents/index.tsx",
       "/catalog/code/screens/agents/index.css",
-      "/catalog/code/screens/agents/demo.tsx"
+      "/catalog/code/screens/agents/demo.tsx",
+      "/catalog/code/screens/agents/icons.ts"
     ]
   },
   {
