@@ -600,7 +600,7 @@ export function AgentRunScreen({
           asks.map((s) => {
             const step = steps[s];
             const ask = step.approval as RunApproval;
-            const status = decisions[s] ?? "pending";
+            const status = (decisions[s] as Decision | undefined) ?? "pending";
             const risk = ask.risk ?? "low";
             const brand = step.tool ? brandOf(step.tool) : null;
             return (
