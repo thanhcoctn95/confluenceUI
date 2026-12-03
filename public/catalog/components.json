@@ -2757,7 +2757,8 @@
     "sourceFiles": [
       "/catalog/code/screens/agent-permissions/index.tsx",
       "/catalog/code/screens/agent-permissions/index.css",
-      "/catalog/code/screens/agent-permissions/demo.tsx"
+      "/catalog/code/screens/agent-permissions/demo.tsx",
+      "/catalog/code/screens/agent-permissions/icons.ts"
     ]
   },
   {
@@ -2771,7 +2772,8 @@
     "sourceFiles": [
       "/catalog/code/screens/agent-usage/index.tsx",
       "/catalog/code/screens/agent-usage/index.css",
-      "/catalog/code/screens/agent-usage/demo.tsx"
+      "/catalog/code/screens/agent-usage/demo.tsx",
+      "/catalog/code/screens/agent-usage/icons.ts"
     ]
   },
   {
