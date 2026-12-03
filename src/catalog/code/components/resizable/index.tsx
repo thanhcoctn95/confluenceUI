@@ -24,6 +24,7 @@ import {
  * smallest and a largest size, and a collapsible one snaps shut when dragged past half its minimum. The handle is a
  * real separator: arrow keys move it, Home and End go to the limits, Enter folds a pane away and back, a double-click
  * puts it back where it started.
+ * The styles live in index.css.
  */
 
 export type ResizablePanelGroupProps = ComponentPropsWithRef<"div"> & {
@@ -75,13 +76,17 @@ const PANEL = "data-rszc-panel";
 
 export function ResizablePanelGroup({ direction = "horizontal", onLayout, keyboardStep = 5, className, style, children, ref, ...rest }: ResizablePanelGroupProps) {
   const el = useRef<HTMLDivElement | null>(null);
-  const configs = useRef(new Map<string, Config>()).current;
+  // One map for the group's life (state, not a ref, so render may read it)
+  const [configs] = useState(() => new Map<string, Config>());
   const [sizes, setSizes] = useState<Record<string, number>>({});
   const sizesRef = useRef(sizes);
-  sizesRef.current = sizes;
   const [panes, setPanes] = useState(0);
   const layout = useRef(onLayout);
-  layout.current = onLayout;
+  // Synced before the sizing effect below reads them (the React lint forbids writing refs during render)
+  useLayoutEffect(() => {
+    sizesRef.current = sizes;
+    layout.current = onLayout;
+  });
   const snap = useRef(0);
 
   /** The panes in the order they are on screen – only the group's own, not those of a group inside */
@@ -188,7 +193,7 @@ export function ResizablePanel({ defaultSize, minSize = 0, maxSize = 100, collap
       {...{ [PANEL]: key }}
       data-collapsed={folded ? "" : undefined}
       inert={hidden || undefined}
-      style={tailwindStyle({ flex: `${size ?? 1} 1 0px`, ...style } as CSSProperties)}
+      style={{ flex: `${size ?? 1} 1 0px`, ...style } as CSSProperties}
       {...rest}
     >
       {children}
@@ -208,7 +213,8 @@ export function ResizableHandle({ withHandle = false, className, "aria-label": a
   const [active, setActive] = useState(false);
   const horizontal = (group?.direction ?? "horizontal") === "horizontal";
 
-  // Which panes it sits between – read from the page, so conditional panes are fine
+  // Which panes it sits between – read from the page, so conditional panes are fine (every render, on purpose)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useLayoutEffect(() => {
     const el = self.current;
     if (!el) return;
@@ -394,18 +400,4 @@ function shift(start: number[], cfg: Config[], at: number, delta: number, keyboa
 function assign<T>(ref: Ref<T> | undefined, el: T | null) {
   if (typeof ref === "function") ref(el);
   else if (ref) (ref as { current: T | null }).current = el;
-}
-
-// Only runtime values are set inline; Tailwind owns the declarations.
-function tailwindStyle(style: import("react").CSSProperties | undefined): import("react").CSSProperties | undefined {
-  if (!style) return style;
-  const bindings: Record<string, string | number> = {};
-  for (const [key, value] of Object.entries(style)) {
-    if (value == null) continue;
-    switch (key) {
-      case "flex": bindings["--aui-tw-flex"] = value; break;
-      default: bindings[key] = value;
-    }
-  }
-  return bindings as import("react").CSSProperties;
 }

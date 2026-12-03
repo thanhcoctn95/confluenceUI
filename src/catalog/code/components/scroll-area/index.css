@@ -1,8 +1,11 @@
 /* Affect UI styling, MIT. Import after Tailwind CSS v4. See /catalog/AFFECTUI-LICENSE.txt. */
+/* The fades' lengths animate as you near an end */
 @property --ui-sac-y-start { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @property --ui-sac-y-end { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @property --ui-sac-x-start { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @property --ui-sac-x-end { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+/* Colors and sizes as variables – override them on .ui-sac (see Theming in the docs) */
 .ui-sac {
   @apply [--ui-sac-thumb:rgba(0,_0,_0,_0.2)];
   @apply [--ui-sac-thumb-hover:rgba(0,_0,_0,_0.34)];
@@ -136,12 +139,3 @@
   @apply [--ui-sac-thumb-active:rgba(255,_255,_255,_0.46)];
   @apply [--ui-sac-focus:var(--aui-focus,_rgba(77,_141,_255,_0.8))];
 }
-[style*="--aui-tw-height:"] {
- @apply [height:var(--aui-tw-height)]!; }
-[style*="--aui-tw-max-height:"] {
- @apply [max-height:var(--aui-tw-max-height)]!; }
-[style*="--aui-tw-transform:"] {
- @apply [transform:var(--aui-tw-transform)]!; }
-[style*="--aui-tw-width:"] {
- @apply [width:var(--aui-tw-width)]!; }
-

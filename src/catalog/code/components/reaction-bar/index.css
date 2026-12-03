@@ -103,7 +103,4 @@
   from { opacity: 0; transform: translateY(70%); }
 }
 }
-[style*="--aui-tw-width:"] {
-  @apply [width:var(--aui-tw-width)]!;
-}
 

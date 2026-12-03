@@ -97,18 +97,18 @@ export function TextArea({
     const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
     const min = (expanded ? Math.max(expandedRows, minRows) : minRows) * line + pad;
     const max = (expanded ? Math.max(expandedRows, maxRows) : Math.max(maxRows, minRows)) * line + pad;
-    const before = el.style.getPropertyValue("--aui-tw-height");
-    el.style.setProperty("--aui-tw-height", "auto");
+    const before = el.style.height;
+    el.style.height = "auto";
     const needed = el.scrollHeight;
     const next = Math.min(Math.max(needed, min), max);
     // Back to the old height and a read, so a glide starts from there and not from "auto"
-    el.style.setProperty("--aui-tw-height", before);
+    el.style.height = before;
     void el.offsetHeight;
-    el.style.setProperty("--aui-tw-height", `${next}px`);
-    el.style.setProperty("--aui-tw-overflow-y", needed > max + 1 ? "auto" : "hidden");
+    el.style.height = `${next}px`;
+    el.style.overflowY = needed > max + 1 ? "auto" : "hidden";
   };
 
-  useLayoutEffect(fit, [text, expanded, minRows, maxRows, expandedRows]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(fit, [text, expanded, minRows, maxRows, expandedRows]);
 
   // A narrower or wider field wraps differently – measure again
   useEffect(() => {
@@ -128,7 +128,7 @@ export function TextArea({
       ro.disconnect();
       mq.removeEventListener("change", fit);
     };
-  }); // eslint-disable-line react-hooks/exhaustive-deps
+  });
 
   // An uncontrolled field follows form.reset(), so the count and the height don't keep the old text
   useEffect(() => {

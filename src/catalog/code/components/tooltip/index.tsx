@@ -7,6 +7,7 @@ import {
   useEffect,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type ReactElement,
@@ -83,54 +84,126 @@ export function Tooltip({
   const [quiet, setQuiet] = useState(false);
   const empty = content == null || typeof content === "boolean" || content === "";
   const open = !disabled && !empty && (openProp ?? shown);
+  const valid = isValidElement(children);
+  const own = (valid ? children.props : {}) as Record<string, unknown> & { ref?: Ref<HTMLElement> };
 
-  const change = useRef<(v: boolean) => void>(() => {});
-  change.current = (v: boolean) => {
-    window.clearTimeout(timer.current);
-    if (openProp === undefined) setShown(v);
-    if (v !== open) onOpenChange?.(v);
-  };
-  const me = useRef({ close: () => change.current(false) });
+  // The latest props for the handlers below (upstream reassigns its handlers on every render; this repo's React lint
+  // forbids writing refs during render, so they read the latest values from here – synced before any event can run)
+  const latest = useRef({ openProp, open, onOpenChange, disabled, empty, delay, own });
+  useLayoutEffect(() => {
+    latest.current = { openProp, open, onOpenChange, disabled, empty, delay, own };
+  });
 
-  const show = (now: boolean) => {
-    window.clearTimeout(timer.current);
-    const el = trigger.current;
-    if (disabled || empty || blocked.current || !el || el.getAttribute("aria-expanded") === "true") return;
-    // A neighbour is open, or one just closed: no wait and no fade
-    const warm = (group.current && group.current !== me.current) || Date.now() < group.warmUntil;
-    if (now || warm) {
-      setInstant(!!warm);
-      change.current(true);
-    } else {
-      timer.current = window.setTimeout(() => {
-        setInstant(false);
-        change.current(true);
-      }, Math.max(0, delay));
-    }
-  };
-  const hide = (later = false) => {
-    window.clearTimeout(timer.current);
-    if (later) timer.current = window.setTimeout(() => change.current(false), GRACE);
-    else change.current(false);
-  };
+  const [api] = useState(() => {
+    const change = (v: boolean) => {
+      window.clearTimeout(timer.current);
+      const l = latest.current;
+      if (l.openProp === undefined) setShown(v);
+      if (v !== l.open) l.onOpenChange?.(v);
+    };
+    const me = { close: () => change(false) };
+    const show = (immediate: boolean) => {
+      window.clearTimeout(timer.current);
+      const el = trigger.current;
+      const l = latest.current;
+      if (l.disabled || l.empty || blocked.current || !el || el.getAttribute("aria-expanded") === "true") return;
+      // A neighbour is open, or one just closed: no wait and no fade
+      const warm = (group.current && group.current !== me) || now() < group.warmUntil;
+      if (immediate || warm) {
+        setInstant(!!warm);
+        change(true);
+      } else {
+        timer.current = window.setTimeout(() => {
+          setInstant(false);
+          change(true);
+        }, Math.max(0, l.delay));
+      }
+    };
+    const hide = (later = false) => {
+      window.clearTimeout(timer.current);
+      if (later) timer.current = window.setTimeout(() => change(false), GRACE);
+      else change(false);
+    };
+    // The child's handler runs first; when it calls preventDefault, the tooltip leaves the event alone
+    const child = (name: string, e: SyntheticEvent) => {
+      (latest.current.own[name] as ((e: SyntheticEvent) => void) | undefined)?.(e);
+      return !e.defaultPrevented;
+    };
+    return {
+      me,
+      change,
+      hide,
+      // A ref callback that keeps the trigger and hands the element on to the child's own ref
+      attach: (r: Ref<HTMLElement> | undefined) => (el: HTMLElement | null) => {
+        trigger.current = el;
+        assignRef(r, el);
+      },
+      // Touch has no hover: a tap never opens it (the label must not live only in a tooltip)
+      onPointerEnter: (e: ReactPointerEvent) => {
+        if (!child("onPointerEnter", e)) return;
+        if (e.pointerType !== "touch") show(false);
+      },
+      onPointerLeave: (e: ReactPointerEvent) => {
+        if (!child("onPointerLeave", e)) return;
+        blocked.current = false;
+        if (e.pointerType !== "touch") hide(true);
+      },
+      onPointerDown: (e: SyntheticEvent) => {
+        if (!child("onPointerDown", e)) return;
+        blocked.current = true;
+        hide();
+      },
+      onClick: (e: SyntheticEvent) => {
+        if (!child("onClick", e)) return;
+        blocked.current = true;
+        hide();
+      },
+      // Keyboard focus shows it at once; a click's focus does not
+      onFocus: (e: ReactFocusEvent) => {
+        if (!child("onFocus", e)) return;
+        let visible = true;
+        try {
+          visible = (e.currentTarget as HTMLElement).matches(":focus-visible");
+        } catch {}
+        if (visible) show(true);
+      },
+      onBlur: (e: SyntheticEvent) => {
+        if (!child("onBlur", e)) return;
+        blocked.current = false;
+        hide();
+      },
+      // The pointer can rest on the label itself; leaving it closes it
+      onTipEnter: () => window.clearTimeout(timer.current),
+      onTipLeave: () => hide(true),
+    };
+  });
+
+  // A new callback whenever the child's own ref changes, so it is handed the element too (like upstream's per-render one)
+  const childRef = own.ref;
+  const setTrigger = useMemo(() => api.attach(childRef), [api, childRef]);
 
   // One at a time: opening this one closes the other; closing opens the skip-delay window
   useEffect(() => {
     if (!open) return;
-    const self = me.current;
+    const self = api.me;
     if (group.current && group.current !== self) group.current.close();
     group.current = self;
-    // When the label just repeats the trigger's own name, screen readers only get the shortcut from it
-    const el = trigger.current;
-    const name = (el?.getAttribute("aria-label") || el?.textContent || "").trim();
-    setQuiet(typeof content === "string" && content.trim() === name);
     return () => {
       if (group.current === self) {
         group.current = null;
         group.warmUntil = Date.now() + SKIP;
       }
     };
-  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [open, api]);
+
+  // When the label just repeats the trigger's own name, screen readers only get the shortcut from it. Upstream checks
+  // only when it opens; this also re-checks when the label changes while it is open (Copy → Copied)
+  useEffect(() => {
+    if (!open) return;
+    const el = trigger.current;
+    const name = (el?.getAttribute("aria-label") || el?.textContent || "").trim();
+    setQuiet(typeof content === "string" && content.trim() === name);
+  }, [open, content]);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -164,61 +237,25 @@ export function Tooltip({
       e.preventDefault();
       e.stopPropagation();
       blocked.current = true;
-      change.current(false);
+      api.change(false);
     };
     window.addEventListener("keydown", key, true);
     return () => window.removeEventListener("keydown", key, true);
-  }, [open]);
+  }, [open, api]);
 
-  if (!isValidElement(children)) return <>{children}</>;
-  const own = children.props as Record<string, unknown> & { ref?: Ref<HTMLElement> };
-  const call = (name: string, e: SyntheticEvent) => (own[name] as ((e: SyntheticEvent) => void) | undefined)?.(e);
-  // The child's handler runs first; when it calls preventDefault, the tooltip leaves the event alone
-  const wrap =
-    <E extends SyntheticEvent>(name: string, mine: (e: E) => void) =>
-    (e: E) => {
-      call(name, e);
-      if (!e.defaultPrevented) mine(e);
-    };
+  if (!valid) return <>{children}</>;
 
   const describedBy = [own["aria-describedby"], open && (quiet ? (shortcut ? keysId : null) : tipId)].filter(Boolean).join(" ") || undefined;
 
   const trig = cloneElement(children as ReactElement<Record<string, unknown>>, {
-    ref: (el: HTMLElement | null) => {
-      trigger.current = el;
-      const r = own.ref;
-      if (typeof r === "function") r(el);
-      else if (r) (r as { current: HTMLElement | null }).current = el;
-    },
+    ref: setTrigger,
     "aria-describedby": describedBy,
-    // Touch has no hover: a tap never opens it (the label must not live only in a tooltip)
-    onPointerEnter: wrap("onPointerEnter", (e: ReactPointerEvent) => {
-      if (e.pointerType !== "touch") show(false);
-    }),
-    onPointerLeave: wrap("onPointerLeave", (e: ReactPointerEvent) => {
-      blocked.current = false;
-      if (e.pointerType !== "touch") hide(true);
-    }),
-    onPointerDown: wrap("onPointerDown", () => {
-      blocked.current = true;
-      hide();
-    }),
-    onClick: wrap("onClick", () => {
-      blocked.current = true;
-      hide();
-    }),
-    // Keyboard focus shows it at once; a click's focus does not
-    onFocus: wrap("onFocus", (e: ReactFocusEvent) => {
-      let visible = true;
-      try {
-        visible = (e.currentTarget as HTMLElement).matches(":focus-visible");
-      } catch {}
-      if (visible) show(true);
-    }),
-    onBlur: wrap("onBlur", () => {
-      blocked.current = false;
-      hide();
-    }),
+    onPointerEnter: api.onPointerEnter,
+    onPointerLeave: api.onPointerLeave,
+    onPointerDown: api.onPointerDown,
+    onClick: api.onClick,
+    onFocus: api.onFocus,
+    onBlur: api.onBlur,
   });
 
   return (
@@ -233,9 +270,8 @@ export function Tooltip({
           popover="manual"
           data-side={side}
           data-instant={instant || undefined}
-          // The pointer can rest on the label itself; leaving it closes it
-          onPointerEnter={() => window.clearTimeout(timer.current)}
-          onPointerLeave={() => hide(true)}
+          onPointerEnter={api.onTipEnter}
+          onPointerLeave={api.onTipLeave}
         >
           <span className="ui-tipc__text" dir="auto">
             {content}
@@ -249,6 +285,14 @@ export function Tooltip({
       )}
     </>
   );
+}
+
+const now = () => Date.now();
+
+/** Hands the element to the child's own ref, whether it is a callback or an object */
+function assignRef(r: Ref<HTMLElement> | undefined, el: HTMLElement | null) {
+  if (typeof r === "function") r(el);
+  else if (r) (r as { current: HTMLElement | null }).current = el;
 }
 
 /* ---------- Helpers ---------- */
@@ -286,13 +330,15 @@ function place(el: HTMLElement, trigger: HTMLElement, side: "top" | "bottom" | "
   if (s === "top" || s === "bottom") {
     top = s === "bottom" ? r.bottom + gap : r.top - gap - h;
     left = a === "start" ? r.left : a === "end" ? r.right - w : r.left + r.width / 2 - w / 2;
-    left = Math.min(Math.max(pad, left), vw - pad - w);
+    // Upstream: Math.min(Math.max(pad, left), vw - pad - w) – a label wider than the window minus its scrollbar then
+    // started off-screen on the left; the start edge wins instead (identical whenever it fits)
+    left = Math.max(pad, Math.min(left, vw - pad - w));
   } else {
     left = s === "right" ? r.right + gap : r.left - gap - w;
     top = a === "start" ? r.top : a === "end" ? r.bottom - h : r.top + r.height / 2 - h / 2;
     top = Math.min(Math.max(pad, top), Math.max(pad, vh - pad - h));
   }
-  el.style.setProperty("--aui-tw-top", `${Math.round(top)}px`);
-  el.style.setProperty("--aui-tw-left", `${Math.round(left)}px`);
+  el.style.top = `${Math.round(top)}px`;
+  el.style.left = `${Math.round(left)}px`;
   el.dataset.side = s;
 }

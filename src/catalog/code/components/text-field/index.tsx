@@ -76,6 +76,13 @@ export function TextField({
 
   const isPassword = type === "password";
   const [revealed, setRevealed] = useState(false);
+  // Disabling the field hides its toggle, so a revealed password goes back to dots – and stays hidden when the
+  // field is enabled again (upstream kept it visible)
+  const [wasDisabled, setWasDisabled] = useState(disabled);
+  if (wasDisabled !== disabled) {
+    setWasDisabled(disabled);
+    if (disabled) setRevealed(false);
+  }
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef(0);
   useEffect(() => () => window.clearTimeout(copyTimer.current), []);

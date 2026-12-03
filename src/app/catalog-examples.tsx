@@ -107,7 +107,6 @@ import FilterMenuDemo from "../catalog/code/components/filter-menu/demo";
 import FormFieldDemo from "../catalog/code/components/form-field/demo";
 import HoverCardDemo from "../catalog/code/components/hover-card/demo";
 import IconButtonDemo from "../catalog/code/components/icon-button/demo";
-import { IconButton } from "../catalog/code/components/icon-button";
 import KbdDemo from "../catalog/code/components/kbd/demo";
 import MessageActionsDemo from "../catalog/code/components/message-actions/demo";
 import NotificationStackDemo from "../catalog/code/components/notification-stack/demo";
@@ -117,27 +116,27 @@ import PaginationDemo from "../catalog/code/components/pagination/demo";
 import PopoverDemo from "../catalog/code/components/popover/demo";
 import ProfileMenuDemo from "../catalog/code/components/profile-menu/demo";
 import { ProgressTracker } from "../catalog/code/components/progress-tracker";
-import { Rating } from "../catalog/code/components/rating";
-import { ReactionBar } from "../catalog/code/components/reaction-bar";
-import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "../catalog/code/components/resizable";
-import { ScrollArea } from "../catalog/code/components/scroll-area";
-import { SegmentedControl } from "../catalog/code/components/segmented-control";
-import { Select } from "../catalog/code/components/select";
-import { Separator } from "../catalog/code/components/separator";
-import { Skeleton } from "../catalog/code/components/skeleton";
-import { SmartRecommendation } from "../catalog/code/components/smart-recommendation";
-import { Spinner } from "../catalog/code/components/spinner";
-import { Switch } from "../catalog/code/components/switch";
-import { TagInput } from "../catalog/code/components/tag-input";
-import { TextArea } from "../catalog/code/components/text-area";
-import { TextField } from "../catalog/code/components/text-field";
-import { ThinkingLoader } from "../catalog/code/components/thinking-loader";
-import { TimePicker } from "../catalog/code/components/time-picker";
-import { TipsPanel } from "../catalog/code/components/tips-panel";
-import { ToggleGroup } from "../catalog/code/components/toggle-group";
-import { ToolCallCard } from "../catalog/code/components/tool-call-card";
-import { Tooltip } from "../catalog/code/components/tooltip";
-import { TreeView } from "../catalog/code/components/tree-view";
+import RatingDemo from "../catalog/code/components/rating/demo";
+import ReactionBarDemo from "../catalog/code/components/reaction-bar/demo";
+import ResizableDemo from "../catalog/code/components/resizable/demo";
+import ScrollAreaDemo from "../catalog/code/components/scroll-area/demo";
+import SegmentedControlDemo from "../catalog/code/components/segmented-control/demo";
+import SelectDemo from "../catalog/code/components/select/demo";
+import SeparatorDemo from "../catalog/code/components/separator/demo";
+import SkeletonDemo from "../catalog/code/components/skeleton/demo";
+import SmartRecommendationDemo from "../catalog/code/components/smart-recommendation/demo";
+import SpinnerDemo from "../catalog/code/components/spinner/demo";
+import SwitchDemo from "../catalog/code/components/switch/demo";
+import TagInputDemo from "../catalog/code/components/tag-input/demo";
+import TextAreaDemo from "../catalog/code/components/text-area/demo";
+import TextFieldDemo from "../catalog/code/components/text-field/demo";
+import ThinkingLoaderDemo from "../catalog/code/components/thinking-loader/demo";
+import TimePickerDemo from "../catalog/code/components/time-picker/demo";
+import TipsPanelDemo from "../catalog/code/components/tips-panel/demo";
+import ToggleGroupDemo from "../catalog/code/components/toggle-group/demo";
+import ToolCallCardDemo from "../catalog/code/components/tool-call-card/demo";
+import TooltipDemo from "../catalog/code/components/tooltip/demo";
+import TreeViewDemo from "../catalog/code/components/tree-view/demo";
 import { KpiChart } from "../catalog/code/components/kpi-chart";
 import LatencyRangeDemo from "../catalog/code/components/latency-range/demo";
 import MemoryGraphDemo from "../catalog/code/components/memory-graph/demo";
@@ -150,32 +149,32 @@ import ParallelAttemptsDemo from "../catalog/code/components/parallel-attempts/d
 import PermissionRequestDemo from "../catalog/code/components/permission-request/demo";
 import PetriNetDemo from "../catalog/code/components/petri-net/demo";
 import PlanVsActualDemo from "../catalog/code/components/plan-vs-actual/demo";
-import { ProjectCard } from "../catalog/code/components/project-card";
-import { PromptLibrary } from "../catalog/code/components/prompt-library";
-import { RateLimitPlanner } from "../catalog/code/components/rate-limit-planner";
-import { ReasoningSummary } from "../catalog/code/components/reasoning-summary";
-import { RepoMap } from "../catalog/code/components/repo-map";
-import { ResponseStream } from "../catalog/code/components/response-stream";
-import { ReviewCenter } from "../catalog/code/components/review-center";
-import { RootCauseTree } from "../catalog/code/components/root-cause-tree";
-import { RunControls } from "../catalog/code/components/run-controls";
-import { RunTransit } from "../catalog/code/components/run-transit";
-import { RunWindow } from "../catalog/code/components/run-window";
-import { RunningNow } from "../catalog/code/components/running-now";
-import { ScheduledRuns } from "../catalog/code/components/scheduled-runs";
-import { SetupGuide } from "../catalog/code/components/setup-guide";
-import { StatCard } from "../catalog/code/components/stat-card";
-import { StepperForm } from "../catalog/code/components/stepper-form";
-import { Toaster } from "../catalog/code/components/toaster";
-import { TokenBudget } from "../catalog/code/components/token-budget";
-import { TokenFlow } from "../catalog/code/components/token-flow";
-import { ToolAccessMap } from "../catalog/code/components/tool-access-map";
-import { ToolActivity } from "../catalog/code/components/tool-activity";
-import { ToolCallsNetwork } from "../catalog/code/components/tool-calls-network";
-import { TraceWaterfall } from "../catalog/code/components/trace-waterfall";
-import { TrendChart } from "../catalog/code/components/trend-chart";
+import ProjectCardDemo from "../catalog/code/components/project-card/demo";
+import PromptLibraryDemo from "../catalog/code/components/prompt-library/demo";
+import RateLimitPlannerDemo from "../catalog/code/components/rate-limit-planner/demo";
+import ReasoningSummaryDemo from "../catalog/code/components/reasoning-summary/demo";
+import RepoMapDemo from "../catalog/code/components/repo-map/demo";
+import ResponseStreamDemo from "../catalog/code/components/response-stream/demo";
+import ReviewCenterDemo from "../catalog/code/components/review-center/demo";
+import RootCauseTreeDemo from "../catalog/code/components/root-cause-tree/demo";
+import RunControlsDemo from "../catalog/code/components/run-controls/demo";
+import RunTransitDemo from "../catalog/code/components/run-transit/demo";
+import RunWindowDemo from "../catalog/code/components/run-window/demo";
+import RunningNowDemo from "../catalog/code/components/running-now/demo";
+import ScheduledRunsDemo from "../catalog/code/components/scheduled-runs/demo";
+import SetupGuideDemo from "../catalog/code/components/setup-guide/demo";
+import StatCardDemo from "../catalog/code/components/stat-card/demo";
+import StepperFormDemo from "../catalog/code/components/stepper-form/demo";
+import ToasterDemo from "../catalog/code/components/toaster/demo";
+import TokenBudgetDemo from "../catalog/code/components/token-budget/demo";
+import TokenFlowDemo from "../catalog/code/components/token-flow/demo";
+import ToolAccessMapDemo from "../catalog/code/components/tool-access-map/demo";
+import ToolActivityDemo from "../catalog/code/components/tool-activity/demo";
+import ToolCallsNetworkDemo from "../catalog/code/components/tool-calls-network/demo";
+import TraceWaterfallDemo from "../catalog/code/components/trace-waterfall/demo";
+import TrendChartDemo from "../catalog/code/components/trend-chart/demo";
 import { UsageMeter } from "../catalog/code/components/usage-meter";
-import { VoiceSession } from "../catalog/code/components/voice-session";
+import VoiceSessionDemo from "../catalog/code/components/voice-session/demo";
 import { AgentMode } from "../catalog/code/illustrations/agent-mode";
 import AgentTeamDemo from "../catalog/code/illustrations/agent-team/demo";
 import CoverFlowDemo from "../catalog/code/illustrations/cover-flow/demo";
@@ -219,11 +218,8 @@ import AiAnswerDemo from "../catalog/code/components/ai-answer";
 import ChatComposerDemo from "../catalog/code/components/chat-composer";
 import ThinkingStateDemo from "../catalog/code/components/thinking-state/demo";
 import WritingAssistantDemo from "../catalog/code/components/writing-assistant";
-import { Icon } from "./icons";
 
-const options = [{ value: "overview", label: "Overview" }, { value: "activity", label: "Activity" }, { value: "tasks", label: "Tasks" }];
 const avatar = "/catalog/demo-avatar.svg";
-const panel = "w-72 max-w-full";
 
 const examples: Record<string, ReactNode> = {
   "blocks/mission-control": <MissionControlDemo />,
@@ -342,27 +338,27 @@ const examples: Record<string, ReactNode> = {
   "components/popover": <PopoverDemo />,
   "components/profile-menu": <ProfileMenuDemo />,
   "components/progress-tracker": <ProgressTracker steps={[{ id: "tools", label: "Connect your tools" }, { id: "notify", label: "Turn on notifications" }, { id: "updates", label: "Catch up on blockers" }, { id: "priorities", label: "Summarize priorities" }, { id: "project", label: "Create a project", done: true }]} autoPlay />,
-  "components/rating": <Rating defaultValue={4} />,
-  "components/reaction-bar": <ReactionBar />,
-  "components/resizable": <ResizablePanelGroup className="h-24 w-72 rounded-lg border border-line"><ResizablePanel className="grid place-items-center">Sources</ResizablePanel><ResizableHandle /><ResizablePanel className="grid place-items-center">Result</ResizablePanel></ResizablePanelGroup>,
-  "components/scroll-area": <ScrollArea maxHeight={115} className={panel}>{Array.from({ length: 8 }, (_, i) => <p key={i} className="border-b border-line p-2 text-sm">Activity {i + 1}</p>)}</ScrollArea>,
-  "components/segmented-control": <SegmentedControl options={options} defaultValue="overview" aria-label="Workspace view" />,
-  "components/select": <Select label="Workspace view" options={options} defaultValue="overview" />,
-  "components/separator": <div className={panel}><Separator label="Or continue with" /></div>,
-  "components/skeleton": <div className="flex w-56 items-center gap-3"><Skeleton width={35} height={35} radius="50%" /><div className="flex-1 space-y-2"><Skeleton line /><Skeleton line width="60%" /></div></div>,
-  "components/smart-recommendation": <SmartRecommendation defaultOpen options={[{ id: "1", label: "Review authorization", reason: "This run touched a restricted tool.", signal: 2 }]} />,
-  "components/spinner": <Spinner size={24} label="Loading" />,
-  "components/switch": <Switch label="Allow notifications" defaultChecked />,
-  "components/tag-input": <TagInput label="Topics" defaultValue={["Agents", "Research"]} />,
-  "components/text-area": <TextArea label="Notes" defaultValue="Summarize the latest changes." minRows={2} />,
-  "components/text-field": <TextField label="Workspace" placeholder="Workspace name" defaultValue="Confluence" clearable />,
-  "components/thinking-loader": <ThinkingLoader phases={["Comparing pricing", "Reading sources", "Preparing answer"]} loop />,
-  "components/time-picker": <TimePicker label="Start time" defaultValue="09:30" />,
-  "components/tips-panel": <TipsPanel tips={[{ id: "1", title: "Connect a tool", description: "Give your agent the context it needs.", action: "Connect", primary: true }]} />,
-  "components/toggle-group": <ToggleGroup type="single" items={options} defaultValue="overview" aria-label="View" />,
-  "components/tool-call-card": <ToolCallCard name="search_sources" summary="Read three documents" status="success" duration={1200} result={{ matched: 3 }} />,
-  "components/tooltip": <Tooltip content="Copy to clipboard" shortcut="Ctrl+C"><IconButton icon={<Icon name="copy" />} label="Copy" /></Tooltip>,
-  "components/tree-view": <TreeView defaultExpanded={["docs"]} items={[{ id: "docs", label: "Documents", children: [{ id: "notes", label: "notes.md" }, { id: "report", label: "report.md" }] }]} aria-label="Files" />,
+  "components/rating": <RatingDemo />,
+  "components/reaction-bar": <ReactionBarDemo />,
+  "components/resizable": <ResizableDemo />,
+  "components/scroll-area": <ScrollAreaDemo />,
+  "components/segmented-control": <SegmentedControlDemo />,
+  "components/select": <SelectDemo />,
+  "components/separator": <SeparatorDemo />,
+  "components/skeleton": <SkeletonDemo />,
+  "components/smart-recommendation": <SmartRecommendationDemo />,
+  "components/spinner": <SpinnerDemo />,
+  "components/switch": <SwitchDemo />,
+  "components/tag-input": <TagInputDemo />,
+  "components/text-area": <TextAreaDemo />,
+  "components/text-field": <TextFieldDemo />,
+  "components/thinking-loader": <ThinkingLoaderDemo />,
+  "components/time-picker": <TimePickerDemo />,
+  "components/tips-panel": <TipsPanelDemo />,
+  "components/toggle-group": <ToggleGroupDemo />,
+  "components/tool-call-card": <ToolCallCardDemo />,
+  "components/tooltip": <TooltipDemo />,
+  "components/tree-view": <TreeViewDemo />,
   "components/kpi-chart": <KpiChart />,
   "components/latency-range": <LatencyRangeDemo />,
   "components/memory-graph": <MemoryGraphDemo />,
@@ -375,32 +371,32 @@ const examples: Record<string, ReactNode> = {
   "components/permission-request": <PermissionRequestDemo />,
   "components/petri-net": <PetriNetDemo />,
   "components/plan-vs-actual": <PlanVsActualDemo />,
-  "components/project-card": <ProjectCard />,
-  "components/prompt-library": <PromptLibrary />,
-  "components/rate-limit-planner": <RateLimitPlanner />,
-  "components/reasoning-summary": <ReasoningSummary />,
-  "components/repo-map": <RepoMap />,
-  "components/response-stream": <ResponseStream />,
-  "components/review-center": <ReviewCenter />,
-  "components/root-cause-tree": <RootCauseTree />,
-  "components/run-controls": <RunControls />,
-  "components/run-transit": <RunTransit />,
-  "components/run-window": <RunWindow />,
-  "components/running-now": <RunningNow />,
-  "components/scheduled-runs": <ScheduledRuns />,
-  "components/setup-guide": <SetupGuide onEdit={() => {}} />,
-  "components/stat-card": <StatCard />,
-  "components/stepper-form": <StepperForm />,
-  "components/toaster": <Toaster />,
-  "components/token-budget": <TokenBudget />,
-  "components/token-flow": <TokenFlow />,
-  "components/tool-access-map": <ToolAccessMap />,
-  "components/tool-activity": <ToolActivity />,
-  "components/tool-calls-network": <ToolCallsNetwork />,
-  "components/trace-waterfall": <TraceWaterfall />,
-  "components/trend-chart": <TrendChart />,
+  "components/project-card": <ProjectCardDemo />,
+  "components/prompt-library": <PromptLibraryDemo />,
+  "components/rate-limit-planner": <RateLimitPlannerDemo />,
+  "components/reasoning-summary": <ReasoningSummaryDemo />,
+  "components/repo-map": <RepoMapDemo />,
+  "components/response-stream": <ResponseStreamDemo />,
+  "components/review-center": <ReviewCenterDemo />,
+  "components/root-cause-tree": <RootCauseTreeDemo />,
+  "components/run-controls": <RunControlsDemo />,
+  "components/run-transit": <RunTransitDemo />,
+  "components/run-window": <RunWindowDemo />,
+  "components/running-now": <RunningNowDemo />,
+  "components/scheduled-runs": <ScheduledRunsDemo />,
+  "components/setup-guide": <SetupGuideDemo />,
+  "components/stat-card": <StatCardDemo />,
+  "components/stepper-form": <StepperFormDemo />,
+  "components/toaster": <ToasterDemo />,
+  "components/token-budget": <TokenBudgetDemo />,
+  "components/token-flow": <TokenFlowDemo />,
+  "components/tool-access-map": <ToolAccessMapDemo />,
+  "components/tool-activity": <ToolActivityDemo />,
+  "components/tool-calls-network": <ToolCallsNetworkDemo />,
+  "components/trace-waterfall": <TraceWaterfallDemo />,
+  "components/trend-chart": <TrendChartDemo />,
   "components/usage-meter": <UsageMeter />,
-  "components/voice-session": <VoiceSession />,
+  "components/voice-session": <VoiceSessionDemo />,
   "illustrations/agent-mode": <AgentMode />,
   "illustrations/agent-team": <AgentTeamDemo />,
   "illustrations/cover-flow": <CoverFlowDemo />,

@@ -1,0 +1,38 @@
+/* Affect UI preview styling (tool-access-map demo), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
+.tam-demo {
+  grid-template-columns: minmax(0, 680px);
+  justify-content: center;
+  width: 100%;
+  display: grid;
+}
+.card__preview .tam-demo {
+  grid-template-columns: auto;
+  align-content: start;
+  padding: 50px 16px 0;
+  position: absolute;
+  inset: 0;
+  -webkit-mask: linear-gradient(#000 82%, #0000 99%);
+  mask: linear-gradient(#000 82%, #0000 99%);
+}
+.card__preview .tam-demo :is(.ui-tam, .ui-tamc) {
+  zoom: 0.52;
+  width: 680px;
+}
+.stage:has(.tam-demo) {
+  height: 560px;
+}
+.stage .tam-demo {
+  align-self: start;
+  margin-top: 72px;
+  padding-inline: 24px;
+}
+@media (width<=760px) {
+  .stage:has(.tam-demo) {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .stage .tam-demo {
+    margin-top: 84px;
+    padding-inline: 0;
+  }
+}

@@ -1,0 +1,49 @@
+/* Affect UI demo styling, MIT. The preview frame from the upstream page. See /catalog/AFFECTUI-LICENSE.txt. */
+
+.tv-demo { grid-template-columns: minmax(0, 360px); place-content: center; width: 100%; display: grid; }
+.tv-demo__card {
+  -webkit-font-smoothing: antialiased;
+  background: #fff;
+  border-radius: 16px;
+  grid-template-rows: auto 300px auto;
+  min-width: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: grid;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #ececec, 0 1px 2px #0000000a;
+}
+.tv-demo__head { align-items: baseline; gap: 8px; min-width: 0; height: 48px; padding: 14px 16px 0; display: flex; }
+.tv-demo__title { color: #171717; flex: none; font-size: 14px; font-weight: 500; line-height: 20px; }
+.tv-demo__sub { white-space: nowrap; text-overflow: ellipsis; color: #8f8f8f; flex: auto; min-width: 0; font-size: 12.5px; line-height: 16px; overflow: hidden; }
+.tv-demo__scroll { overscroll-behavior: contain; scrollbar-width: thin; min-height: 0; padding: 2px 8px 8px; overflow-y: auto; }
+.tv-demo__foot {
+  color: #8f8f8f;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-top: 1px solid #ececec;
+  height: 40px;
+  padding: 0 16px;
+  font-size: 12.5px;
+  line-height: 39px;
+  overflow: hidden;
+}
+:where(.dark, [data-theme="dark"]) .tv-demo__card { background: #19191b; box-shadow: 0 0 0 1px #2a2a2e; }
+:where(.dark, [data-theme="dark"]) .tv-demo__title { color: #ededed; }
+:where(.dark, [data-theme="dark"]) :is(.tv-demo__sub, .tv-demo__foot) { color: #8b8b92; }
+:where(.dark, [data-theme="dark"]) .tv-demo__foot { border-color: #2a2a2e; }
+
+.tv-demo--clean .tv-demo__card {
+  border-radius: 10px;
+  grid-template-rows: auto 300px auto;
+  font-family: Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 0 0 0.5px #0000000f, 0 1px 1px -1px #0000001a, 0 1px 2px #0000000d;
+}
+.tv-demo--clean .tv-demo__head { height: 44px; padding: 12px 14px 0; }
+.tv-demo--clean .tv-demo__title { color: #000; font-size: 13px; }
+.tv-demo--clean .tv-demo__sub { color: #00000073; font-size: 12px; }
+.tv-demo--clean .tv-demo__scroll { padding: 2px 6px 6px; }
+.tv-demo--clean .tv-demo__foot { color: #00000073; border-top: 0.5px solid #0000000f; height: 36px; padding: 0 14px; font-size: 12px; line-height: 35.5px; }
+:where(.dark, [data-theme="dark"]) .tv-demo--clean .tv-demo__card { background: #1c1c1e; box-shadow: 0 0 0 0.5px #ffffff1a, 0 1px 2px #0006; }
+:where(.dark, [data-theme="dark"]) .tv-demo--clean .tv-demo__title { color: #ffffffeb; }
+:where(.dark, [data-theme="dark"]) .tv-demo--clean :is(.tv-demo__sub, .tv-demo__foot) { color: #ffffff75; }
+:where(.dark, [data-theme="dark"]) .tv-demo--clean .tv-demo__foot { border-color: #ffffff14; }

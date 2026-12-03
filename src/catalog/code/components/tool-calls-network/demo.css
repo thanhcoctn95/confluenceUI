@@ -1,0 +1,5 @@
+/* Affect UI preview styling (tool-calls-network demo), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
+.tcn-demo { grid-template-columns: minmax(0, 900px); justify-content: center; width: 100%; display: grid; padding-inline: 24px }
+@media (width <= 760px) {
+  .tcn-demo { padding-inline: 0 }
+}

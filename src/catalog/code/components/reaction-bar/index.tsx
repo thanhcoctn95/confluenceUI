@@ -6,7 +6,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 /*
  * Reaction Bar (clean style) – like, comment, repost and share as a row of quiet chips, in a single self-contained file.
  * Tapping an action marks the chip as yours with a light blue tint, its icon pops, and the count rolls in digit by
- * digit while the chip glides to its new width. The styles are injected below, so no extra files are needed.
+ * digit while the chip glides to its new width. The styles live in index.css.
  */
 
 export type ReactionKey = "like" | "comment" | "repost" | "share";
@@ -59,31 +59,29 @@ export function ReactionBar({ reactions = {}, onReact, actions: actionsProp = ["
   if (!actions.length) return null;
 
   return (
-    <>
-      <div className={["ui-rbc", className].filter(Boolean).join(" ")} role="group" aria-label="Reactions">
-        {actions.map((key) => {
-          const { count, active } = state[key];
-          const [verb, noun] = labels[key];
-          return (
-            <button
-              key={key}
-              type="button"
-              className="ui-rbc__btn"
-              data-kind={key}
-              aria-pressed={active}
-              aria-label={`${verb}${count ? `, ${exact.format(count)} ${count === 1 ? noun.slice(0, -1) : noun}` : ""}`}
-              title={count >= 1000 ? `${exact.format(count)} ${noun}` : undefined}
-              onClick={() => toggle(key)}
-            >
-              <span className="ui-rbc__icon" key={popped[key] ?? 0} data-pop={popped[key] ? true : undefined}>
-                {icons[key]}
-              </span>
-              <Count value={count} />
-            </button>
-          );
-        })}
-      </div>
-    </>
+    <div className={["ui-rbc", className].filter(Boolean).join(" ")} role="group" aria-label="Reactions">
+      {actions.map((key) => {
+        const { count, active } = state[key];
+        const [verb, noun] = labels[key];
+        return (
+          <button
+            key={key}
+            type="button"
+            className="ui-rbc__btn"
+            data-kind={key}
+            aria-pressed={active}
+            aria-label={`${verb}${count ? `, ${exact.format(count)} ${count === 1 ? noun.slice(0, -1) : noun}` : ""}`}
+            title={count >= 1000 ? `${exact.format(count)} ${noun}` : undefined}
+            onClick={() => toggle(key)}
+          >
+            <span className="ui-rbc__icon" key={popped[key] ?? 0} data-pop={popped[key] ? true : undefined}>
+              {icons[key]}
+            </span>
+            <Count value={count} />
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -98,7 +96,7 @@ function Count({ value }: { value: number }) {
     const o = outer.current;
     const i = inner.current;
     if (!o || !i) return;
-    o.style.setProperty("--aui-tw-width", `${i.offsetWidth}px`);
+    o.style.width = `${i.offsetWidth}px`;
     if (first.current) {
       first.current = false;
       requestAnimationFrame(() => o.setAttribute("data-smooth", ""));

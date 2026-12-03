@@ -1,0 +1,6 @@
+/* Affect UI preview styling (tool-activity demo), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
+.aact-demo { grid-template-columns: minmax(0, 500px); justify-content: center; width: 100%; display: grid }
+.stage .aact-demo { align-self: center; padding-inline: 24px }
+@media (width <= 760px) {
+  .stage .aact-demo { padding-inline: 0 }
+}

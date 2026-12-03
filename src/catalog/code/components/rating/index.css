@@ -115,13 +115,8 @@
   @apply [--ui-rtgc-wash-on:rgba(255,_255,_255,_0.09)];
   @apply [--ui-rtgc-focus:var(--aui-focus,_rgba(77,_141,_255,_0.8))];
 }
-@theme static {
-
+/* Plain @keyframes, not inside @theme: Tailwind drops theme keyframes it thinks are unused (ui-rtgc-thumb-down,
+   only referenced through animation-name) */
 @keyframes ui-rtgc-pop { 0% { transform: scale(0.6); } 55% { transform: scale(1.22); } 100% { transform: scale(1); } }
 @keyframes ui-rtgc-thumb { 0% { transform: scale(0.8) rotate(0); } 45% { transform: scale(1.18) rotate(-12deg); } 100% { transform: scale(1) rotate(0); } }
 @keyframes ui-rtgc-thumb-down { 0% { transform: scale(0.8) rotate(0); } 45% { transform: scale(1.18) rotate(12deg); } 100% { transform: scale(1) rotate(0); } }
-}
-[style*="--aui-tw-animation-delay:"] {
-  @apply [animation-delay:var(--aui-tw-animation-delay)]!;
-}
-

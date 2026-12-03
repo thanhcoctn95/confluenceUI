@@ -32,7 +32,7 @@ export function Skeleton({ width = "100%", height = 12, radius, line, className,
     <span
       {...(line ? {} : rest)}
       className={["ui-sklc", line ? null : className].filter(Boolean).join(" ")}
-      style={tailwindStyle({ width, height, borderRadius: radius, ...(line ? null : style) })}
+      style={{ width, height, borderRadius: radius, ...(line ? null : style) }}
       aria-hidden="true"
     />
   );
@@ -42,7 +42,7 @@ export function Skeleton({ width = "100%", height = 12, radius, line, className,
         <span
           {...rest}
           className={["ui-sklc__line", className].filter(Boolean).join(" ")}
-          style={tailwindStyle({ height: line === true ? "1lh" : line, ...style } as CSSProperties)}
+          style={{ height: line === true ? "1lh" : line, ...style } as CSSProperties}
           aria-hidden="true"
         >
           {bar}
@@ -69,20 +69,4 @@ export function Loading({ label = "Loading", className, children, ...rest }: Loa
       {children}
     </div>
   );
-}
-
-// Only runtime values are set inline; Tailwind owns the declarations.
-function tailwindStyle(style: import("react").CSSProperties | undefined): import("react").CSSProperties | undefined {
-  if (!style) return style;
-  const bindings: Record<string, string | number> = {};
-  for (const [key, value] of Object.entries(style)) {
-    if (value == null) continue;
-    switch (key) {
-      case "borderRadius": bindings["--aui-tw-border-radius"] = typeof value === "number" ? `${value}px` : value; break;
-      case "height": bindings["--aui-tw-height"] = typeof value === "number" ? `${value}px` : value; break;
-      case "width": bindings["--aui-tw-width"] = typeof value === "number" ? `${value}px` : value; break;
-      default: bindings[key] = value;
-    }
-  }
-  return bindings as import("react").CSSProperties;
 }

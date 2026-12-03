@@ -1,0 +1,16 @@
+/* Preview stage (demo.tsx), as on affectui.com */
+.rwn-demo {
+  grid-template-columns: minmax(0, 500px);
+  justify-content: center;
+  width: 100%;
+  display: grid;
+}
+[data-catalog-stage] .rwn-demo {
+  align-self: center;
+  padding-inline: 24px;
+}
+@media (width <= 760px) {
+  [data-catalog-stage] .rwn-demo {
+    padding-inline: 0;
+  }
+}

@@ -92,7 +92,3 @@
   @apply [--ui-rszc-grip-edge:rgba(255,_255,_255,_0.16)];
   @apply [--ui-rszc-focus:var(--aui-focus,_rgba(77,_141,_255,_0.8))];
 }
-[style*="--aui-tw-flex:"] {
-  @apply [flex:var(--aui-tw-flex)]!
-}
-

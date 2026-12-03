@@ -75,7 +75,10 @@ export function TreeView({
   const { roots, byId } = useMemo(() => normalize(items), [items]);
 
   const [innerOpen, setInnerOpen] = useState<string[]>(() => (Array.isArray(defaultExpanded) ? defaultExpanded : []));
-  const openList = expandedProp !== undefined ? (Array.isArray(expandedProp) ? expandedProp : []) : innerOpen;
+  const openList = useMemo(
+    () => (expandedProp !== undefined ? (Array.isArray(expandedProp) ? expandedProp : []) : innerOpen),
+    [expandedProp, innerOpen],
+  );
   const open = useMemo(() => new Set(openList.map(String)), [openList]);
 
   const [innerSel, setInnerSel] = useState<string | null>(defaultSelected);
@@ -83,7 +86,9 @@ export function TreeView({
 
   const [focused, setFocused] = useState<string | null>(null);
   // Branches that were open once keep their rows, so closing (and opening again) can animate
-  const seen = useRef(new Set<string>());
+  // (kept in state, adjusted while rendering, as the React lint forbids writing a ref during render)
+  const [seen, setSeen] = useState<ReadonlySet<string>>(() => new Set());
+  if ([...open].some((id) => !seen.has(id))) setSeen(new Set([...seen, ...open]));
 
   // The rows you can see, top to bottom
   const visible = useMemo(() => {
@@ -211,7 +216,6 @@ export function TreeView({
     list.map((e) => {
       const branch = e.kids !== null;
       const isOpen = branch && open.has(e.id);
-      if (isOpen) seen.current.add(e.id);
       const disabled = !!e.node.disabled;
       const labelId = `${uid}-l${e.n}`;
       const metaId = `${uid}-m${e.n}`;
@@ -282,7 +286,7 @@ export function TreeView({
           {branch && (
             <div className="ui-tvc__fold" data-open={isOpen || undefined}>
               <ul role="group" className="ui-tvc__group" style={{ ["--ui-tvc-d" as string]: e.depth + 1 }}>
-                {(isOpen || seen.current.has(e.id)) &&
+                {(isOpen || seen.has(e.id)) &&
                   (e.kids!.length ? (
                     level(e.kids!)
                   ) : (

@@ -1,0 +1,8 @@
+/* Affect UI demo styling, MIT. The preview frame around Run Controls. See /catalog/AFFECTUI-LICENSE.txt. */
+
+.rcl-demo {
+  grid-template-columns: minmax(0, 520px);
+  justify-content: center;
+  width: 100%;
+  display: grid;
+}

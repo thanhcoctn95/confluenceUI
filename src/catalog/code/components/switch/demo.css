@@ -1,0 +1,21 @@
+/* Affect UI demo styling, MIT. The preview frame from the upstream page. See /catalog/AFFECTUI-LICENSE.txt. */
+
+.sw-demo { grid-template-columns: minmax(0, 400px); place-content: center; width: 100%; display: grid; }
+.sw-democ { gap: 16px; min-width: 0; display: grid; }
+.sw-democ__rows {
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 10px;
+  min-width: 0;
+  padding: 4px 16px;
+  display: grid;
+  box-shadow: 0 0 0 0.5px #0000000f, 0 1px 1px -1px #0000001a, 0 1px 2px #0000000d;
+}
+.sw-democ__rows > * { padding: 12px 0; }
+.sw-democ__rows > * + * { box-shadow: inset 0 0.5px #0000000f; }
+.sw-democ > :last-child { padding-left: 4px; }
+:where(.dark, [data-theme="dark"]) .sw-democ__rows { background: #141416; box-shadow: 0 0 0 0.5px #ffffff1a, 0 1px 2px #0006; }
+:where(.dark, [data-theme="dark"]) .sw-democ__rows > * + * { box-shadow: inset 0 0.5px #ffffff14; }
+@media (width <= 560px) {
+  .sw-democ__rows { padding: 4px 14px; }
+}

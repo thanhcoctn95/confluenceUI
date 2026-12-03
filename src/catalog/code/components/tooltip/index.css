@@ -1,4 +1,5 @@
 /* Affect UI styling, MIT. Import after Tailwind CSS v4. See /catalog/AFFECTUI-LICENSE.txt. */
+/* Colors and motion as variables – override them on .ui-tipc (see Theming in the docs) */
 .ui-tipc {
   @apply [--ui-tipc-bg:rgba(24,_24,_27,_0.92)];
   @apply [--ui-tipc-ink:#fcfcfc];
@@ -53,6 +54,10 @@
 .ui-tipc[data-side="left"] { @apply [animation-name:ui-tipc-in-left]; }
 .ui-tipc[data-side="right"] { @apply [animation-name:ui-tipc-in-right]; }
 .ui-tipc[data-instant] { @apply [animation:none]; }
+@keyframes ui-tipc-in { from { opacity: 0; transform: translateY(2px); } }
+@keyframes ui-tipc-in-down { from { opacity: 0; transform: translateY(-2px); } }
+@keyframes ui-tipc-in-left { from { opacity: 0; transform: translateX(2px); } }
+@keyframes ui-tipc-in-right { from { opacity: 0; transform: translateX(-2px); } }
 
 /* Touch screens (a tablet with a mouse or pen): a little larger type */
 @media (pointer: coarse) {
@@ -71,16 +76,3 @@
   @apply [--ui-tipc-shadow:0_4px_12px_-4px_rgba(0,_0,_0,_0.6)];
   @apply [color-scheme:dark];
 }
-@theme static {
-@keyframes ui-tipc-in { from { opacity: 0; transform: translateY(2px); } }
-@keyframes ui-tipc-in-down { from { opacity: 0; transform: translateY(-2px); } }
-@keyframes ui-tipc-in-left { from { opacity: 0; transform: translateX(2px); } }
-@keyframes ui-tipc-in-right { from { opacity: 0; transform: translateX(-2px); } }
-}
-[style*="--aui-tw-left:"] {
-  @apply [left:var(--aui-tw-left)]!;
-}
-[style*="--aui-tw-top:"] {
-  @apply [top:var(--aui-tw-top)]!;
-}
-

@@ -188,29 +188,8 @@
   @apply [color-scheme:dark];
 }
 :where(.dark, [data-theme="dark"]) .ui-tpkc[data-disabled] .ui-tpkc__box { @apply [box-shadow:0_0_0_0.5px_rgba(255,_255,_255,_0.12)]; }
-@theme static {
-
+/* Plain @keyframes, not inside @theme: Tailwind drops theme keyframes only referenced via animation-name */
 @keyframes ui-tpkc-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 @keyframes ui-tpkc-in-up { from { opacity: 0; transform: translateY(4px) scale(0.98); } }
 @keyframes ui-tpkc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes ui-tpkc-message { from { opacity: 0; transform: translateY(-3px); filter: blur(2px); } }
-}
-[style*="--aui-tw-height:"] {
-  @apply [height:var(--aui-tw-height)]!;
-}
-[style*="--aui-tw-left:"] {
-  @apply [left:var(--aui-tw-left)]!;
-}
-[style*="--aui-tw-max-height:"] {
-  @apply [max-height:var(--aui-tw-max-height)]!;
-}
-[style*="--aui-tw-top:"] {
-  @apply [top:var(--aui-tw-top)]!;
-}
-[style*="--aui-tw-transform:"] {
-  @apply [transform:var(--aui-tw-transform)]!;
-}
-[style*="--aui-tw-width:"] {
-  @apply [width:var(--aui-tw-width)]!;
-}
-

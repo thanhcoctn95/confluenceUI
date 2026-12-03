@@ -108,7 +108,9 @@ export function TagInput({
         left.push(p);
         why ||= check;
       } else if (tags.includes(p) || added.includes(p)) {
-        setFlash({ tag: p, n: Date.now() });
+        // A running count instead of upstream's Date.now(): same role (a fresh data-flash value), but the React lint
+        // rejects Date.now() here as an impure call.
+        setFlash((f) => ({ tag: p, n: (f?.n ?? 0) + 1 }));
       } else if (max != null && tags.length + added.length >= max) {
         left.push(p);
         why ||= `Up to ${max} at a time.`;
@@ -117,15 +119,31 @@ export function TagInput({
     if (added.length) {
       set([...tags, ...added]);
       setSaid(added.length === 1 ? `${added[0]} added` : `${added.length} added`);
+      // The field turns disabled once it's full, which would drop focus to <body> and leave a keyboard user with
+      // nothing to press (chips aren't in the tab order). Hand focus to the last chip instead: Backspace there frees
+      // a slot and returns to the field. (Not in upstream, which loses focus here.)
+      if (max != null && tags.length + added.length >= max && document.activeElement === input.current) {
+        window.setTimeout(() => chips().at(-1)?.focus());
+      }
     }
     setDraft([left.join(splitOnSpace ? " " : ", "), rest].filter(Boolean).join(splitOnSpace ? " " : ", "));
     setProblem(why);
   };
 
   const remove = (tag: string, focusInput = true) => {
+    if (disabled) return;
     set(tags.filter((t) => t !== tag));
+    // A chip removed mid-flash never fires its animationend; without this, adding it again later flashes instead of
+    // playing the entry animation. (Not in upstream.)
+    if (flash?.tag === tag) setFlash(null);
     setSaid(`${tag} removed`);
-    if (focusInput) input.current?.focus();
+    if (focusInput) {
+      // On a full field the input is still disabled until this removal renders, so focus() would do nothing.
+      // Wait for that render. (Upstream focuses at once and the click on × leaves focus where it was.)
+      const el = input.current;
+      if (el?.disabled && !disabled) window.setTimeout(() => el.focus());
+      else el?.focus();
+    }
   };
 
   const chips = () => [...(box.current?.querySelectorAll<HTMLElement>(".ui-tagc__chip") ?? [])];
@@ -165,6 +183,8 @@ export function TagInput({
   };
 
   const onChipKey = (e: KeyboardEvent<HTMLElement>, i: number) => {
+    // A disabled field shows its chips but must not lose them to Backspace/Delete
+    if (disabled) return;
     const list = chips();
     if (e.key === "ArrowLeft") {
       e.preventDefault();

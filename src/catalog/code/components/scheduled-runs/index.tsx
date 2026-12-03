@@ -1,27 +1,51 @@
-/* Adapted from Affect UI (components/scheduled-runs-clean.tsx), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
+/* Adapted from Affect UI (components/scheduled-runs-clean), MIT. See /catalog/AFFECTUI-LICENSE.txt. */
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import "./index.css";
 
 /*
- * Scheduled Runs – a week of sessions with a usage limit each. Small tasks fill the gaps, big ones
- * are split across sessions, and any card can be dragged or moved with the keyboard between them.
- * `planWeek` is exported so the same plan can be made on the server.
+ * Scheduled Runs – agent tasks sorted into a week of sessions, each with a usage limit. Booked tasks keep their
+ * session; Auto sorts the stack in one card at a time (small tasks fill the gaps, big ones are split across
+ * sessions), Manual puts the sorted-in cards back. Cards can be dragged, or picked up with Space and moved with
+ * the arrow keys; Enter or a click shows a card's details. `planWeek` makes the same plan without the component.
  */
+
+export type ScheduledTaskStat = {
+  icon: "files" | "pr" | "tests" | "messages" | "issues" | "links";
+  value: number | string;
+  label?: string;
+};
 
 export type ScheduledTask = {
   id: string;
   title: string;
-  /** Share of one session's limit, in percent */
+  /** What it takes out of one session's limit, in the unit of `limit` (percent by default) */
   usage: number;
   agent?: string;
   detail?: string;
   logo?: ReactNode;
-  /** Booked cards keep their place */
+  /** Up to two small stats on the card */
+  stats?: ScheduledTaskStat[];
+  /** Booked: the session it runs in */
   at?: { day: number; session: number };
 };
-export type WeekSlot = { day: number; session: number };
+
+export type ScheduledSlot = { day: number; session: number };
+
 export type ScheduledPart = {
   task: ScheduledTask;
   day: number;
@@ -30,305 +54,1003 @@ export type ScheduledPart = {
   part: number;
   parts: number;
 };
+
 export type ScheduledAgent = { name: string; logo?: ReactNode };
 
 export type ScheduledRunsProps = {
-  tasks?: ScheduledTask[];
-  /** Column heads */
-  days?: (string | { name: string; date?: string })[];
-  /** Row heads – when a session starts */
+  tasks: ScheduledTask[];
+  /** Column heads – three days read best */
+  days?: (string | { name: string; date?: string | number })[];
+  /** Row heads – when each session starts */
   sessions?: string[];
-  /** The session running now */
-  now?: WeekSlot;
-  /** What one session can take */
+  /** The session running now – earlier ones take no new tasks */
+  now?: ScheduledSlot;
+  /** What one session can take, in the unit of usage */
   limit?: number;
-  /** A split task never leaves a smaller piece */
+  /** A split task never leaves a piece smaller than this in a session */
   minPiece?: number;
   agents?: ScheduledAgent[];
   defaultMode?: "auto" | "manual";
-  /** Sort the stack in on its own */
+  /** In Auto: sorts the stack in on its own – after 800ms, or after the number of ms */
   autoRun?: boolean | number;
-  /** Clear the week and sort in again, for demos */
+  /** Clears the week and sorts in again, over and over – for demos */
   loop?: boolean;
   title?: string;
   note?: string;
   onScheduled?: (parts: ScheduledPart[]) => void;
   onPlace?: (task: ScheduledTask, parts: ScheduledPart[]) => void;
-  onMove?: (part: ScheduledPart, to: WeekSlot) => void;
+  onMove?: (part: ScheduledPart, to: ScheduledSlot) => void;
   className?: string;
 };
 
-const DEFAULT_DAYS = [
-  { name: "MON", date: "27" },
-  { name: "TUE", date: "28" },
-  { name: "WED", date: "29" },
-];
-const DEFAULT_SESSIONS = ["07:00", "12:00", "17:00"];
-const DEFAULT_AGENTS = [
-  { name: "Claude Code" },
-  { name: "Codex" },
-  { name: "Gemini CLI" },
-];
-const DEFAULT_TASKS: ScheduledTask[] = [
-  { id: "upgrade", title: "Upgrade to React 19", usage: 30, agent: "Claude Code", detail: "Bump every package and fix the new types", at: { day: 0, session: 0 } },
-  { id: "triage", title: "Triage 120 open issues", usage: 25, agent: "Codex", detail: "Label, size and close the stale ones", at: { day: 1, session: 0 } },
-  { id: "release", title: "Ship the v3.0 release", usage: 60, agent: "Claude Code", detail: "Changelog, docs and the publish step", at: { day: 2, session: 0 } },
-  { id: "metrics", title: "Q4 metrics report", usage: 40, agent: "Gemini CLI", detail: "Pull the numbers into one page", at: { day: 0, session: 1 } },
-  { id: "oauth", title: "Migrate auth to OAuth 2.1", usage: 140, agent: "Claude Code", detail: "Move every login to PKCE and keep the old tokens working" },
-  { id: "flaky", title: "Fix the flaky checkout suite", usage: 35, agent: "Claude Code", detail: "Find why 12 tests fail one run in twenty and fix them" },
-  { id: "themes", title: "Support themes for October", usage: 25, agent: "Gemini CLI", detail: "Cluster 480 tickets into themes, with quotes for each" },
-  { id: "billing", title: "Split billing into a service", usage: 90, agent: "Claude Code", detail: "Move invoices, usage and webhooks out of the monolith" },
-  { id: "changelog", title: "November changelog", usage: 20, agent: "Gemini CLI", detail: "Everything merged since November 1, grouped for skimmers" },
-  { id: "api", title: "Public API reference", usage: 45, agent: "Codex", detail: "Every endpoint with a curl and an SDK example" },
-  { id: "migrate", title: "Migrate auth to OAuth 2.1", usage: 140, agent: "Claude Code", detail: "Roll the new login out behind a flag" },
-];
+type Piece = { cell: number; usage: number };
+type Load = { used: number[]; count: number[] };
+type Chip = {
+  key: string;
+  task: ScheduledTask;
+  cell: number;
+  usage: number;
+  part: number;
+  parts: number;
+  booked?: boolean;
+  manual?: boolean;
+};
+type Drag = { kind: "task"; id: string } | { kind: "card"; key: string; from: number; usage: number };
+type Flight = { id: string; key: string; rest: Chip[] };
+type Info = { of: Drag; left: number; top: number };
+type KeyHold = { d: Drag; at: number; from: HTMLElement };
 
-/** Booked tasks keep their slot; the rest fill the first session with room, splitting only when needed. */
-export function planWeek(
-  tasks: ScheduledTask[],
-  days: number,
-  sessions: number,
-  limit: number,
-  minPiece: number,
-): { parts: ScheduledPart[]; stack: ScheduledTask[] } {
-  const parts: ScheduledPart[] = [];
-  const used: number[] = Array(days * sessions).fill(0);
-  const stack: ScheduledTask[] = [];
-  const valid = (t: ScheduledTask) => t && Number.isFinite(t.usage) && t.usage > 0;
-  const size = (t: ScheduledTask) => Math.max(1, t.usage);
-  const slots = Array.from({ length: days * sessions }, (_, i) => ({ day: Math.floor(i / sessions), session: i % sessions }));
+const DAYS = ["Mon", "Tue", "Wed"];
+const SESSIONS = ["07:00", "12:00", "17:00"];
+const MAX_CARDS = 2;
+const FLY_MS = 640;
+const INFO_WIDTH = 264;
+const NEXT_MS = 160;
 
-  tasks.filter(valid).forEach((task) => {
-    if (task.at && task.at.day >= 0 && task.at.day < days && task.at.session >= 0 && task.at.session < sessions) {
-      const key = task.at.day * sessions + task.at.session;
-      const whole = Math.min(limit, size(task));
-      parts.push({ task, ...task.at, usage: whole, part: 1, parts: 1 });
-      used[key] += whole;
-      return;
-    }
-    stack.push(task);
-  });
+const usageOf = (task: ScheduledTask) => (Number.isFinite(task.usage) ? Math.max(1, task.usage) : 0);
 
-  // A task that fits one session waits for one with room; only a task bigger than the limit is split.
-  const rest: ScheduledTask[] = [];
-  stack.sort((a, b) => size(b) - size(a)).forEach((task) => {
-    const need = size(task);
-    if (need <= limit) {
-      const free = slots.find((s) => used[s.day * sessions + s.session] + need <= limit);
-      if (free) {
-        parts.push({ task, ...free, usage: need, part: 1, parts: 1 });
-        used[free.day * sessions + free.session] += need;
-        return;
+// Where a task goes from `from` on. Auto (no mode) never splits a task that fits one session; "booked" puts it in
+// `from` whatever is there; "drop" starts at `from` and runs on into the next sessions, then wraps to `earliest`.
+function fit(task: ScheduledTask, from: number, load: Load, limit: number, minPiece: number, mode?: "booked" | "drop", earliest = from): Piece[] | null {
+  let left = usageOf(task);
+  if (left <= 0) return null;
+  const whole = left <= limit && mode !== "drop";
+  const pieces: Piece[] = [];
+  const cells = Array.from({ length: load.used.length }, (_, i) => i).filter((i) => i >= from);
+  if (mode === "drop") for (let i = earliest; i < from; i++) cells.push(i);
+  for (const cell of cells) {
+    if (left <= 0) break;
+    const room = limit - load.used[cell];
+    let take = 0;
+    if (mode === "booked" && cell === from) take = whole ? left : Math.min(left, Math.max(room, minPiece));
+    else if (load.count[cell] < MAX_CARDS && room > 0) {
+      if (whole) take = room >= left ? left : 0;
+      else if (room >= Math.min(minPiece, left)) {
+        // Leave at least `minPiece` for the next session rather than a sliver (110 → 95 + 15, not 100 + 10).
+        let piece = Math.min(room, left);
+        if (left - piece > 0 && left - piece < minPiece) piece = left - minPiece;
+        take = piece >= Math.min(minPiece, left) ? piece : 0;
       }
-      rest.push(task);
-      return;
     }
-    let left = need;
-    const pieces: ScheduledPart[] = [];
-    for (const slot of slots) {
-      if (left <= 0) break;
-      const room = limit - used[slot.day * sessions + slot.session];
-      if (room < minPiece) continue;
-      const take = Math.min(room, left);
-      pieces.push({ task, ...slot, usage: take, part: pieces.length + 1, parts: 0 });
-      used[slot.day * sessions + slot.session] += take;
-      left -= take;
+    if (take === 0) {
+      if (mode === "drop" && cell === from) return null;
+      continue;
     }
-    if (left > 0 && pieces.length) {
-      const last = pieces[pieces.length - 1];
-      last.usage += left;
-      used[last.day * sessions + last.session] += left;
-    }
-    pieces.forEach((p) => { p.parts = pieces.length; parts.push(p); });
-    if (!pieces.length) rest.push(task);
-  });
-
-  return { parts, stack: rest };
+    pieces.push({ cell, usage: take });
+    left -= take;
+  }
+  return left > 0 && mode !== "booked" ? null : pieces;
 }
 
+const commit = (load: Load, pieces: Piece[]) =>
+  pieces.forEach((piece) => {
+    load.used[piece.cell] += piece.usage;
+    load.count[piece.cell] += 1;
+  });
+
+/** The plan without the component: booked tasks in their sessions, the rest sorted in from `now` on. */
+export function planWeek(tasks: ScheduledTask[], days: number, sessions: number, now: ScheduledSlot = { day: 0, session: 0 }, limit = 100, minPiece = 15) {
+  const cells = days * sessions;
+  const load: Load = { used: Array(cells).fill(0), count: Array(cells).fill(0) };
+  const parts = (task: ScheduledTask, pieces: Piece[]): ScheduledPart[] =>
+    pieces.map((piece, i) => ({
+      task,
+      day: Math.floor(piece.cell / sessions),
+      session: piece.cell % sessions,
+      usage: piece.usage,
+      part: i + 1,
+      parts: pieces.length,
+    }));
+  const booked: ScheduledPart[] = [];
+  const placed: ScheduledPart[][] = [];
+  const unplaced: ScheduledTask[] = [];
+  for (const task of tasks) {
+    if (!task.at) continue;
+    const cell = task.at.day * sessions + task.at.session;
+    if (cell < 0 || cell >= cells) continue;
+    const pieces = fit(task, cell, load, limit, minPiece, "booked") ?? [];
+    commit(load, pieces);
+    booked.push(...parts(task, pieces));
+  }
+  const start = Math.max(0, now.day * sessions + now.session);
+  for (const task of tasks) {
+    if (task.at) continue;
+    const pieces = fit(task, start, load, limit, minPiece);
+    if (pieces) {
+      commit(load, pieces);
+      placed.push(parts(task, pieces));
+    } else unplaced.push(task);
+  }
+  return { booked, placed, unplaced, used: load.used };
+}
+
+const pct = (v: number) => `${Math.round(v)}%`;
+const shareOf = (usage: number, limit: number) => (Number.isFinite(usage) ? pct((Math.max(1, usage) / limit) * 100) : "–");
+const compact = (v: number | string) =>
+  typeof v === "number" && v >= 1e4 ? new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(v) : String(v);
+
 export function ScheduledRuns({
-  tasks = DEFAULT_TASKS,
-  days = DEFAULT_DAYS,
-  sessions = DEFAULT_SESSIONS,
+  tasks: tasksProp,
+  days = DAYS,
+  sessions = SESSIONS,
   now = { day: 0, session: 0 },
   limit = 100,
   minPiece = 15,
-  agents = DEFAULT_AGENTS,
+  agents,
   defaultMode = "auto",
   autoRun = false,
   loop = false,
   title = "This week",
-  note = "5-hour sessions",
+  note,
   onScheduled,
   onPlace,
   onMove,
   className,
 }: ScheduledRunsProps) {
-  const [mode, setMode] = useState<"auto" | "manual">(defaultMode);
-  const [parts, setParts] = useState<ScheduledPart[]>(() =>
-    tasks.filter((t) => t.at).map((t) => ({ task: t, ...t.at!, usage: Math.min(limit, Math.max(1, t.usage)), part: 1, parts: 1 })),
+  // Parents often pass a fresh array every render (a filter, or state set from onScheduled). Only a change in
+  // content counts as new tasks; otherwise the schedule would reset on every parent render.
+  const tasksKey = JSON.stringify(tasksProp.map((t) => [t.id, t.title, t.usage, t.agent, t.detail, t.at?.day, t.at?.session, t.stats]));
+  const [stable, setStable] = useState({ key: tasksKey, tasks: tasksProp });
+  if (stable.key !== tasksKey) setStable({ key: tasksKey, tasks: tasksProp });
+  const tasks = stable.key === tasksKey ? stable.tasks : tasksProp;
+  const perDay = sessions.length;
+  const cells = days.length * perDay;
+  const nowCell = now.day * perDay + now.session;
+  const toPart = (chip: Chip): ScheduledPart => ({
+    task: chip.task,
+    day: Math.floor(chip.cell / perDay),
+    session: chip.cell % perDay,
+    usage: chip.usage,
+    part: chip.part,
+    parts: chip.parts,
+  });
+  const bookedChips = useMemo<Chip[]>(
+    () =>
+      planWeek(
+        tasks.filter((task) => task.at),
+        days.length,
+        perDay,
+        undefined,
+        limit,
+        minPiece,
+      ).booked.map((part, i) => ({
+        key: `booked-${i}`,
+        task: part.task,
+        cell: part.day * perDay + part.session,
+        usage: part.usage,
+        part: part.part,
+        parts: part.parts,
+        booked: true,
+      })),
+    [tasks, days.length, perDay, limit, minPiece],
   );
-  const [stack, setStack] = useState<ScheduledTask[]>(() => tasks.filter((t) => !t.at && Number.isFinite(t.usage)));
-  const [details, setDetails] = useState<string | null>(null);
-  const [held, setHeld] = useState<{ key: string; day: number; session: number } | null>(null);
-  const [filter, setFilter] = useState<string | null>(null);
-  const [live, setLive] = useState("");
-  const board = useRef<HTMLDivElement>(null);
-
+  const queue = useMemo(() => tasks.filter((task) => !task.at), [tasks]);
+  const [chips, setChips] = useState<Chip[]>(bookedChips);
+  const [skipped, setSkipped] = useState<string[]>([]);
+  const [flight, setFlight] = useState<Flight | null>(null);
+  const [running, setRunning] = useState(false);
+  const [fresh, setFresh] = useState<string[]>([]);
+  const [held, setHeld] = useState<Drag | null>(null);
+  const [over, setOver] = useState<number | null>(null);
+  const [touched, setTouched] = useState(false);
+  const [mode, setMode] = useState(defaultMode);
+  const [hovered, setHovered] = useState(false);
+  const [agent, setAgent] = useState<string | null>(null);
+  const [info, setInfo] = useState<Info | null>(null);
+  const [announce, setAnnounce] = useState("");
+  const rootRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
+  const timers = useRef<number[]>([]);
+  const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
   useEffect(() => {
-    if (mode !== "auto" || !autoRun) return;
-    const delay = typeof autoRun === "number" ? autoRun : 800;
-    const id = window.setTimeout(() => {
-      const plan = planWeek(tasks, days.length, sessions.length, limit, minPiece);
-      setParts(plan.parts);
-      setStack(plan.stack);
-      onScheduled?.(plan.parts);
-      if (loop) setMode("manual");
-    }, delay);
-    return () => window.clearTimeout(id);
-  }, [mode, autoRun, tasks, days.length, sessions.length, limit, minPiece, onScheduled, loop]);
+    const list = timers.current;
+    return () => list.forEach(clearTimeout);
+  }, []);
 
-  const place = (task: ScheduledTask, slot: WeekSlot) => {
-    const made = planWeek([{ ...task, at: slot }], days.length, sessions.length, limit, minPiece).parts;
-    setParts((all) => [...all, ...made]);
-    setStack((all) => all.filter((t) => t.id !== task.id));
-    setLive(`${task.title} placed in ${days[slot.day]} ${sessions[slot.session]}`);
-    onPlace?.(task, made);
+  const placedIds = new Set(chips.map((chip) => chip.task.id));
+  const waiting = queue.filter((task) => !placedIds.has(task.id) && !skipped.includes(task.id));
+  const left = queue.filter((task) => !placedIds.has(task.id)).length;
+  const loadOf = (list: Chip[], except?: string): Load => {
+    const load: Load = { used: Array(cells).fill(0), count: Array(cells).fill(0) };
+    for (const chip of list)
+      if (chip.key !== except) {
+        load.used[chip.cell] += chip.usage;
+        load.count[chip.cell] += 1;
+      }
+    return load;
+  };
+  const toChips = (task: ScheduledTask, pieces: Piece[]): Chip[] =>
+    pieces.map((piece, i) => ({ key: `${task.id}#${i + 1}`, task, cell: piece.cell, usage: piece.usage, part: i + 1, parts: pieces.length }));
+
+  // Clears the week back to the booked tasks: on mount, when the tasks change and every loop round.
+  const reset = useCallback(() => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    setRunning(false);
+    setFlight(null);
+    setChips(bookedChips);
+    setSkipped([]);
+    setFresh([]);
+    setTouched(false);
+    pausedRef.current = false;
+  }, [bookedChips]);
+  // Reset during render when the tasks change (setState in an effect is off-limits here); timers go in the effect.
+  const [resetFor, setResetFor] = useState(bookedChips);
+  if (resetFor !== bookedChips) {
+    setResetFor(bookedChips);
+    setRunning(false);
+    setFlight(null);
+    setChips(bookedChips);
+    setSkipped([]);
+    setFresh([]);
+    setTouched(false);
+  }
+  useEffect(() => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    pausedRef.current = false;
+  }, [reset]);
+
+  // One step of Auto: the next task that fits flies into its first session; the flight's end runs the next step.
+  const step = useRef<() => void>(() => {});
+  const stepNow = () => {
+    if (pausedRef.current) return setRunning(false);
+    const list = chips;
+    const nope: string[] = [];
+    for (const task of queue) {
+      if (placedIds.has(task.id) || skipped.includes(task.id)) continue;
+      const pieces = fit(task, Math.max(0, nowCell), loadOf(list), limit, minPiece);
+      if (!pieces) {
+        nope.push(task.id);
+        continue;
+      }
+      const made = toChips(task, pieces);
+      if (nope.length) setSkipped((prev) => [...prev, ...nope]);
+      setChips((prev) => [...prev, made[0]]);
+      setFlight({ id: task.id, key: made[0].key, rest: made.slice(1) });
+      return;
+    }
+    if (nope.length) setSkipped((prev) => [...prev, ...nope]);
+    setRunning(false);
+    onScheduled?.(list.map(toPart));
+    setAnnounce("Auto-schedule is done");
+  };
+  useLayoutEffect(() => {
+    step.current = stepNow;
+  });
+
+  const started = queue.some((task) => placedIds.has(task.id));
+  useEffect(() => {
+    if (mode !== "auto" || autoRun === false || running || started || touched) return;
+    const timer = window.setTimeout(
+      () => {
+        setRunning(true);
+        step.current();
+      },
+      autoRun === true ? 800 : autoRun,
+    );
+    return () => window.clearTimeout(timer);
+  }, [mode, autoRun, running, started, touched]);
+  useEffect(() => {
+    if (!loop || mode !== "auto" || running || touched || hovered || waiting.length > 0 || !started) return;
+    const timer = window.setTimeout(reset, 3200);
+    return () => window.clearTimeout(timer);
+  }, [loop, mode, running, touched, hovered, waiting.length, started, reset]);
+
+  const switchMode = (next: "auto" | "manual") => {
+    if (next === mode) return;
+    setMode(next);
+    setTouched(true);
+    if (next === "auto") {
+      pausedRef.current = false;
+      if (!running && waiting.length > 0) {
+        setRunning(true);
+        step.current();
+      }
+      return;
+    }
+    pausedRef.current = true;
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    setRunning(false);
+    setFlight(null);
+    setSkipped([]);
+    setFresh([]);
+    setChips((prev) => {
+      const manual = new Set(prev.filter((chip) => chip.manual).map((chip) => chip.task.id));
+      return prev.filter((chip) => chip.booked || manual.has(chip.task.id));
+    });
   };
 
-  const move = (part: ScheduledPart, to: WeekSlot) => {
-    setParts((all) => all.map((p) => (p === part ? { ...p, ...to } : p)));
-    setLive(`${part.task.title} moved to ${days[to.day]} ${sessions[to.session]}`);
-    onMove?.(part, to);
+  const crew = useMemo(
+    () => agents ?? [...new Set(tasks.map((task) => task.agent).filter((name): name is string => !!name))].map((name) => ({ name }) as ScheduledAgent),
+    [agents, tasks],
+  );
+  const pickAgent = (name: string) => {
+    setTouched(true);
+    setAgent((current) => (current === name ? null : name));
   };
+  const dimmed = (task: ScheduledTask) => agent !== null && task.agent !== agent;
+  const shown = agent ? tasks.filter((task) => task.agent === agent).length : tasks.length;
 
-  const drop = (slot: WeekSlot) => {
-    if (!held) return;
-    setHeld(null);
-    if (held.key.startsWith("stack:")) {
-      const task = stack.find((t) => t.id === held.key.slice(6));
-      if (task) place(task, slot);
+  // The flight: a copy of the stack card flies to its chip, then the task's other pieces drop in.
+  useLayoutEffect(() => {
+    if (!flight) return;
+    const root = rootRef.current;
+    const card = root?.querySelector<HTMLElement>(`[data-card="${CSS.escape(flight.id)}"]`);
+    const chip = root?.querySelector<HTMLElement>(`[data-chip="${CSS.escape(flight.key)}"]`);
+    const land = () => {
+      setChips((prev) => [...prev, ...flight.rest]);
+      setFresh(flight.rest.map((part) => part.key));
+      setFlight(null);
+      later(() => step.current(), NEXT_MS);
+    };
+    if (!root || !card || !chip || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const timer = window.setTimeout(land, 120);
+      return () => window.clearTimeout(timer);
+    }
+    const box = root.getBoundingClientRect();
+    const from = card.getBoundingClientRect();
+    const to = chip.getBoundingClientRect();
+    const flier = document.createElement("div");
+    flier.className = "ui-srn__tile ui-srn__flier";
+    flier.innerHTML = card.innerHTML;
+    root.append(flier);
+    const place = (r: DOMRect) => ({ left: `${r.left - box.left}px`, top: `${r.top - box.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+    const animation = flier.animate(
+      [
+        { ...place(from), borderRadius: "7px", boxShadow: "0 12px 28px -10px rgba(166, 81, 240, 0.28), 0 0 0 1px rgba(166, 81, 240, 0.06)" },
+        { offset: 0.55, borderRadius: "7px", boxShadow: "0 16px 32px -12px rgba(166, 81, 240, 0.3), 0 0 0 1px rgba(166, 81, 240, 0.06)" },
+        { ...place(to), borderRadius: "7px", boxShadow: "0 0 0 0.5px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.05)" },
+      ],
+      { duration: FLY_MS, easing: "cubic-bezier(0.32, 0.72, 0.24, 1)", fill: "forwards" },
+    );
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      land();
+    };
+    animation.onfinish = finish;
+    const backup = window.setTimeout(finish, 1040);
+    return () => {
+      // A discarded run (StrictMode, or a new flight) must not land later.
+      done = true;
+      window.clearTimeout(backup);
+      animation.onfinish = null;
+      animation.cancel();
+      flier.remove();
+    };
+  }, [flight]);
+
+  const byCell = useMemo(() => {
+    const list: Chip[][] = Array.from({ length: cells }, () => []);
+    for (const chip of chips) list[chip.cell]?.push(chip);
+    return list;
+  }, [chips, cells]);
+  const usedPct = (cell: number) => Math.min(100, (byCell[cell].reduce((sum, chip) => sum + (chip.key === flight?.key ? 0 : chip.usage), 0) / limit) * 100);
+  const dropPieces = (cell: number, drag: Drag | null) => {
+    if (!drag || cell < nowCell) return null;
+    if (drag.kind === "card") {
+      const chip = chips.find((c) => c.key === drag.key);
+      return !chip || cell === drag.from ? null : fit({ ...chip.task, usage: chip.usage }, cell, loadOf(chips, drag.key), limit, minPiece, "drop", nowCell);
+    }
+    const task = queue.find((t) => t.id === drag.id);
+    return task ? fit(task, cell, loadOf(chips), limit, minPiece, "drop", nowCell) : null;
+  };
+  const fits = (cell: number, drag: Drag | null) => dropPieces(cell, drag) !== null;
+  // A task's pieces merge within a session and are numbered by time.
+  const merge = (list: Chip[], task: ScheduledTask) => {
+    const own = list.filter((chip) => chip.task.id === task.id);
+    const byCellMap = new Map<number, Chip>();
+    for (const chip of own) {
+      const prev = byCellMap.get(chip.cell);
+      byCellMap.set(chip.cell, prev ? { ...prev, usage: prev.usage + chip.usage, booked: prev.booked || chip.booked } : chip);
+    }
+    const sorted = [...byCellMap.values()].sort((a, b) => a.cell - b.cell);
+    const made = sorted.map((chip, i) => ({ ...chip, key: `${task.id}@${chip.cell}`, part: i + 1, parts: sorted.length, manual: true }));
+    return { list: [...list.filter((chip) => chip.task.id !== task.id), ...made], made };
+  };
+  const drop = (cell: number, drag: Drag) => {
+    const pieces = dropPieces(cell, drag);
+    if (!pieces) return;
+    if (drag.kind === "card") {
+      const chip = chips.find((c) => c.key === drag.key);
+      if (!chip) return;
+      const moved = pieces.map((piece, i) => ({ ...chip, key: `${chip.key}~${i}`, cell: piece.cell, usage: piece.usage }));
+      const { list, made } = merge([...chips.filter((c) => c.key !== drag.key), ...moved], chip.task);
+      setChips(list);
+      setFresh(made.filter((m) => pieces.some((piece) => piece.cell === m.cell)).map((m) => m.key));
+      onMove?.(toPart(chip), { day: Math.floor(cell / perDay), session: cell % perDay });
     } else {
-      const part = parts.find((p) => `${p.task.id}-${p.part}` === held.key);
-      if (part) move(part, slot);
+      const task = queue.find((t) => t.id === drag.id);
+      if (!task || chips.some((chip) => chip.task.id === task.id)) return;
+      const { list, made } = merge([...chips, ...toChips(task, pieces)], task);
+      setChips(list);
+      setFresh(made.map((m) => m.key));
+      onPlace?.(task, made.map(toPart));
     }
   };
+  const live = useRef({ fits, over, drop });
+  useLayoutEffect(() => {
+    live.current = { fits, over, drop };
+  });
 
-  const onKey = (event: KeyboardEvent<HTMLElement>, slot: WeekSlot) => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      setDetails((d) => (d === slot.day + "-" + slot.session ? null : slot.day + "-" + slot.session));
-    } else if (event.key === " " && held) {
-      event.preventDefault();
-      drop(slot);
-    } else if (event.key === "Escape") {
+  const sameDrag = (a: Drag, b: Drag) => (a.kind === "card" && b.kind === "card" ? a.key === b.key : a.kind === "task" && b.kind === "task" && a.id === b.id);
+  const toggleInfo = (el: HTMLElement, drag: Drag) => {
+    const root = rootRef.current;
+    if (!root) return;
+    if (info && sameDrag(info.of, drag)) return setInfo(null);
+    setTouched(true);
+    const box = root.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    setInfo({ of: drag, left: Math.max(0, Math.min(r.left - box.left, box.width - INFO_WIDTH)), top: r.bottom - box.top + 6 });
+  };
+  useEffect(() => {
+    if (!info) return;
+    const onDown = (e: PointerEvent) => {
+      if (!(e.target as Element | null)?.closest?.(".ui-srn__tile")) setInfo(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setInfo(null);
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [info]);
+
+  const endDrag = useRef<((commit: boolean) => void) | null>(null);
+  // Unmounting mid-drag must not leave document listeners (and a ghost) behind.
+  useEffect(() => () => endDrag.current?.(false), []);
+  const runningRef = useRef(running);
+  const resume = useRef<() => void>(() => {});
+  useLayoutEffect(() => {
+    runningRef.current = running;
+    resume.current = () => {
+      if (!pausedRef.current || mode !== "auto") return;
+      pausedRef.current = false;
+      if (!running && waiting.length > 0) {
+        setRunning(true);
+        step.current();
+      }
+    };
+  });
+
+  // A press that moves less than 4px is a click (details); more is a drag with a copy under the pointer.
+  const press = (e: ReactPointerEvent<HTMLElement>, drag: Drag, movable: boolean) => {
+    if (e.button !== 0) return;
+    endDrag.current?.(false);
+    const root = rootRef.current;
+    const el = e.currentTarget;
+    if (!root) return;
+    e.preventDefault();
+    const pausing = drag.kind === "task" && runningRef.current && !pausedRef.current;
+    if (pausing) pausedRef.current = true;
+    const r = el.getBoundingClientRect();
+    const start = { x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top };
+    let ghost: HTMLElement | null = null;
+    const move = (ev: PointerEvent) => {
+      if (!ghost) {
+        if (!movable || Math.hypot(ev.clientX - start.x, ev.clientY - start.y) < 4) return;
+        setInfo(null);
+        if (runningRef.current || pausing) {
+          pausedRef.current = true;
+          setMode("manual");
+        }
+        ghost = el.cloneNode(true) as HTMLElement;
+        ghost.removeAttribute("data-chip");
+        ghost.removeAttribute("data-card");
+        ghost.classList.add("ui-srn__ghost");
+        ghost.style.width = `${r.width}px`;
+        root.append(ghost);
+        setHeld(drag);
+        setTouched(true);
+      }
+      ev.preventDefault();
+      const box = root.getBoundingClientRect();
+      ghost.style.transform = `translate(${ev.clientX - box.left - start.ox}px, ${ev.clientY - box.top - start.oy}px) rotate(-1.5deg)`;
+      const target = document.elementFromPoint(ev.clientX, ev.clientY)?.closest<HTMLElement>("[data-cell]");
+      setOver(target && root.contains(target) ? Number(target.dataset.cell) : null);
+    };
+    const end = (ok: boolean) => {
+      endDrag.current = null;
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerup", up);
+      document.removeEventListener("pointercancel", cancel);
+      document.removeEventListener("keydown", key);
+      window.removeEventListener("blur", cancel);
+      if (!ghost) {
+        if (pausing) resume.current();
+        if (ok) toggleInfo(el, drag);
+        return;
+      }
+      const target = live.current.over;
+      if (ok && target !== null && live.current.fits(target, drag)) {
+        ghost.remove();
+        live.current.drop(target, drag);
+      } else {
+        const box = root.getBoundingClientRect();
+        const home = el.getBoundingClientRect();
+        const flying = ghost;
+        flying.animate([{ transform: flying.style.transform }, { transform: `translate(${home.left - box.left}px, ${home.top - box.top}px)` }], {
+          duration: 260,
+          easing: "cubic-bezier(0.32, 0.72, 0.24, 1)",
+          fill: "forwards",
+        }).onfinish = () => flying.remove();
+        window.setTimeout(() => flying.remove(), 400);
+      }
       setHeld(null);
-      setDetails(null);
+      setOver(null);
+    };
+    const up = () => end(true);
+    const cancel = () => end(false);
+    const key = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") end(false);
+    };
+    document.addEventListener("pointermove", move);
+    document.addEventListener("pointerup", up);
+    document.addEventListener("pointercancel", cancel);
+    document.addEventListener("keydown", key);
+    window.addEventListener("blur", cancel);
+    endDrag.current = end;
+  };
+
+  const id = useId();
+  const keyHold = useRef<KeyHold | null>(null);
+  const focusNext = useRef<string | null>(null);
+  useEffect(() => {
+    const key = focusNext.current;
+    const chip = key && rootRef.current?.querySelector<HTMLElement>(`[data-chip="${CSS.escape(key)}"]`);
+    if (chip) {
+      focusNext.current = null;
+      chip.focus();
+    }
+  });
+  const dayName = (day: number) => {
+    const d = days[day];
+    return typeof d === "string" ? d : [d?.name, d?.date].filter((v) => v !== undefined).join(" ");
+  };
+  const cellName = (cell: number) => `${dayName(Math.floor(cell / perDay))}, ${sessions[cell % perDay]}`;
+  const whyNot = (cell: number, drag: Drag) =>
+    drag.kind === "card" && cell === drag.from
+      ? "it's already here"
+      : cell < nowCell
+        ? "that session is over"
+        : byCell[cell].filter((chip) => drag.kind !== "card" || chip.key !== drag.key).length >= MAX_CARDS
+          ? "it's full"
+          : "not enough of its limit left";
+  const taskOf = (drag: Drag) => (drag.kind === "card" ? chips.find((chip) => chip.key === drag.key)?.task : queue.find((task) => task.id === drag.id));
+  const letGo = () => {
+    keyHold.current = null;
+    setHeld(null);
+    setOver(null);
+  };
+  const pickUp = (drag: Drag, el: HTMLElement) => {
+    if (runningRef.current) {
+      pausedRef.current = true;
+      setMode("manual");
+    }
+    setInfo(null);
+    const first = Array.from({ length: cells }, (_, i) => i).find((cell) => live.current.fits(cell, drag));
+    const at = drag.kind === "card" ? drag.from : (first ?? Math.max(0, nowCell));
+    keyHold.current = { d: drag, at, from: el };
+    setHeld(drag);
+    setOver(at);
+    setTouched(true);
+    setAnnounce(`Picked up ${taskOf(drag)?.title ?? "the task"}. Arrow keys choose a session, Space drops it, Escape cancels. ${cellName(at)}.`);
+  };
+  const keyMove = useRef<(e: KeyboardEvent) => void>(() => {});
+  useLayoutEffect(() => {
+    keyMove.current = (e: KeyboardEvent) => {
+      const hold = keyHold.current;
+      if (!hold) return;
+      // Auto-repeat of the Space that picked the card up is not a drop.
+      if (e.repeat && (e.key === " " || e.key === "Enter")) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      const delta = e.key === "ArrowRight" ? perDay : e.key === "ArrowLeft" ? -perDay : e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+      if (delta) {
+        const at = hold.at + delta;
+        if (at >= 0 && at < cells) {
+          hold.at = at;
+          setOver(at);
+          setAnnounce(`${cellName(at)} – ${live.current.fits(at, hold.d) ? "room to drop" : `can't drop, ${whyNot(at, hold.d)}`}`);
+        }
+      } else if (e.key === " " || e.key === "Enter") {
+        if (live.current.fits(hold.at, hold.d)) {
+          const task = taskOf(hold.d);
+          live.current.drop(hold.at, hold.d);
+          if (task) focusNext.current = `${task.id}@${hold.at}`;
+          setAnnounce(`Moved to ${cellName(hold.at)}`);
+          letGo();
+        } else setAnnounce(`Can't drop here – ${whyNot(hold.at, hold.d)}`);
+      } else if (e.key === "Escape" || e.key === "Tab") {
+        if (e.key === "Escape") hold.from.focus();
+        setAnnounce("Cancelled – it's back where it was");
+        letGo();
+        if (e.key === "Tab") return;
+      } else return;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+  });
+  useEffect(() => {
+    if (!held || !keyHold.current) return;
+    const onKey = (e: KeyboardEvent) => keyMove.current(e);
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
+  }, [held]);
+  const tileKey = (e: ReactKeyboardEvent<HTMLElement>, drag: Drag, movable: boolean) => {
+    if (e.target !== e.currentTarget || keyHold.current) return;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      toggleInfo(e.currentTarget, drag);
+    } else if (e.key === " " && movable) {
+      e.preventDefault();
+      pickUp(drag, e.currentTarget);
     }
   };
 
-  const onPointerUp = (event: PointerEvent<HTMLElement>, slot: WeekSlot) => {
-    if (held) {
-      event.preventDefault();
-      drop(slot);
-    }
-  };
-
-  const usedBy = (day: number, session: number) => parts.filter((p) => p.day === day && p.session === session);
-  const filtered = (t: ScheduledTask) => !filter || t.agent === filter;
-  const agentList: ScheduledAgent[] = agents.length ? agents : Array.from(new Set(tasks.map((t) => t.agent).filter(Boolean) as string[])).map((name) => ({ name }));
+  const details = (() => {
+    if (!info) return null;
+    const of = info.of;
+    const chip = of.kind === "card" ? chips.find((c) => c.key === of.key) : undefined;
+    const task = chip?.task ?? (of.kind === "task" ? queue.find((t) => t.id === of.id) : undefined);
+    if (!task) return null;
+    const past = chip ? chip.cell < nowCell : false;
+    const session = chip ? `${dayName(Math.floor(chip.cell / perDay))} · ${sessions[chip.cell % perDay]}` : "Not scheduled yet";
+    const share = chip && chip.parts > 1 ? `Part ${chip.part} of ${chip.parts} · ${pct((chip.usage / limit) * 100)} of the session` : chip ? `${pct((chip.usage / limit) * 100)} of the session` : null;
+    const need = usageOf(task) / limit;
+    const hint = past
+      ? "This session is over"
+      : chip
+        ? "Drag it to another session to move it"
+        : skipped.includes(task.id)
+          ? "No session has room for it this week"
+          : "Drag it into a session to book it";
+    return (
+      <div className="ui-srn__info" role="dialog" aria-label={task.title} style={{ left: info.left, top: info.top, width: INFO_WIDTH }}>
+        <div className="ui-srn__info-head">
+          <Mark logo={task.logo} title={task.title} />
+          <span className="ui-srn__info-title">{task.title}</span>
+        </div>
+        {task.detail && <p className="ui-srn__info-text">{task.detail}</p>}
+        <dl className="ui-srn__info-rows">
+          {task.agent && (
+            <>
+              <dt>Agent</dt>
+              <dd>{task.agent}</dd>
+            </>
+          )}
+          <dt>Session</dt>
+          <dd>{session}</dd>
+          {(task.stats ?? []).slice(0, 2).map((stat, i) => (
+            <Fragment key={i}>
+              <dt>{stat.label ? stat.label[0].toUpperCase() + stat.label.slice(1) : stat.icon[0].toUpperCase() + stat.icon.slice(1)}</dt>
+              <dd>{stat.value}</dd>
+            </Fragment>
+          ))}
+          <dt>Needs</dt>
+          <dd>{share ?? (need > 1 ? `${pct(need * 100)} · split over ${Math.ceil(need)} sessions` : `${pct(need * 100)} of a session`)}</dd>
+        </dl>
+        <p className="ui-srn__info-hint">{hint}</p>
+      </div>
+    );
+  })();
 
   return (
-    <section className={["ui-srn", className].filter(Boolean).join(" ")} aria-label="Scheduled runs">
-      <header className="ui-srn__heading">
-        <div><h3 className="ui-srn__title">{title}</h3><span className="ui-srn__note">{note}</span></div>
+    <div
+      ref={rootRef}
+      className={["ui-srn", className].filter(Boolean).join(" ")}
+      data-dragging={held ? "" : undefined}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      style={{ "--ui-srn-days": days.length } as CSSProperties}>
+      <p className="ui-srn__sr" aria-live="polite">
+        {announce}
+      </p>
+      <p id={`${id}-help`} hidden>
+        Enter shows the details. Space picks it up to move it.
+      </p>
+      <p id={`${id}-help-past`} hidden>
+        Enter shows the details. This session is over, so it can&apos;t be moved.
+      </p>
+      <div className="ui-srn__bar">
+        <div className="ui-srn__heading">
+          <span className="ui-srn__title">{title}</span>
+          {note && <span className="ui-srn__note">{note}</span>}
+        </div>
         <div className="ui-srn__tools">
-          <div className="ui-srn__agents" aria-label="Agents">
-            {agentList.map((agent) => (
-              <button key={agent.name} type="button" aria-pressed={filter === agent.name} title={agent.name} onClick={() => setFilter((f) => (f === agent.name ? null : agent.name))} className="ui-srn__agent" data-on={filter === agent.name || undefined}>
-                {agent.logo ?? <span>{agent.name.slice(0, 2).toUpperCase()}</span>}
-              </button>
-            ))}
-          </div>
-          <span className="ui-srn__count">{parts.length} tasks</span>
-          <div className="ui-srn__modes" role="radiogroup" aria-label="Scheduling" onKeyDown={(e) => {
-            if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); setMode((m) => (m === "auto" ? "manual" : "auto")); }
-          }}>
+          {crew.length > 0 && (
+            <div className="ui-srn__crew" data-open={agent !== null || undefined} role="group" aria-label="Show one agent's tasks">
+              {crew.map((a, i) => (
+                <button
+                  key={a.name}
+                  type="button"
+                  className="ui-srn__agent"
+                  data-on={agent === a.name || undefined}
+                  aria-pressed={agent === a.name}
+                  aria-label={a.name}
+                  title={agent === a.name ? undefined : a.name}
+                  style={{ zIndex: crew.length - i }}
+                  onClick={() => pickAgent(a.name)}>
+                  <span className="ui-srn__agent-logo" aria-hidden="true">
+                    {a.logo ?? Array.from(a.name.trim())[0]?.toUpperCase()}
+                  </span>
+                  <span className="ui-srn__agent-name" aria-hidden="true">
+                    {a.name}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+          <span className="ui-srn__total">
+            {shown} {shown === 1 ? "task" : "tasks"}
+          </span>
+          <div
+            className="ui-srn__modes"
+            role="radiogroup"
+            aria-label="Scheduling"
+            onKeyDown={(e) => {
+              if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+              e.preventDefault();
+              const next = mode === "auto" ? "manual" : "auto";
+              switchMode(next);
+              e.currentTarget.querySelector<HTMLElement>(`[data-mode="${next}"]`)?.focus();
+            }}>
             {(["auto", "manual"] as const).map((m) => (
-              <button key={m} type="button" role="radio" aria-checked={mode === m} className="ui-srn__mode" data-on={mode === m || undefined} onClick={() => setMode(m)}>{m === "auto" ? "↻ Auto" : "Manual"}</button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      <div className="ui-srn__week" ref={board} style={{ "--ui-srn-cols": String(days.length) } as CSSProperties}>
-        <div className="ui-srn__stack-col">
-          <div className="ui-srn__col-head">To schedule <span className="ui-srn__count">{stack.length}</span></div>
-          <div className="ui-srn__stack">
-            {stack.filter(filtered).map((task) => (
-              <button
-                key={task.id}
-                type="button"
-                className="ui-srn__card ui-srn__card--stack"
-                data-held={held?.key === `stack:${task.id}` || undefined}
-                aria-label={`${task.title}. ${task.agent ?? "No agent"} · ${Math.max(1, task.usage)}%. Press Enter for details, Space to pick up.`}
-                onPointerDown={(e) => { setMode("manual"); setHeld({ key: `stack:${task.id}`, day: -1, session: -1 }); e.currentTarget.setPointerCapture(e.pointerId); }}
-                onKeyDown={(e) => { if (e.key === " ") { e.preventDefault(); setMode("manual"); setHeld({ key: `stack:${task.id}`, day: -1, session: -1 }); } else if (e.key === "Enter") setDetails((d) => (d === task.id ? null : task.id)); if (e.key === "Escape") setHeld(null); }}
-              >
-                <span className="ui-srn__card-title">{task.title}</span>
-                {task.detail && <span className="ui-srn__card-detail">{task.agent} · {task.detail}</span>}
-                <span className="ui-srn__card-foot"><i>◷</i> {Math.max(1, task.usage)}<i>◔</i> {Math.round(task.usage / 2)}<b>{Math.max(1, task.usage)}%</b></span>
-                {details === task.id && <span className="ui-srn__details">{task.detail ?? "No details"}</span>}
+              <button key={m} type="button" role="radio" data-mode={m} aria-checked={mode === m} tabIndex={mode === m ? 0 : -1} onClick={() => switchMode(m)}>
+                {m === "auto" && <Sparkle />}
+                {m === "auto" ? "Auto" : "Manual"}
               </button>
             ))}
-            {stack.length === 0 && <span className="ui-srn__done">Everything is scheduled</span>}
           </div>
         </div>
-
-        {days.map((day, di) => {
-          const name = typeof day === "string" ? day : day.name;
-          const date = typeof day === "string" ? "" : day.date ?? "";
-          return (
-            <div className="ui-srn__day" key={di}>
-              <div className="ui-srn__col-head"><b>{name}</b> <span>{date}</span></div>
-              {sessions.map((session, si) => {
-                const slot = { day: di, session: si };
-                const cards = usedBy(di, si).filter((p) => filtered(p.task));
-                const used = cards.reduce((n, p) => n + p.usage, 0);
-                const isNow = now.day === di && now.session === si;
-                return (
-                  <div key={si} className="ui-srn__session" data-now={isNow || undefined} data-aim={held && held.day === di && held.session === si || undefined} onPointerUp={(e) => onPointerUp(e, slot)} onClick={() => held && drop(slot)}>
-                    <span className="ui-srn__session-label">{session}</span>
-                    <div className="ui-srn__slot">
-                      {cards.map((part) => (
-                        <button
-                          key={`${part.task.id}-${part.part}`}
-                          type="button"
-                          className="ui-srn__card"
-                          data-dim={filter && part.task.agent !== filter || undefined}
-                          data-held={held?.key === `${part.task.id}-${part.part}` || undefined}
-                          aria-label={`${part.task.title}, ${part.task.agent ?? "no agent"}${part.parts > 1 ? `, part ${part.part} of ${part.parts}` : ""}, ${part.usage}%. Press Enter for details, Space to move.`}
-                          onPointerDown={(e) => { setMode("manual"); setHeld({ key: `${part.task.id}-${part.part}`, day: di, session: si }); e.currentTarget.setPointerCapture(e.pointerId); }}
-                          onKeyDown={(e) => onKey(e, slot)}
-                          onClick={(e) => { e.stopPropagation(); if (!held) setDetails((d) => (d === `${di}-${si}` ? null : `${di}-${si}`)); }}
-                        >
-                          <span className="ui-srn__card-title">{part.task.title}</span>
-                          {part.task.detail && <span className="ui-srn__card-detail">{part.task.agent} · {part.task.detail}</span>}
-                          <span className="ui-srn__card-foot"><i>◷</i> {Math.round(part.usage / 2)}<i>◔</i> {Math.round(part.usage / 10)}<b>{part.usage}%</b></span>
-                          {details === `${di}-${si}` && <span className="ui-srn__details">{part.task.detail}</span>}
-                        </button>
-                      ))}
-                      <span className="ui-srn__meter"><i style={{ width: `${Math.min((used / limit) * 100, 100)}%` }} /></span>
-                    </div>
-                    {isNow && <span className="ui-srn__now" aria-hidden="true"><i /></span>}
+      </div>
+      <div className="ui-srn__body">
+        <section className="ui-srn__stack" aria-label="To schedule">
+          <header className="ui-srn__stack-head">
+            <span>To schedule</span>
+            <span className="ui-srn__count">{left}</span>
+          </header>
+          <ul className="ui-srn__cards">
+            {queue.map((task, i) => {
+              const gone = placedIds.has(task.id) || flight?.id === task.id;
+              const nope = skipped.includes(task.id);
+              const drag: Drag = { kind: "task", id: task.id };
+              const open = info?.of.kind === "task" && info.of.id === task.id;
+              return (
+                <li key={`${task.id}:${i}`} className="ui-srn__slot" data-gone={gone || undefined}>
+                  <div
+                    className="ui-srn__tile ui-srn__card"
+                    data-card={task.id}
+                    data-dim={dimmed(task) || undefined}
+                    data-flying={flight?.id === task.id || undefined}
+                    data-held={(held?.kind === "task" && held.id === task.id) || undefined}
+                    data-movable={!gone || undefined}
+                    data-open={open || undefined}
+                    onPointerDown={(e) => !gone && press(e, drag, true)}
+                    tabIndex={gone ? -1 : 0}
+                    role="button"
+                    aria-describedby={`${id}-help`}
+                    aria-expanded={open}
+                    onKeyDown={(e) => !gone && tileKey(e, drag, true)}>
+                    <span className="ui-srn__tile-top">
+                      <Mark logo={task.logo} title={task.title} />
+                      <span className="ui-srn__tile-title" title={task.title}>
+                        {task.title}
+                      </span>
+                    </span>
+                    <span className="ui-srn__tile-meta" data-nope={nope || undefined}>
+                      {nope
+                        ? Number.isFinite(task.usage)
+                          ? "No room this week"
+                          : "No usage set – can't schedule"
+                        : [task.agent, task.detail].filter(Boolean).join(" · ")}
+                    </span>
+                    <TileStats task={task} share={shareOf(task.usage, limit)} />
                   </div>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="ui-srn__empty" data-show={left === 0 || undefined} aria-hidden={left > 0}>
+            Everything&apos;s scheduled
+          </p>
+        </section>
+        <div className="ui-srn__scroll">
+          <div className="ui-srn__week" role="grid" aria-label={title}>
+            <div role="row" className="ui-srn__row ui-srn__row--head">
+              <span aria-hidden="true" />
+              {days.map((d, i) => {
+                const name = typeof d === "string" ? d : d.name;
+                const date = typeof d === "string" ? undefined : d.date;
+                return (
+                  <span key={i} role="columnheader" className="ui-srn__day" data-today={i === now.day || undefined}>
+                    {name}
+                    {date !== undefined && <b>{date}</b>}
+                  </span>
                 );
               })}
             </div>
-          );
-        })}
+            {sessions.map((time, s) => (
+              <div key={s} role="row" className="ui-srn__row">
+                <span role="rowheader" className="ui-srn__time">
+                  {time}
+                </span>
+                {days.map((_, d) => {
+                  const cell = d * perDay + s;
+                  const list = byCell[cell];
+                  const used = usedPct(cell);
+                  const extra = list.length - MAX_CARDS;
+                  const aiming = held !== null && (held.kind !== "card" || held.from !== cell);
+                  const ok = aiming && fits(cell, held);
+                  const free = Math.max(0, 100 - usedPct(cell));
+                  const why = !aiming || ok ? null : cell < nowCell ? "Over" : list.length >= MAX_CARDS || free < 1 ? "Full" : `Only ${pct(free)} left`;
+                  const movable = cell >= nowCell;
+                  return (
+                    <div
+                      key={d}
+                      role="gridcell"
+                      className="ui-srn__cell"
+                      data-cell={cell}
+                      data-past={cell < nowCell || undefined}
+                      data-blocked={(aiming && !ok) || undefined}
+                      data-over={(ok && over === cell) || undefined}
+                      title={`${pct(used)} of the session limit booked`}>
+                      <ul className="ui-srn__chips">
+                        {list.slice(0, extra > 0 ? 1 : MAX_CARDS).map((chip, i) => {
+                          const drag: Drag = { kind: "card", key: chip.key, from: cell, usage: chip.usage };
+                          const open = info?.of.kind === "card" && info.of.key === chip.key;
+                          return (
+                            <li
+                              key={`${chip.key}:${i}`}
+                              className="ui-srn__tile ui-srn__chip"
+                              data-chip={chip.key}
+                              data-dim={dimmed(chip.task) || undefined}
+                              data-landing={chip.key === flight?.key || undefined}
+                              data-fresh={fresh.includes(chip.key) || undefined}
+                              data-held={(held?.kind === "card" && held.key === chip.key) || undefined}
+                              data-movable={movable || undefined}
+                              data-open={open || undefined}
+                              onPointerDown={(e) => press(e, drag, movable)}
+                              tabIndex={chip.key === flight?.key ? -1 : 0}
+                              role="button"
+                              aria-describedby={movable ? `${id}-help` : `${id}-help-past`}
+                              aria-expanded={open}
+                              onKeyDown={(e) => tileKey(e, drag, movable)}
+                              title={`${chip.task.title}${chip.parts > 1 ? ` – part ${chip.part} of ${chip.parts}` : ""} · ${pct((chip.usage / limit) * 100)}`}>
+                              <span className="ui-srn__tile-top">
+                                <Mark logo={chip.task.logo} title={chip.task.title} />
+                                <span className="ui-srn__tile-title">{chip.task.title}</span>
+                                {chip.parts > 1 && (
+                                  <span className="ui-srn__tile-part">
+                                    {chip.part}/{chip.parts}
+                                  </span>
+                                )}
+                              </span>
+                              <span className="ui-srn__tile-meta" title={chip.task.detail}>
+                                {[chip.task.agent, chip.task.detail].filter(Boolean).join(" · ")}
+                              </span>
+                              <TileStats task={chip.task} share={pct((chip.usage / limit) * 100)} />
+                            </li>
+                          );
+                        })}
+                        {extra > 0 && <li className="ui-srn__more">+{extra + 1} more</li>}
+                      </ul>
+                      {why && (
+                        <span className="ui-srn__why" aria-hidden="true">
+                          {why}
+                        </span>
+                      )}
+                      {cell === nowCell && <span className="ui-srn__now" aria-hidden="true" />}
+                      <span className="ui-srn__use" aria-hidden="true">
+                        <i style={{ width: `${used}%` }} />
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-      <p className="ui-srn__sr" role="status" aria-live="polite">{live}</p>
-    </section>
+      {details}
+    </div>
+  );
+}
+
+function TileStats({ task, share }: { task: ScheduledTask; share: string }) {
+  return (
+    <span className="ui-srn__tile-stats">
+      {(task.stats ?? []).slice(0, 2).map((stat, i) => (
+        <span key={i} className="ui-srn__stat" aria-label={`${stat.value} ${stat.label ?? stat.icon}`}>
+          <StatIcon icon={stat.icon} />
+          {compact(stat.value)}
+        </span>
+      ))}
+      <span className="ui-srn__tag">{share}</span>
+    </span>
+  );
+}
+
+const STAT_ICONS: Record<ScheduledTaskStat["icon"], ReactNode> = {
+  files: (
+    <>
+      <path d="M4 2.5h5l3 3v8H4z" />
+      <path d="M9 2.5v3h3" />
+    </>
+  ),
+  pr: (
+    <>
+      <circle cx="4.5" cy="3.75" r="1.5" />
+      <circle cx="4.5" cy="12.25" r="1.5" />
+      <circle cx="11.5" cy="12.25" r="1.5" />
+      <path d="M4.5 5.25v5.5M11.5 10.75V8a2 2 0 0 0-2-2H7.5" />
+    </>
+  ),
+  tests: (
+    <>
+      <circle cx="8" cy="8" r="5.5" />
+      <path d="m5.75 8.25 1.5 1.5 3-3.25" />
+    </>
+  ),
+  messages: <path d="M3 3.5h10v7.5H7.5L4.5 13.5V11H3z" />,
+  issues: (
+    <>
+      <circle cx="8" cy="8" r="5.5" />
+      <circle cx="8" cy="8" r="1" fill="currentColor" />
+    </>
+  ),
+  links: <path d="m6.5 9.5 3-3M5.75 7.25l-1 1a2.12 2.12 0 0 0 3 3l1-1M10.25 8.75l1-1a2.12 2.12 0 0 0-3-3l-1 1" />,
+};
+
+function StatIcon({ icon }: { icon: ScheduledTaskStat["icon"] }) {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      {STAT_ICONS[icon]}
+    </svg>
+  );
+}
+
+function Mark({ logo, title }: { logo?: ReactNode; title: string }) {
+  return (
+    <span className="ui-srn__mark" aria-hidden="true">
+      {logo ?? Array.from(title.trim())[0]?.toUpperCase()}
+    </span>
+  );
+}
+
+function Sparkle() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 1.75c.3 2.9 1.35 3.95 4.25 4.25C9.35 6.3 8.3 7.35 8 10.25 7.7 7.35 6.65 6.3 3.75 6 6.65 5.7 7.7 4.65 8 1.75Z" fill="currentColor" />
+      <path d="M12.25 9.5c.15 1.3.6 1.75 1.9 1.9-1.3.15-1.75.6-1.9 1.9-.15-1.3-.6-1.75-1.9-1.9 1.3-.15 1.75-.6 1.9-1.9Z" fill="currentColor" />
+    </svg>
   );
 }

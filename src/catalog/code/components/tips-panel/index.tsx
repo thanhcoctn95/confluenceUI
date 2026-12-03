@@ -6,6 +6,7 @@ import { useState, type ReactNode } from "react";
 /*
  * Tips Panel (clean style) – a panel of short tips, each with one action, in one white card, in a single self-contained file.
  * Taking an action marks the tip as done; only the tip list scrolls – the heading and the Close row stay in place.
+ * The styles live in index.css next to this file.
  */
 
 export type Tip = {
@@ -60,7 +61,7 @@ export function TipsPanel({ title = "Tips", tips, onClose, closeLabel = "Close",
             {keyed.map(({ tip, key }, i) => {
               const isDone = done.has(key);
               return (
-                <li key={key} className="ui-tpc__tip" data-done={isDone || undefined} style={tailwindStyle({ animationDelay: `${80 + Math.min(i, 12) * 50}ms` })}>
+                <li key={key} className="ui-tpc__tip" data-done={isDone || undefined} style={{ animationDelay: `${80 + Math.min(i, 12) * 50}ms` }}>
                   <p className="ui-tpc__tip-title" dir="auto">
                     {tip.title}
                   </p>
@@ -114,16 +115,3 @@ const CheckIcon = () => (
   </svg>
 );
 
-// Only runtime values are set inline; Tailwind owns the declarations.
-function tailwindStyle(style: import("react").CSSProperties | undefined): import("react").CSSProperties | undefined {
-  if (!style) return style;
-  const bindings: Record<string, string | number> = {};
-  for (const [key, value] of Object.entries(style)) {
-    if (value == null) continue;
-    switch (key) {
-      case "animationDelay": bindings["--aui-tw-animation-delay"] = value; break;
-      default: bindings[key] = value;
-    }
-  }
-  return bindings as import("react").CSSProperties;
-}

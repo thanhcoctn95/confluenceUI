@@ -156,8 +156,6 @@
   @apply [--ui-tagc-danger-edge:color-mix(in_srgb,_var(--aui-red,_#ff6b5f)_50%,_transparent)];
   @apply [--ui-tagc-focus:var(--aui-focus,_rgba(77,_141,_255,_0.8))];
 }
-@theme static {
-
 @keyframes ui-tagc-in {
   from { opacity: 0; transform: scale(0.85); filter: blur(2px); }
 }
@@ -166,6 +164,5 @@
 }
 @keyframes ui-tagc-message {
   from { opacity: 0; transform: translateY(-3px); filter: blur(2px); }
-}
 }
 
