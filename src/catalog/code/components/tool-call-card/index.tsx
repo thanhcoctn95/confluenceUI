@@ -421,7 +421,9 @@ function useStopwatch(running: boolean, startedAt: number | undefined, accumulat
       return;
     }
     if (!accumulate) base.current = 0;
-    start.current = startedAt ?? Date.now();
+    // A later startedAt while still running (the earliest card finished) must not move the start forward and make
+    // the clock jump back; keep the start of this running stretch.
+    start.current = start.current === null ? (startedAt ?? Date.now()) : Math.min(start.current, startedAt ?? start.current);
     const tick = () => setMs(base.current + Date.now() - (start.current ?? Date.now()));
     tick();
     const t = window.setInterval(tick, 100);

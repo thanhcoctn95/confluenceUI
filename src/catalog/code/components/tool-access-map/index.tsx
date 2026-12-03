@@ -774,7 +774,8 @@ export function ToolAccessMap({
                             onClick={() => {
                               // Pin the call being edited, so a new call arriving meanwhile doesn't take over the draft
                               setPickedCall(call.id);
-                              setDraft(pretty(call.input));
+                              // An input with no JSON form (undefined) starts as {} so Run isn't blocked by an empty draft
+                              setDraft(pretty(call.input) || "{}");
                             }}
                             disabled={call.status === "running"}
                           >

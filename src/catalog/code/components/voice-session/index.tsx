@@ -654,7 +654,8 @@ export function VoiceSession({
 
   // Each turn is announced once it is over, never word by word.
   const [said, setSaid] = useState("");
-  const done = turns.length > 1 ? turns[turns.length - 2] : undefined;
+  // When the call ends, the last turn is over too, so it gets announced as well.
+  const done = status === "ended" ? turns[turns.length - 1] : turns.length > 1 ? turns[turns.length - 2] : undefined;
   useEffect(() => {
     if (!done) return;
     const text = done.speaker === "agent" && isNum(done.spoken) ? wholeWords(done.text, done.spoken) : done.text;
@@ -786,8 +787,9 @@ export function VoiceSession({
         <div className="ui-vsnc__panel">
           <div className="ui-vsnc__big-row">
             <span className="ui-vsnc__big">
-              <b ref={bigNumRef}>{thinking ? "0" : total === undefined ? "—" : fmtMs(total).split(" ")[0]}</b>
-              {(thinking || total !== undefined) && <span ref={bigUnitRef}>{thinking ? "ms" : fmtMs(total ?? 0).split(" ")[1]}</span>}
+              {/* The canvas loop writes into these while thinking; a new key when thinking ends lets React redraw them. */}
+              <b key={thinking ? "live-num" : "num"} ref={bigNumRef}>{thinking ? "0" : total === undefined ? "—" : fmtMs(total).split(" ")[0]}</b>
+              {(thinking || total !== undefined) && <span key={thinking ? "live-unit" : "unit"} ref={bigUnitRef}>{thinking ? "ms" : fmtMs(total ?? 0).split(" ")[1]}</span>}
               <span className="ui-vsnc__big-label">voice to voice</span>
             </span>
             {thinking ? (

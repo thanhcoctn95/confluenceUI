@@ -143,9 +143,25 @@ function promise<T>(input: Promise<T> | (() => Promise<T>), messages: ToastPromi
     const m = toMessage(message);
     create(type, m.title, { ...options, id, description: m.description }, true);
   };
+  // A message callback that throws must still end the loading state, not leave the spinner up forever.
+  const messageOf = (pick: () => ToastMessage, fallback: ToastMessage): ToastMessage => {
+    try {
+      return pick();
+    } catch {
+      return fallback;
+    }
+  };
+  const errorMessage = (error: unknown) =>
+    messageOf(() => (typeof messages.error === "function" ? messages.error(error) : messages.error), "Something went wrong");
   p.then(
-    (value) => settle("success", typeof messages.success === "function" ? messages.success(value) : messages.success),
-    (error) => settle("error", typeof messages.error === "function" ? messages.error(error) : messages.error),
+    (value) => {
+      try {
+        settle("success", typeof messages.success === "function" ? messages.success(value) : messages.success);
+      } catch (error) {
+        settle("error", errorMessage(error));
+      }
+    },
+    (error) => settle("error", errorMessage(error)),
   );
   return p;
 }
@@ -218,7 +234,7 @@ function Toast({
   const swipeRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<Copy>({ title: t.title, description: t.description, version: t.version });
   const ghostTimer = useRef(0);
-  const timer = useRef({ version: -1, left: 0 });
+  const timer = useRef({ version: -1, duration: 0, left: 0 });
   const drag = useRef<Drag | null>(null);
   const dragged = useRef(false);
   const removing = !!t.removing;
@@ -256,7 +272,8 @@ function Toast({
   const timed = t.type !== "loading" && Number.isFinite(duration);
   const running = timed && !paused && !swiping && !removing;
   useEffect(() => {
-    if (timer.current.version !== t.version) timer.current = { version: t.version, left: duration };
+    // A new version of the toast, or a new default duration, starts the countdown over.
+    if (timer.current.version !== t.version || timer.current.duration !== duration) timer.current = { version: t.version, duration, left: duration };
     if (!running) return;
     const version = t.version;
     const started = Date.now();

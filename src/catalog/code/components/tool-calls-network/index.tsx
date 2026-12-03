@@ -835,7 +835,8 @@ export function ToolCallsNetwork({
   const arrivedRef = useRef(new Map<string, number>());
   const mountedAtRef = useRef(0);
   const ids = calls.map((c) => c.id);
-  const idsKey = ids.join("");
+  // A separator that can't occur in ids, so ["a1","2"] and ["a","12"] give different keys
+  const idsKey = ids.join("\u0000");
   useLayoutEffect(() => {
     if (!seenRef.current) {
       seenRef.current = new Set(ids);
@@ -1411,7 +1412,17 @@ export function ToolCallsNetwork({
         {panelItem && renderPanel(panelItem)}
       </div>
       <div className="ui-tcnc__foot">
-        <span className="ui-tcnc__summary" aria-live="polite">
+        {/* The visible summary isn't a live region (its clock ticks every 100 ms); only the counts are announced. */}
+        <span
+          aria-live="polite"
+          style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" }}
+        >
+          {stats
+            .filter((s) => s.id === "calls" || s.id === "failed")
+            .map((s) => `${s.text}${s.unit ? ` ${s.unit}` : ""}`)
+            .join(", ")}
+        </span>
+        <span className="ui-tcnc__summary">
           {stats.map((s) => (
             <span className="ui-tcnc__stat" data-bad={s.bad ? "" : undefined} key={s.id}>
               {s.icon}
