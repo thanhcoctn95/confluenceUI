@@ -173,7 +173,7 @@
   "screens/agent-schedules": "pending",
   "screens/agent-skills": "pending",
   "screens/agent-tasks": "pending",
-  "screens/agent-thread": "pending",
+  "screens/agent-thread": "ready",
   "screens/agent-tool-calls": "pending",
   "screens/agent-usage": "pending",
   "screens/agent-handoffs": "pending",

@@ -29,7 +29,7 @@ export type ChatComposerProps = {
   loadMs?: number;
   /** Demo transcript that appears word by word while recording */
   dictation?: string;
-  onSend?: (message: string, details: { model: string }) => void;
+  onSend?: (message: string, details: { model?: string }) => void;
   onModelChange?: (model: ChatModel) => void;
   onAttach?: () => void;
   onRequestApproval?: () => void;
@@ -555,7 +555,7 @@ export function ChatComposer({
   className,
 }: ChatComposerProps) {
   const [message, setMessage] = useState("");
-  const [model, setModel] = useState(models[0]);
+  const [model, setModel] = useState<ChatModel | undefined>(models[0]);
   const [menu, setMenu] = useState<MenuName | null>(null);
   const [busy, setBusy] = useState(false);
   const [approval, setApproval] = useState("request");
@@ -622,12 +622,12 @@ export function ChatComposer({
     modelWidth.current = next;
     if (!prev || Math.abs(next - prev) < 0.5 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     el.animate([{ width: `${prev}px` }, { width: `${next}px` }], { duration: 460, easing: "cubic-bezier(0.25, 1, 0.5, 1)" });
-  }, [model.id]);
+  }, [model?.id]);
 
   const submit = () => {
     const text = message.trim();
     if (!text) return;
-    onSend?.(text, { model: model.id });
+    onSend?.(text, { model: model?.id });
     setMessage("");
     setNotice("Message sent");
   };
@@ -722,7 +722,7 @@ export function ChatComposer({
     id: m.id,
     name: m.name,
     logo: m.icon ?? <Glyph name="spark" />,
-    selected: m.id === model.id,
+    selected: m.id === model?.id,
     onPick: () => { setModel(m); onModelChange?.(m); setMenu(null); setNotice(`${m.name} selected`); },
   }));
   const folderOptions: MenuOption[] = folders.map((name) => ({
@@ -818,7 +818,7 @@ export function ChatComposer({
             </div>
             <div className="ui-ccc__swap">
               <div className="ui-ccc__group ui-ccc__group--end">
-                <button
+                {model && <button
                   type="button"
                   className="ui-ccc__model"
                   aria-haspopup="listbox"
@@ -831,7 +831,7 @@ export function ChatComposer({
                     <span className="ui-ccc__model-name" title={model.name} dir="auto">{model.name}</span>
                   </span>
                   <span className="ui-ccc__chevron" aria-hidden="true"><ChevronIcon /></span>
-                </button>
+                </button>}
                 <button
                   type="button"
                   className="ui-ccc__icon-btn"
