@@ -2546,7 +2546,9 @@
     "sourceFiles": [
       "/catalog/code/screens/workflow-builder/index.tsx",
       "/catalog/code/screens/workflow-builder/index.css",
-      "/catalog/code/screens/workflow-builder/demo.tsx"
+      "/catalog/code/screens/workflow-builder/demo.tsx",
+      "/catalog/code/screens/workflow-builder/workflow.tsx",
+      "/catalog/code/screens/workflow-builder/icons.ts"
     ]
   },
   {

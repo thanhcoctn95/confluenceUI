@@ -211,7 +211,7 @@
   "screens/settings-profile": "ready",
   "screens/settings-security": "ready",
   "screens/settings-members": "ready",
-  "screens/workflow-builder": "pending",
+  "screens/workflow-builder": "ready",
   "blocks/agent-gallery": "done",
   "blocks/agent-overview": "done",
   "blocks/app-directory": "done",
