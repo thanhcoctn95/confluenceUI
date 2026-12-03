@@ -292,16 +292,9 @@ export function AgentChatScreen({ loading = false, empty: emptyProp = false, ...
   const [generated, setGenerated] = useState<"no" | "busy" | "yes">("no");
   const threadRef = useRef<HTMLDivElement>(null);
   const briefRef = useRef<HTMLDivElement>(null);
-  const composerRef = useRef<HTMLDivElement>(null);
   /* The brief's file chips open artifacts in the work area, which is created from the brief */
   const openArtifact = useRef<(name: string, from?: string) => void>(() => {});
   const chat = useChat(replyFor(angle));
-
-  /* Upstream's composer runs without its tray (folder and apps row): the local Chat Composer has no tray prop yet,
-     so mark it data-tray="off" (its CSS already styles that) and index.css hides the foot */
-  useLayoutEffect(() => {
-    composerRef.current?.querySelector(":scope > .ui-ccc")?.setAttribute("data-tray", "off");
-  }, []);
 
   /* Generate ads: busy for 1.6s, then the Assets tab with the ads (focus to it unless focus is somewhere) */
   const generate = () => {
@@ -892,7 +885,7 @@ export function AgentChatScreen({ loading = false, empty: emptyProp = false, ...
               </div>
             )}
           </div>
-          <div ref={composerRef} className="ui-as-chat__composer">
+          <div className="ui-as-chat__composer">
             <span className="ui-as-chat__route">
               <span className="ui-as-chat__avatar">
                 <Icon icon={AiBrain01Icon} size={12} />
@@ -905,6 +898,7 @@ export function AgentChatScreen({ loading = false, empty: emptyProp = false, ...
               onSend={(text) => {
                 if (!loading && !empty && !chat.busy) chat.send(text);
               }}
+              tray={false}
             />
           </div>
         </section>

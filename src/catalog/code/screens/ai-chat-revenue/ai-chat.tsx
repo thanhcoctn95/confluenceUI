@@ -31,7 +31,7 @@ import {
 } from "../app-shell/icons";
 import { RefreshIcon } from "../crm/icons";
 import { sampleChats } from "../agent-chat/chat";
-import { StartComposer } from "../assistant-home/start-composer";
+import { ChatComposer } from "../../components/chat-composer";
 import { ChartLineData02Icon, ThumbsUpIcon } from "./icons";
 import { ModelUsage as ScreenModelUsage } from "../../components/model-usage";
 
@@ -1010,7 +1010,7 @@ export function AiChatScreen({
           </div>
         </div>
         <div className={`${p}-composer`}>
-          <StartComposer
+          <ChatComposer
             placeholder={config.placeholder}
             tray={false}
             onSend={(text) => void ask(text)}

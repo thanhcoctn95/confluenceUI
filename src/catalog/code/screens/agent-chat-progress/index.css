@@ -625,15 +625,3 @@ button.ui-prg-row:hover {
 :where(.ui-prg-text) ul {
   list-style: disc;
 }
-
-/* Upstream renders the composer with tray={false} (data-tray="off": no folder/apps row, a white card). The local
-   ChatComposer has no `tray` prop yet, so the same look is applied from here until it does. */
-.ui-prg-composer .ui-ccc__foot {
-  display: none;
-}
-.ui-prg-composer .ui-ccc__body {
-  background: var(--ui-ccc-card);
-}
-.ui-prg-composer .ui-ccc__write {
-  box-shadow: none;
-}

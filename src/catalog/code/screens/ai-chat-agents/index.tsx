@@ -35,7 +35,7 @@ import {
   ViewIcon,
 } from "../app-shell/icons";
 import { sampleChats } from "../agent-chat/chat";
-import { StartComposer } from "../assistant-home/start-composer";
+import { ChatComposer } from "../../components/chat-composer";
 import {
   Alert02Icon,
   FitToScreenIcon,
@@ -1187,7 +1187,7 @@ export function AiChatAgentsScreen({
             )}
           </div>
           <div className="ui-cag-composer">
-            <StartComposer
+            <ChatComposer
               placeholder="Ask anything or use / for commands…"
               tray={false}
               onSend={(text) => {

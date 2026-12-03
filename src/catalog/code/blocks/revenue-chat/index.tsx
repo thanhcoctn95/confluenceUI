@@ -764,7 +764,7 @@ export function RevenueChat({ turns = SAMPLE_TURNS, onAsk, loading, empty, class
         </div>
       </div>
       <div className="ui-rcb-composer">
-        <ChatComposer placeholder="Ask about revenue, customers or plans…" onSend={(message) => void ask(message)} />
+        <ChatComposer placeholder="Ask about revenue, customers or plans…" tray={false} onSend={(message) => void ask(message)} />
       </div>
       <span className="ui-rcb-sr" aria-live="polite">
         {copied ? "Copied" : pending ? "Working on it" : ""}

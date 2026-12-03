@@ -772,7 +772,7 @@ export function AgentChatProgressScreen({ loading = false, empty = false, ...she
             )}
           </div>
           <div className="ui-prg-composer">
-            <ChatComposer placeholder="Reply…" onSend={(text) => send(text)} />
+            <ChatComposer placeholder="Reply…" onSend={(text) => send(text)} tray={false} />
           </div>
         </section>
         <aside id="ui-prg-side" className="ui-prg-side" aria-label="Progress" inert={!panelOpen || undefined}>
